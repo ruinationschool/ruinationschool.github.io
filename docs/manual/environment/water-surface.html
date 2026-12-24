@@ -131,8 +131,74 @@
 </tr>
 </tbody>
 </table>
-<p>In the Scene View, each water component has an icon. Click it to select the object. Icons need both <strong>Gizmos</strong> and <strong>Show Toolkit Gizmos</strong> to be on.</p>
-<h2 id="tune-the-water">Tune the water</h2>
+<p>Each water component has its own icon in the Scene View. Click it to select the object. Icons need both <strong>Gizmos</strong> and <strong>Show Toolkit Gizmos</strong> to be on.</p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Component</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../images/icon-body.png" width="28" height="28" alt=""></td>
+<td>Water Surface Body</td>
+<td>The water itself</td>
+</tr>
+<tr>
+<td><img src="../images/icon-loop.png" width="28" height="28" alt=""></td>
+<td>Water Loop Emitter</td>
+<td>Makes waves</td>
+</tr>
+<tr>
+<td><img src="../images/icon-floating.png" width="28" height="28" alt=""></td>
+<td>Water Floating Body</td>
+<td>Floats an object</td>
+</tr>
+<tr>
+<td><img src="../images/icon-character.png" width="28" height="28" alt=""></td>
+<td>Water Character Ripple</td>
+<td>Sets how strongly one object disturbs the water</td>
+</tr>
+<tr>
+<td><img src="../images/icon-events.png" width="28" height="28" alt=""></td>
+<td>Water Events</td>
+<td>Splashes, sounds and events</td>
+</tr>
+<tr>
+<td><img src="../images/icon-level.png" width="28" height="28" alt=""></td>
+<td>Water Level Controller</td>
+<td>Raises and lowers the water</td>
+</tr>
+<tr>
+<td><img src="../images/icon-exclude.png" width="28" height="28" alt=""></td>
+<td>Water Exclude Area</td>
+<td>Keeps water out of an area</td>
+</tr>
+<tr>
+<td><img src="../images/icon-current.png" width="28" height="28" alt=""></td>
+<td>Water Current Zone</td>
+<td>Carries floating objects</td>
+</tr>
+<tr>
+<td><img src="../images/icon-foam.png" width="28" height="28" alt=""></td>
+<td>Water Foam Source</td>
+<td>Foam around an object</td>
+</tr>
+<tr>
+<td><img src="../images/icon-ignoreunder.png" width="28" height="28" alt=""></td>
+<td>Water Ignore Under</td>
+<td>Hides an effect under water</td>
+</tr>
+<tr>
+<td><img src="../images/icon-reflection.png" width="28" height="28" alt=""></td>
+<td>Water Reflection, Planar Z Reflection</td>
+<td>Separate reflection prototypes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tune-the-water"><img src="../images/icon-body.png" width="28" height="28" alt="" style="margin-right:10px">Tune the water</h2>
 <p>The Water Surface Body Inspector has six tabs: <strong>Basics</strong>, <strong>Surface</strong>, <strong>Under</strong>, <strong>Motion</strong>, <strong>Weather</strong> and <strong>Quality</strong>.</p>
 <table>
 <thead>
@@ -241,7 +307,7 @@
 </table>
 <p>To keep fire, smoke or other effects from showing below the surface, use <strong>Add-ons → Hide under water</strong>. Their reflection is still complete.</p>
 <p>Sunken things receive Global, Point, Spot, Freeform and Sprite Lights from the first blend style. Shadows, normal map detail and Point Light cookies are not included. Shaders with <code>ZTest Always</code> are not hidden by the water.</p>
-<h2 id="make-waves">Make waves</h2>
+<h2 id="make-waves"><img src="../images/icon-loop.png" width="28" height="28" alt="" style="margin-right:10px">Make waves</h2>
 <p>Any non-trigger <code>Collider2D</code> with a <code>Rigidbody2D</code> disturbs the water by itself. <strong>Water Character Ripple</strong> changes how strong one object's effect is (0 means none).</p>
 <p><strong>Water Loop Emitter</strong> (<strong>Sources → Create Water Loop Emitter</strong>) makes waves for waterfalls, drips, boats and sinking objects:</p>
 <ul>
@@ -255,21 +321,21 @@
 water.AddForce(worldX, velocity, radius);              // one point
 float y = water.SampleSurfaceWorldY(worldX);           // current surface height
 </code></pre>
-<h2 id="floating-objects">Floating objects</h2>
+<h2 id="floating-objects"><img src="../images/icon-floating.png" width="28" height="28" alt="" style="margin-right:10px">Floating objects</h2>
 <p>Select an object and click <strong>Sources → Add Floating Body to Selected</strong>. It floats in Play Mode.</p>
 <ul>
 <li>With a Dynamic <code>Rigidbody2D</code>, it rocks, tilts under weight and can be pushed or thrown.</li>
 <li>Without one, it only follows the height and slope of the waves, which suits lily pads.</li>
 </ul>
 <p><strong>Submerged Ratio</strong> sets how deep it sits, <strong>Water Drag</strong> how soon it stops rocking, <strong>Upright Strength</strong> how much it resists tilting, and <strong>Mooring</strong> keeps it near its starting point. The object's Z must be inside the water's Surface Depth Z.</p>
-<h2 id="water-events-splashes-and-sounds">Water events, splashes and sounds</h2>
+<h2 id="water-events-splashes-and-sounds"><img src="../images/icon-events.png" width="28" height="28" alt="" style="margin-right:10px">Water events, splashes and sounds</h2>
 <ol>
 <li>Select the water and add <strong>Water Events</strong> from the <strong>Add-ons</strong> tab.</li>
 <li>Put the sample <code>WaterSplash</code> prefab, or your own effect, in <strong>Splash Prefab</strong>, and add <strong>Enter Sounds</strong> and <strong>Exit Sounds</strong>.</li>
 <li>Connect <strong>On Enter</strong>, <strong>On Exit</strong> or <strong>On Move</strong> to your gameplay. Each sends the point, velocity and strength (0 to 1).</li>
 </ol>
 <p>In code, use the static events <code>WaterSurfaceBody.ContactEntered</code>, <code>ContactExited</code> and <code>ContactMoving</code>. Events work for objects with a <code>Collider2D</code>, in Play Mode only.</p>
-<h2 id="change-the-water-level">Change the water level</h2>
+<h2 id="change-the-water-level"><img src="../images/icon-level.png" width="28" height="28" alt="" style="margin-right:10px">Change the water level</h2>
 <p>Add <strong>Water Level Controller</strong> for floods, drains and puzzles. Name your levels and their heights, choose a move by speed or by duration, then call:</p>
 <pre><code class="lang-csharp">level.GoTo(&quot;High&quot;);     // move to a named level
 level.GoToHeight(0.5f); // move to any height
@@ -278,7 +344,7 @@ level.SnapTo(&quot;Low&quot;);    // jump without moving
 level.Stop();
 </code></pre>
 <p>It can shake the surface when a move starts or ends, and raises events for both.</p>
-<h2 id="areas-without-water">Areas without water</h2>
+<h2 id="areas-without-water"><img src="../images/icon-exclude.png" width="28" height="28" alt="" style="margin-right:10px">Areas without water</h2>
 <p><strong>Water Exclude Area</strong> keeps water out of boat hulls, air pockets and caves. Create one from the <strong>Sources</strong> tab, or select a boat sprite and click <strong>Add Exclude Area to Selected Sprite</strong>.</p>
 <ul>
 <li>The shape can be a box, or a free outline drawn from the side or from above (3 to 32 points). Drag a dot to move it, click a small square to add one, and Ctrl+click a dot to delete it.</li>
@@ -287,7 +353,7 @@ level.Stop();
 <li>Choose whether it affects the picture, the physics or the fog.</li>
 </ul>
 <p>An outline must not cross itself, and one water body handles up to 8 overlapping areas.</p>
-<h2 id="currents">Currents</h2>
+<h2 id="currents"><img src="../images/icon-current.png" width="28" height="28" alt="" style="margin-right:10px">Currents</h2>
 <p><strong>Water Current Zone</strong> carries floating objects and makes the surface pattern flow. Create it from the <strong>Sources</strong> tab, cover the stretch of water with its box, and set <strong>Velocity</strong>.</p>
 <table>
 <thead>
@@ -316,7 +382,7 @@ level.Stop();
 </tbody>
 </table>
 <p>Physics is carried along X only. For swimmers and other objects, read the current with <code>WaterCurrentZone.Sample(point)</code>.</p>
-<h2 id="foam">Foam</h2>
+<h2 id="foam"><img src="../images/icon-foam.png" width="28" height="28" alt="" style="margin-right:10px">Foam</h2>
 <p>Foam is the white edge where something crosses the surface. Floating bodies get it by themselves. For poles and rocks, use <strong>Sources → Add Water Foam to Selected</strong>. Set width, softness, noise and trail under <strong>Foam</strong> on the water.</p>
 <p>Foam shows on the top surface only and follows the object's bounding box, not the sprite's outline. One water body handles 16 foam sources at once.</p>
 <h2 id="rain-and-ice">Rain and ice</h2>
@@ -363,7 +429,7 @@ bool frozen = water.IsFrozen;
 <li>Water is a flat horizontal plane. There is no refraction.</li>
 <li>See the <a href="../performance.html#water-surface">performance tests</a>.</li>
 </ul>
-<h2 id="other-reflection-components">Other reflection components</h2>
+<h2 id="other-reflection-components"><img src="../images/icon-reflection.png" width="28" height="28" alt="" style="margin-right:10px">Other reflection components</h2>
 <p>The toolkit also has two early prototypes that are separate from Water Surface Body. Test them in your own scene before relying on them.</p>
 <ul>
 <li><strong>Water Reflection</strong>: a mirrored overlay on a water sprite, along a horizontal waterline.</li>
