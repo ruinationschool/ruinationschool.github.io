@@ -31,6 +31,7 @@ h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--s
 .card h3{margin:0 0 8px;font-size:1.15rem}
 .card p{margin:8px 0 0;color:var(--muted)}
 .card h3.system{display:flex;align-items:center;gap:14px}
+.group{margin:28px 0 12px;font-size:1rem;color:var(--muted)}
 .system img{width:48px;height:48px;flex:none}
 .feature{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;margin-bottom:24px;transition:border-color .2s,transform .2s}
 .feature:hover{border-color:var(--blue);transform:translateY(-3px)}
