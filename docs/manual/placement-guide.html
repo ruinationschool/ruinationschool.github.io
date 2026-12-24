@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>2.5D Placement Guide | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="2.5D Placement Guide | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="25d-placement-guide">2.5D Placement Guide</h1>
+
+<p>Use the <strong>2.5D Placement</strong> window to organize a side-scrolling scene, keep depth controls separate from sprite sorting, and check spacing in Scene View.</p>
+<h2 id="placement-window-layout">Placement window layout</h2>
+<p><strong>Environment Groups</strong> provides scene setup and object placement. <strong>Depth Sorting &amp; Grouping</strong> moves a selection on Z, sorts it into groups by depth (thresholds are under <strong>Advanced</strong>) and scales group depth (its own foldout). <strong>Level Design</strong> has two tabs, <strong>Create Blockout</strong> and <strong>POI Guideline</strong>. Then come <strong>Create Light 2D</strong>, <strong>Scene &amp; Camera Preview</strong> and <strong>Placement Shortcuts</strong>. Section expansion is remembered for the current Editor session; headings and tabs indicate when Auto Group, camera sway, or the POI guide is on.</p>
+<h2 id="first-time-scene-setup">First-time scene setup</h2>
+<p><strong>Caution:</strong> Setup Environment Layers edits the project's Sorting Layers, which changes the draw order of every scene. <strong>Back up your project first.</strong></p>
+<ol>
+<li>Save the active scene and open <strong>Tools → RuinationSchool → 2.5D Placement</strong>.</li>
+<li>Click <strong>Setup Environment Layers</strong>. The tool creates Far, Default Decoration, Default Gameplay, Front, HUD, and UI groups, plus a URP 2D camera stack ordered <strong>Far (Base) → Mid → Front → HUD → UI (Overlay)</strong>.</li>
+<li>Setup may ask to add Sorting Layers <code>Far</code> and <code>Front</code>, and separately ask to add missing GameObject Layers. Read each confirmation: Far, Mid, Front, and HUD cameras need distinct GameObject Layers so their Culling Masks can isolate render groups. The built-in <code>UI</code> layer is reused. Existing layer names and assignments are preserved; setup does not re-layer existing scene objects.</li>
+<li>The Base camera (the one tagged MainCamera, or a new <code>[Toolkit Camera] Main Camera</code>) draws <strong>Far</strong> only. An orthographic camera is switched to perspective with the same framing on the play plane. The <strong>Mid</strong> camera also draws <code>Default</code>, so objects that are not in a group stay visible. <strong>Fix Culling Masks</strong> restores these masks. Existing camera stacks or incompatible camera setups are not silently replaced. For a scene with an older Environment Layers root, use <strong>Setup Far / Mid / Front / HUD / UI Cameras</strong> to add the camera stack separately.</li>
+</ol>
+<p>The camera stack uses one URP 2D Renderer. A camera's Culling Mask filters <strong>GameObject Layers</strong>; it does not filter Sorting Layers. Screen Space - Overlay canvases are drawn independently of the UI camera.</p>
+<h2 id="group-purposes">Group purposes</h2>
+<p>Hover a group name in <strong>Groups and Selection</strong> to see the same description.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Put here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Far</td>
+<td>Distant background behind the play area</td>
+</tr>
+<tr>
+<td>Default Decoration</td>
+<td>Ground and decoration the player does not interact with</td>
+</tr>
+<tr>
+<td>Default Gameplay</td>
+<td>The character layer and objects the player can interact with</td>
+</tr>
+<tr>
+<td>Front</td>
+<td>Foreground in front of the character</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>Information and symbols shown to the player, not clickable</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>User interface the player can click or interact with</td>
+</tr>
+</tbody>
+</table>
+<h2 id="move-objects-into-a-group">Move objects into a group</h2>
+<p>Select scene objects and click <strong>Move to Group</strong> to reparent them while preserving world position. The tool also assigns the corresponding GameObject Layer recursively through each selected hierarchy. <strong>Move &amp; Set Local Z to 0</strong> does the same and resets the selected roots' local Z relative to the destination group. Both commands support Undo and leave renderer Sorting Layer and Order unchanged.</p>
+<p>GameObject Layers also control Physics2D/3D collision filtering. After moving a character, platform, or collider, inspect <strong>Project Settings → Physics 2D / Physics → Layer Collision Matrix</strong> and confirm gameplay collisions still match the design.</p>
+<h2 id="depth-and-scene-view-controls">Depth and Scene View controls</h2>
+<ul>
+<li>Group visibility buttons hide or show groups in Scene View without disabling GameObjects or changing Game View visibility.</li>
+<li><strong>Scale Group Depth</strong>: choose a group and press <code>Edit Depth in Scene View</code>, then drag a Z arrow to spread its direct children apart in depth or bring them closer to the group plane. The Scene view turns to an angle while editing and returns when you press <code>Done</code> or <code>Esc</code>. One drag is one Undo step. Child hierarchy, X/Y, and local scale remain unchanged. If every child is on the group plane, dragging spreads them out in Order in Layer order (lowest order farthest). With Auto Group on, a child dragged past a threshold moves to that group.</li>
+<li><strong>Align Scene View to Main Camera</strong> aligns the editor view for checking scene depth. Use Game View for the final camera result.</li>
+<li><strong>Preview Game Camera Sway</strong> adds smooth, slow up/down and left/right drift to the Main Camera view in Edit Mode. Adjust <strong>Sway Strength</strong> in world units to check for visible gaps around the scene edges. The preview uses a temporary camera view-matrix override: it does not change or save camera Position, Rotation, or Scale in the Hierarchy. Turn it off to restore the normal view; it also resets when entering Play Mode or closing the scene.</li>
+<li><strong>POI Guideline</strong> draws a Scene View-only XY grid. Set horizontal/vertical spacing, origin, and guide Z. Tune spacing against the character's visible bounds and collider, including crouch height. The grid does not snap, move objects, or validate clearance.</li>
+</ul>
+<h2 id="placement-shortcuts-and-hierarchy-highlight">Placement shortcuts and Hierarchy highlight</h2>
+<ul>
+<li><strong>Hold Space + scroll</strong> in the Scene View: move the selected objects along world Z. Scrolling up increases Z. The default step is 0.5 world units per scroll notch and can be changed in <strong>Z Step per Scroll</strong>. Hold <strong>Shift</strong> while scrolling for one tenth of that step. One Space hold is one Undo step.</li>
+<li><strong>Hold Space + left/right click</strong> in the Scene View: swap the sprite of the selected <code>SpriteRenderer</code> objects.</li>
+<li><strong>Hold Space + Shift + left/right click</strong> in the Scene View: swap the <strong>whole prefab</strong> of the selected prefab instance for the previous/next prefab in the same folder (numeric name order, wrapping at the ends). Position, rotation, scale, parent, Hierarchy order and the root sprite's Sorting Layer/Order are kept. One Undo reverts it. If a child of a prefab is selected, the outermost prefab is swapped.
+<ul>
+<li>Works only on prefab instances. If the object is not one, or the folder holds a single prefab, a message appears in the Scene View.</li>
+<li>Overrides on the instance are lost on swap. You are asked once first, with a &quot;don't ask again&quot; option.</li>
+<li>Does not work in Play Mode or Prefab Mode.</li>
+<li>The set is the prefabs in the <strong>same</strong> folder, not subfolders. Put unrelated kinds of prefabs in separate folders.
+Left click goes to the previous image, right click to the next, wrapping at the ends. An image from a sprite sheet cycles within that sheet. A single image cycles through the single images in its folder (no subfolders; <code>_swaymap</code>, <code>_normal</code> and <code>_mask</code> files are skipped). Only the sprite changes, not the material, scale, collider or sorting. One Space hold is one Undo step.</li>
+</ul>
+</li>
+<li>Organizing image sets: keep one set per folder and name them like <code>rock_01</code>, <code>rock_02</code>. Order follows numeric name order (2 comes before 10).</li>
+<li><strong>F1</strong>: mirror the whole selection left to right around its shared center by inverting Scale X. Select a group's parent or several objects together.</li>
+<li>Rebind under <strong>Edit &gt; Shortcuts &gt; RuinationSchool &gt; Placement</strong>: <code>Depth Scroll (Hold)</code> for Space and <code>Flip Selection</code> for F1. Shortcuts work when the Scene View has focus, or when the Hierarchy has focus and the pointer is over the Scene View.</li>
+<li>Hover over a Hierarchy row to highlight the object in the Scene View without selecting it. Toggle it at <strong>Scene &amp; Camera Preview → Highlight on Hierarchy Hover</strong> in the 2.5D Placement window, and change the color with <strong>Highlight Color</strong> below it (<strong>Reset</strong> restores the default blue).</li>
+</ul>
+<h2 id="sorting-and-depth">Sorting and depth</h2>
+<p>Sorting Layer and Order in Layer control renderer sorting; GameObject Layers select camera visibility and collision filtering; Z supplies scene depth. These controls are separate. Set renderer sorting explicitly and inspect transparency sorting and the target Game camera after organizing a scene.</p>
+<p>New setup defaults use Far Z +20, Default groups at 0, and Front Z -5 along the camera's Z direction. These are starting offsets, not guarantees about final draw order.</p>
+<p>The camera stack, lighting, Canvas behavior, camera movement/zoom, and final images still need validation in the target Unity scene.</p>
+<h2 id="preparing-sprites">Preparing sprites</h2>
+<ul>
+<li><strong>Keep each object as its own image file</strong> and group related files in folders. Sprite stepping (Space + click) treats a folder as one set.</li>
+<li><strong>Use power-of-two sizes</strong> for width and height, for example 128 × 128, 256 × 256, 512 × 512 or 512 × 128.</li>
+<li><strong>Avoid sides smaller than 128 pixels.</strong> When an object is smaller than that, try to combine it with other small art into one image, for example several pebbles as one cluster.</li>
+<li><strong>Pack the files with Unity's Sprite Atlas</strong> (<strong>Create &gt; 2D &gt; Sprite Atlas</strong>, then add the folders under <strong>Objects for Packing</strong>). The source files stay separate. An atlas can reduce draw calls for sprites that are drawn one after another with the same material; it does not reduce overlapping pixels.</li>
+</ul>
+<h2 id="shortcut-settings">Shortcut settings</h2>
+<p><strong>Placement Shortcuts &gt; Open Shortcut Settings</strong> opens Unity's Shortcuts window on <strong>RuinationSchool</strong>. Sprite and prefab stepping also work with Space + click; you can assign extra keys there.</p>
+<h2 id="create-blockout">Create Blockout</h2>
+<p><strong>Purpose:</strong> a blockout is made to hide whatever is sorted below the Default Sorting Layer, such as Far.</p>
+<p>Build the level path and structure first, then place decorations. Create Blockout draws a solid, unlit 2D polygon for blocking out ground, platforms and walls. Test that the route plays well before dressing the scene.</p>
+<ol>
+<li>Open <strong>Create Blockout</strong> in 2.5D Placement and click the button.</li>
+<li>Click corners in the Scene view. Click the first point or press <strong>Enter</strong> to finish; <strong>Backspace</strong> removes the last point; <strong>Esc</strong> cancels.</li>
+<li>Press <strong>Edit</strong> on a blockout in the list to change it: drag points, click a small edge dot to add one, or <strong>Ctrl/Cmd + click</strong> a point to delete it.</li>
+</ol>
+<p>The section lists every blockout in the loaded scenes: the eye hides it in Scene View, clicking the name selects it, double-clicking frames it, and <strong>Edit</strong> selects and frames it ready for point editing.</p>
+<p>A blockout is placed under <strong>Default Gameplay &gt; Blockout</strong> (or <strong>[Blockouts]</strong> if the groups are not set up), on Sorting Layer <strong>Default</strong> with Order in Layer <strong>-1000</strong>. It covers everything on earlier Sorting Layers such as Far, while Default sprites with a higher order draw over it. Alpha is ignored, and 2D lights and shadows do not affect it.</p>
+<h2 id="auto-decorate">Auto Decorate</h2>
+<p>Select a blockout and press <code>Add Auto Decorate</code> (Level Design &gt; Create Blockout). This adds a <strong>Blockout Decor</strong> component, so each blockout keeps its own settings.</p>
+<ul>
+<li><strong>Art Folder</strong>: sprites or prefabs. Optional subfolders <code>Top</code>, <code>Side</code>, <code>Bottom</code> and <code>Fill</code> use art only in that place.</li>
+<li><strong>Top / Side / Bottom / Fill Folder</strong> (optional): art for that place from another folder. Top edges are drawn over side edges, sides over bottoms, and the Fill Center art over all of them.</li>
+<li><strong>Corner Size</strong> sets how big the square or short piece closing a sharp corner is, relative to Edge Width.</li>
+<li><strong>Inner On Top</strong> (on by default) instead draws pieces farther inside the blockout over those nearer the outline.</li>
+<li><strong>Fill Margin</strong> keeps the Fill Center art that far from the outline (times Edge Width), so the rim stays visible.</li>
+<li><strong>Inner Darker</strong> tints the sprites darker the farther inside they are (0 turns it off).</li>
+<li><strong>Edge Width / Overhang</strong>: how deep the outline is covered and how far pieces may stick out (never more than half of Edge Width).</li>
+<li><strong>Rotation</strong> (per place): <code>Upright</code> or <code>Outward</code>, a random range in degrees, and an angle offset for art not drawn top-up.</li>
+<li>Corners that turn about 90 degrees are placed first, with square images (same width and height) when the folder has any.</li>
+<li>Long images (one side 1.8 times the other or more) end at a sharp corner instead of crossing it; a shorter piece is laid over the joint when the folder has one.</li>
+<li><strong>Generate</strong> walks the outline, then fills gaps in the outer rim (found from the sprites' alpha) with pieces seated on the outline. <strong>Reroll</strong> uses a new seed.</li>
+<li>The pieces go into a child named <code>&lt;blockout&gt; Decor</code>. Generate and Clear replace it; <strong>Detach</strong> keeps it for hand editing. All of these support Undo.</li>
+</ul>
+<h2 id="blockout-depth-prepass-optional">Blockout Depth Prepass (optional)</h2>
+<p>A blockout only covers what is behind it: the GPU still draws those pixels. This renderer feature skips the pixels of the base camera (Far) that lie behind a blockout. It writes depth only and changes no colours.</p>
+<p><strong>Turn on:</strong> select your 2D Renderer asset, then <strong>Add Renderer Feature &gt; Blockout Depth Prepass</strong>. Untick it to turn it off.</p>
+<ul>
+<li><strong>Cover every blockout edge with art.</strong> A blur or distortion effect can pull the skipped (empty) pixels out past the blockout and leave a seam along bare parts of the edge. Art over the whole outline hides it.</li>
+<li>Needs the camera stack made by the toolkit (the base camera draws Far only). With one camera that draws everything, it does nothing.</li>
+<li>Needs <strong>Depth/Stencil Buffer</strong> on the 2D Renderer.</li>
+<li>It works in Game view, not Scene View.</li>
+<li>It only helps where drawing overlapping pixels is the bottleneck and blockouts fill much of the screen. Measure GPU time on your target device.</li>
+</ul>
+<h2 id="half-resolution-far-optional">Half Resolution Far (optional)</h2>
+<p>Add <strong>Component &gt; Side-Scrolling Environment Toolkit &gt; Half Resolution Far</strong> to the base camera of the stack (the one that draws Far). Far is drawn at a lower resolution and stretched over the screen, while Mid, Front, HUD and UI stay sharp. <strong>Scale</strong> 0.5 draws a quarter of the Far pixels.</p>
+<p>It helps when Far has many large overlapping sprites. It costs an extra camera and a copy to the screen, so a light Far layer can get slower. Far also looks softer. Remove or disable the component to go back.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
