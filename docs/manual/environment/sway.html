@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Sway &amp; Wind | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Sway &amp; Wind | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sway--wind">Sway &amp; Wind</h1>
+
+<p><em>Part of 2.5D Environment (coming soon).</em></p>
+<p>Make grass, leaves, branches and cloth move, bend to wind, and react when something hits them or walks past. The motion is drawn on the GPU: colliders, hitboxes and Transforms do not move.</p>
+<h2 id="set-up-a-sprite">Set up a sprite</h2>
+<ol>
+<li>Import the sprite with <strong>Mesh Type = Tight</strong>, and put its <strong>pivot</strong> where it is held (the base of a branch or bush).</li>
+<li>Paint a grayscale <strong>Sway Mask</strong> that matches the sprite: black stays still, white moves most.</li>
+<li>In the Sprite Editor choose <strong>RuinationSchool / Subdivide Mesh</strong> so the sprite has enough vertices to bend. Start with a grid cell size of 25% and lower it only where you need more.</li>
+<li>Select the sprite or scene object, open <strong>Tools → RuinationSchool → Sway Tools</strong> and click <strong>Add This Sprite to Preset</strong>. This creates, or reuses, a matching preset and material.</li>
+<li>Assign the Sway Mask on the material, open the <strong>Sway</strong> preview in the Scene view and adjust the movement.</li>
+</ol>
+<h2 id="presets">Presets</h2>
+<p>Each preset pairs one sprite with one material and holds how it responds to a hit: strength, maximum angle, spring frequency and damping. Editing a preset affects every sprite that uses it. You can copy settings from one preset to another while keeping each sprite and texture.</p>
+<h2 id="forces">Forces</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impact Emitter</td>
+<td>One hit: a sword swing, a landing, an explosion. Instant, or a wave that grows outward.</td>
+</tr>
+<tr>
+<td>Movement Wind Emitter</td>
+<td>A character or rolling rock that leaves a trail through the grass.</td>
+</tr>
+<tr>
+<td>Wind Area</td>
+<td>Continuous wind in a rectangle, with fade in and out and per-sprite variation.</td>
+</tr>
+</tbody>
+</table>
+<p>Each one can affect chosen Sorting Layers, GameObject layers, or every swaying sprite. Add them from <strong>Sway Tools → Add-ons</strong>.</p>
+<h2 id="also-included">Also included</h2>
+<ul>
+<li>Shaders with and without depth fog.</li>
+<li>Emission maps, scene and box colour modifiers, and emission areas with a breathing glow.</li>
+<li>An <strong>X Orbit Pivot Influence</strong> setting, from sliding freely to swinging around the pivot.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>For ground, walls and other rigid props, use the fog-only shader from <a href="depth-fog.html">Z Depth Fog</a> instead. It avoids work the GPU does not need.</li>
+<li>Forces are measured in world X and Y. Z is ignored, so use layer filters where foreground and background overlap.</li>
+<li>A smaller mesh grid means more vertices. Choose the detail from what you see in the game camera.</li>
+<li>Tested on desktop. Mobile performance has not been verified, so profile on your target device.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
