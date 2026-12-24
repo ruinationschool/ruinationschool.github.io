@@ -6,14 +6,14 @@
 <title>2.5D Placement API - Ruination School</title>
 <meta name="description" content="Scripting reference for 2.5D Placement.">
 <link rel="icon" href="../img/logo.png">
-<link rel="stylesheet" href="../style.css?v=1882993227">
+<link rel="stylesheet" href="../style.css?v=462726150">
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="../index.html"><img src="../img/mark.png" alt=""><span>RUINATION SCHOOL</span></a>
 <nav><a href="../index.html">Assets</a><a href="../docs/index.html" class="on">API docs</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap doc"><p><a href="index.html">API docs</a> / <a href="../assets/2-5d-placement.html">2.5D Placement</a></p>
+<div class="wrap docs"><aside class="side"><input type="search" placeholder="Search..." aria-label="Search the documentation"><section><strong>Getting started</strong><a href="#overview">Overview</a></section><section><strong>Runtime components</strong><a href="#blockout2d">Blockout2D</a><a href="#halffar">ToolkitHalfResolutionFar</a><a href="#stacksync">ToolkitCameraStackSync</a></section><section><strong>Rendering</strong><a href="#prepass">BlockoutDepthPrepass</a></section><section><strong>Editor</strong><a href="#atmosphere">AtmospherePrototypeFactory (Editor only)</a><a href="#menus">Menus and shortcut IDs</a></section></aside><main class="doc"><span id="overview"></span><p><a href="index.html">API docs</a> / <a href="../assets/2-5d-placement.html">2.5D Placement</a></p>
 
 <h1>2.5D Placement API</h1>
 <p>Side-Scrolling Environment Toolkit, Unity 6 (6000.3) with URP 2D 17.3.</p>
@@ -24,14 +24,7 @@ Editor assembly: <code>RuinationSchool.SideScrollingEnvironmentToolkit.Editor</c
 
 <p>This page lists what your own scripts can use. Using the window itself is described in <code>PlacementGuide.md</code>. Types not listed here are internal and can change between versions.</p>
 
-<ul>
-  <li><a href="#blockout2d">Blockout2D</a></li>
-  <li><a href="#halffar">ToolkitHalfResolutionFar</a></li>
-  <li><a href="#stacksync">ToolkitCameraStackSync</a></li>
-  <li><a href="#prepass">BlockoutDepthPrepass</a></li>
-  <li><a href="#atmosphere">AtmospherePrototypeFactory (Editor)</a></li>
-  <li><a href="#menus">Menus and shortcut IDs</a></li>
-</ul>
+
 
 <h2 id="blockout2d">Blockout2D</h2>
 <p><code>public sealed class Blockout2D : MonoBehaviour</code> (runtime)</p>
@@ -110,7 +103,18 @@ half.enabled = false;   // back to full resolution</code></pre>
 </table>
 <p>The depth scroll (hold Space) and flip selection (F1) shortcuts are listed in the same place.</p>
 
-</main>
+</main></div><script>
+const links=[...document.querySelectorAll('.side a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const mark=()=>{let n=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)n=i});
+if(innerHeight+scrollY>=document.body.scrollHeight-4)n=heads.length-1;links.forEach((a,i)=>a.classList.toggle('on',i===n))};
+addEventListener('scroll',mark,{passive:true});mark();
+document.querySelector('.side input').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+links.forEach((a,i)=>{let t=a.textContent,el=heads[i];if(el.tagName==='H2')for(let n=el.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)t+=n.textContent;
+a.hidden=!!q&&!t.toLowerCase().includes(q)});
+document.querySelectorAll('.side section').forEach(s=>s.hidden=![...s.querySelectorAll('a')].some(a=>!a.hidden))});
+document.querySelectorAll('.doc pre').forEach(p=>{const code=p.innerText,b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>navigator.clipboard.writeText(code).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)});p.append(b)});
+</script>
 <footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
 </body>
 </html>
