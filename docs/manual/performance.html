@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Performance tests | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Performance tests | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="performance-tests">Performance tests</h1>
+
+<p>These are the measurements we have, with the conditions they were taken in. They compare settings on one machine. They do not predict the frame rate of your game, so measure in your own project and on your target device.</p>
+<p><strong>Test machine:</strong> NVIDIA GeForce GTX 1650 (about 4 GB), AMD Ryzen 7 3750H, 24 GB RAM, Windows 11, Unity 6000.3.8f1. All tests ran in the Unity Editor, not in a player build.</p>
+<h2 id="25d-placement-blockout">2.5D Placement: blockout</h2>
+<p><strong>Scene:</strong> 1920x1080, Play Mode. 100 large semi-transparent sprites hidden behind a blockout, plus 20 stacked in front. This is a favourable case for the depth prepass, because everything behind is covered. GPU time is the median of 120 frames.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>GPU time</th>
+<th>With Distance Blur on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both off</td>
+<td>4.59 ms</td>
+<td>52.72 ms</td>
+</tr>
+<tr>
+<td>Blockout Depth Prepass</td>
+<td>3.08 ms</td>
+<td>52.35 ms</td>
+</tr>
+<tr>
+<td>Half Resolution Far</td>
+<td>2.61 ms</td>
+<td>51.21 ms</td>
+</tr>
+<tr>
+<td>Both on</td>
+<td>3.78 ms</td>
+<td>51.31 ms</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Without blur, the depth prepass saved about 1.5 ms in this scene.</li>
+<li>With Distance Blur on, neither option made a meaningful difference.</li>
+<li>Turning both on was slower than either one alone. We do not know why yet.</li>
+</ul>
+<p>With 25 and 50 sprites behind the blockout, median frame times of all four settings were within about 1.3 ms of each other, so there was little to gain.</p>
+<h2 id="flowify">Flowify</h2>
+<p><strong>Scene:</strong> full 1024x1024 quads drawn on top of each other, median of 7 runs. The times include the cost of measuring, so compare them only with each other. &quot;Before&quot; and &quot;after&quot; are before and after our shader optimization.</p>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Layers</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smoke (Flowify2D)</td>
+<td>32</td>
+<td>54.7 ms</td>
+<td>23.7 ms</td>
+</tr>
+<tr>
+<td>Fire (Flowify2D)</td>
+<td>32</td>
+<td>41.9 ms</td>
+<td>13.7 ms</td>
+</tr>
+<tr>
+<td>Lavafall (Flowify2D)</td>
+<td>32</td>
+<td>40.8 ms</td>
+<td>17.4 ms</td>
+</tr>
+<tr>
+<td>Electric (Flowify2D)</td>
+<td>32</td>
+<td>40.9 ms</td>
+<td>17.5 ms</td>
+</tr>
+<tr>
+<td>Curl (PigmentCurl)</td>
+<td>8</td>
+<td>80.8 ms</td>
+<td>35.0 ms</td>
+</tr>
+<tr>
+<td>CurlSmoke (PigmentCurl)</td>
+<td>8</td>
+<td>166.4 ms</td>
+<td>55.4 ms</td>
+</tr>
+<tr>
+<td>CurlDrift (PigmentCurl)</td>
+<td>8</td>
+<td>130.8 ms</td>
+<td>39.0 ms</td>
+</tr>
+<tr>
+<td>MagicEnergy 2 (PigmentCurl)</td>
+<td>8</td>
+<td>138.5 ms</td>
+<td>41.4 ms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distance-blur">Distance Blur</h2>
+<p><strong>Scene:</strong> 1080p, median render time in the Editor.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance Blur off / on (with a water scene also loaded)</td>
+<td>7.6 ms / 14.7 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Cost by Transition Steps, from a separate test with another scene loaded:</p>
+<table>
+<thead>
+<tr>
+<th>Transition</th>
+<th>Render time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No transition</td>
+<td>8.5 ms</td>
+</tr>
+<tr>
+<td>2 steps</td>
+<td>10.6 ms</td>
+</tr>
+<tr>
+<td>3 steps</td>
+<td>11.3 ms</td>
+</tr>
+<tr>
+<td>4 steps</td>
+<td>12.2 ms</td>
+</tr>
+<tr>
+<td>6 steps</td>
+<td>14.8 ms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="water-surface">Water Surface</h2>
+<p><strong>Scene:</strong> 1920x1080, CPU and GPU together, average of 3 runs. Runs varied by about 1 to 2 ms.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Render time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No water</td>
+<td>5.2 ms</td>
+</tr>
+<tr>
+<td>Classic</td>
+<td>9.4 ms</td>
+</tr>
+<tr>
+<td>Render Pass</td>
+<td>10.1 ms</td>
+</tr>
+<tr>
+<td>Draw First</td>
+<td>10.8 ms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-measured-yet">Not measured yet</h2>
+<p>Blur &amp; Distort Area and Ghostrail have no timing results yet. Nothing here was measured on mobile, on another GPU or in a player build.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
