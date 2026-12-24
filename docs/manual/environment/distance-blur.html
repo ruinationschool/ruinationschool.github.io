@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Distance Blur | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Distance Blur | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="distance-blur">Distance Blur</h1>
+
+<p><em>Part of 2.5D Environment (coming soon).</em></p>
+<p>Distance Blur is a URP 2D Renderer Feature that keeps the play area sharp and blurs what is farther from, or closer to, the focus. The blur grows with distance from the camera, so a layered scene gets depth without blurred copies of your art.</p>
+<h2 id="set-up">Set up</h2>
+<ol>
+<li>Add <strong>Distance Blur Feature</strong> to your 2D Renderer.</li>
+<li>Add the <strong>Distance Blur</strong> component to any object in the scene. One can be active at a time.</li>
+<li>Pick the focus, then adjust <strong>Sharp Front</strong> and <strong>Sharp Behind</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Focus mode</th>
+<th>The sharp area sits at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Follow Target</td>
+<td>the Z position of a target object</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>a fixed world Z</td>
+</tr>
+<tr>
+<td>Relative To Camera</td>
+<td>a set distance ahead of the Main Camera, following it smoothly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Far Blur, Near Blur</td>
+<td>Blur radius behind and in front of the sharp area, as a fraction of screen height</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td>Distance over which the blur grows from sharp to full</td>
+</tr>
+<tr>
+<td>Transition Steps</td>
+<td>Number of blur levels in the transition. More is smoother and costs more</td>
+</tr>
+<tr>
+<td>Smooth Time</td>
+<td>How softly the focus follows, in Play Mode</td>
+</tr>
+<tr>
+<td>Cameras</td>
+<td>Which cameras are blurred. Empty means the Main Camera</td>
+</tr>
+<tr>
+<td>Show Slices</td>
+<td>Tints the near area red and the far area blue, so you can see the ranges</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-objects-are-blurred">How objects are blurred</h2>
+<ul>
+<li><strong>Opaque meshes</strong> blur per pixel, continuously with depth.</li>
+<li><strong>Sprites and transparent meshes</strong> are placed by their pivot (or their Sorting Group's pivot), so each one blurs evenly.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Blurred layers do not receive 2D Light.</li>
+<li>Put a sprite's pivot where you want its distance to be. A very large sprite with its pivot in the sharp area widens that area when the camera tilts.</li>
+<li>Objects seen through water blur by the distance of the water surface.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
