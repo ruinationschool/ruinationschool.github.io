@@ -110,12 +110,12 @@
 </tr>
 <tr>
 <td>Effects</td>
-<td>Tint, opacity, small wave distortion</td>
+<td>Tint, opacity, small wave distortion, ripples</td>
 <td>Tint, opacity, noise distortion, ripples, blur</td>
 </tr>
 <tr>
 <td>Edit Mode preview</td>
-<td>No, Play Mode only</td>
+<td>Yes</td>
 <td>Yes</td>
 </tr>
 </tbody>
@@ -125,7 +125,7 @@
 <li>Drag <code>2DReflection_Prototype.prefab</code> from <code>WaterReflection/Samples</code> into the scene, or use <strong>Add Component → RuinationSchool → SideScape → 2DReflection</strong> on your own water sprite.</li>
 <li>Make sure the scene has a camera tagged Main Camera, or assign <strong>Source Camera</strong>.</li>
 <li>Choose the GameObject Layers to reflect in <strong>Reflection Culling Mask</strong>.</li>
-<li>Adjust <strong>Surface Local Y</strong> until the waterline matches the water you see, then press Play.</li>
+<li>Adjust <strong>Surface Local Y</strong> until the waterline matches the water you see. The Scene View shows the result without pressing Play.</li>
 </ol>
 <table>
 <thead>
@@ -151,9 +151,17 @@
 <td>Sorting Order Offset</td>
 <td>Draw order of the reflection against the water sprite</td>
 </tr>
+<tr>
+<td>Clip Below Surface</td>
+<td>Keeps things under the waterline out of the reflection with a perspective camera</td>
+</tr>
+<tr>
+<td>Ripple Strength, Ripple Speed</td>
+<td>How splashes and impacts bend the reflection; 0 ignores them</td>
+</tr>
 </tbody>
 </table>
-<p>It supports a horizontal waterline only, with no refraction and no special handling of camera stacks.</p>
+<p>It supports a horizontal waterline only, with no refraction.</p>
 <h2 id="planar-z-reflection">Planar Z Reflection</h2>
 <ol>
 <li>Drag <code>PlanarZReflection_Prototype.prefab</code> from <code>WaterReflection/PlanarZ/Samples</code> into the scene at the water height.</li>
@@ -188,13 +196,19 @@
 <td>Clip Plane Offset</td>
 <td>Keep at 0; try a small negative value if the contact edge is cut</td>
 </tr>
+<tr>
+<td>Ripple Strength, Ripple Speed</td>
+<td>How splashes and impacts bend the reflection; 0 ignores them</td>
+</tr>
 </tbody>
 </table>
 <p>Noise texture, noise strength and ripple spacing are on the material in <strong>Reflection Template</strong>.</p>
+<h2 id="ripples-from-splashes-and-impacts">Ripples from splashes and impacts</h2>
+<p>Both components react to <a href="environment-reaction.html">Environment Reaction</a> impacts and moving wind, and to <code>WaterSurfaceBody.AddRipple</code> and <code>AddBlast</code> from your scripts, even without a Water Surface in the scene. The ring only bends the reflected picture.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li><strong>Use it when:</strong> You only want a mirrored image, without waves, splashes or floating objects.</li>
-<li><strong>Avoid:</strong> Many reflections on screen. Each one renders the scene again for every camera.</li>
+<li><strong>Avoid:</strong> Many reflections on screen. Each visible one renders the scene again; off-screen ones are skipped.</li>
 <li>Layers are GameObject Layers, not Sorting Layers.</li>
 </ul>
 

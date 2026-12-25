@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SunRay2DScreenSpaceSource | Ruination School Docs ">
       
-      <meta name="description" content="ตัวกำหนดต้นกำเนิดแสง SunRay แบบ 2D Screen Space อิงตำแหน่ง Transform ของ GameObject และ Alpha ของ Sprite ทำหน้าที่ลงทะเบียน Source ที่เปิดใช้งาน ส่งค่าตำแหน่ง ทิศทาง และพารามิเตอร์การกระจายแสงให้ Material ของ Render Pass ในแต่ละกล้อง รองรับการเลือกรูปแบบการแตกของลำแสง (Off / Noise / Voronoi / Mixed) ปรับความเร็วการเคลื่อนไหว และเลือกใช้ค่าเริ่มต้นจาก Renderer Feature ได้ แนวคิด: Sprite alpha เป็นหน้ากากกำเนิดแสง ส่วนตำแหน่ง Transform เป็นจุดกำเนิด; ความเข้มคุมการผสมแสงที่ได้จากหน้ากาก Flow: ลงทะเบียน Source -&amp;gt; ตรวจ Sprite/กล้อง -&amp;gt; ส่งพารามิเตอร์ -&amp;gt; วาด alpha และ composite แสงกับฉาก; ระวังการเพิ่มความเข้มมากเกินไปจนต้นกำเนิดล้นเป็นสีขาว ปัญหาเดิมที่ควรระวัง: Radial Length ต่ำทำให้ตัวอย่าง alpha ไปไม่ถึงต้นกำเนิด และ Max Screen Radius ต่ำจำกัดระยะบนจอ ขอบแสง: เกลี่ยหน้ากากก่อนตรวจการบัง แล้วใช้หน้ากากเดียวกับ core/radial; อย่าตัดกลับด้วย silhouette เดิมหรือแบ่งน้ำหนักใน/นอกจนเกิดขอบเข้ม">
+      <meta name="description" content="Source of a 2D screen-space SunRay, placed by the GameObject&#39;s Transform and shaped by the Sprite&#39;s alpha. Registers enabled sources and passes position, direction and scattering settings to each camera&#39;s render pass material. Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature. Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended. Flow: register source -&amp;gt; check sprite and camera -&amp;gt; send parameters -&amp;gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white. Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach. Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -97,13 +97,13 @@ Class SunRay2DScreenSpaceSource
   
   </div>
 
-  <div class="markdown summary"><p>ตัวกำหนดต้นกำเนิดแสง SunRay แบบ 2D Screen Space อิงตำแหน่ง Transform ของ GameObject และ Alpha ของ Sprite
-ทำหน้าที่ลงทะเบียน Source ที่เปิดใช้งาน ส่งค่าตำแหน่ง ทิศทาง และพารามิเตอร์การกระจายแสงให้ Material ของ Render Pass ในแต่ละกล้อง
-รองรับการเลือกรูปแบบการแตกของลำแสง (Off / Noise / Voronoi / Mixed) ปรับความเร็วการเคลื่อนไหว และเลือกใช้ค่าเริ่มต้นจาก Renderer Feature ได้
-แนวคิด: Sprite alpha เป็นหน้ากากกำเนิดแสง ส่วนตำแหน่ง Transform เป็นจุดกำเนิด; ความเข้มคุมการผสมแสงที่ได้จากหน้ากาก
-Flow: ลงทะเบียน Source -&gt; ตรวจ Sprite/กล้อง -&gt; ส่งพารามิเตอร์ -&gt; วาด alpha และ composite แสงกับฉาก; ระวังการเพิ่มความเข้มมากเกินไปจนต้นกำเนิดล้นเป็นสีขาว
-ปัญหาเดิมที่ควรระวัง: Radial Length ต่ำทำให้ตัวอย่าง alpha ไปไม่ถึงต้นกำเนิด และ Max Screen Radius ต่ำจำกัดระยะบนจอ
-ขอบแสง: เกลี่ยหน้ากากก่อนตรวจการบัง แล้วใช้หน้ากากเดียวกับ core/radial; อย่าตัดกลับด้วย silhouette เดิมหรือแบ่งน้ำหนักใน/นอกจนเกิดขอบเข้ม</p>
+  <div class="markdown summary"><p>Source of a 2D screen-space SunRay, placed by the GameObject's Transform and shaped by the Sprite's alpha.
+Registers enabled sources and passes position, direction and scattering settings to each camera's render pass material.
+Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature.
+Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended.
+Flow: register source -&gt; check sprite and camera -&gt; send parameters -&gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white.
+Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach.
+Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -570,7 +570,7 @@ public class SunRay2DScreenSpaceSource : MonoBehaviour</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>สั่งรีเฟรชหน้า Preview ใน Scene View และ Player Loop โดยไม่แก้ไข Material Asset ต้นฉบับโดยตรง</p>
+  <div class="markdown level1 summary"><p>Repaints the Scene View and player loop without editing the source material asset.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -600,7 +600,7 @@ public class SunRay2DScreenSpaceSource : MonoBehaviour</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>รีเซ็ตค่าทั้งหมดของ SunRay Source กลับไปเป็นค่าเริ่มต้น</p>
+  <div class="markdown level1 summary"><p>Resets every value of the SunRay source to its default.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

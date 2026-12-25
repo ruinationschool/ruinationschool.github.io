@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>UI Effects | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="UI Effects | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ui-effects">UI Effects</h1>
+
+<p>Light and smoke layers for your own buttons and text, with two components that fade them and make them answer the player. Open <strong>Tools → RuinationSchool → SideScape</strong> and go to the <strong>UI Effects</strong> page.</p>
+<h2 id="effect-layers">Effect layers</h2>
+<p>The prefabs are in <code>UI/Samples/Prefabs</code>. Drag one onto a Canvas object:</p>
+<table>
+<thead>
+<tr>
+<th>Where you put it</th>
+<th>Result</th>
+<th>Prefabs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As a child of your element</td>
+<td>Draws over it</td>
+<td>Shine</td>
+</tr>
+<tr>
+<td>As a sibling above it in the Hierarchy</td>
+<td>Draws behind it</td>
+<td>Glow Behind, Smoke Behind, Electric, Slime, Burst</td>
+</tr>
+</tbody>
+</table>
+<p><code>UI_FX_LevelUp</code> and <code>UI_FX_ScreenBackground</code> are ready-made banner and background examples.</p>
+<p>Prefabs share their materials. To tune one on its own, duplicate the material and assign the copy, or use an override.</p>
+<p>The UI version of <a href="flowify.html">Flowify</a> has Alpha, Additive, Premultiply and Multiply blend modes.</p>
+<h2 id="ui-fade--override">UI Fade &amp; Override</h2>
+<p>Fades an element and its children through its Canvas Group, and gives this element its own values of the material.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fade In</td>
+<td>Seconds to appear each time the object is enabled</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>Seconds fully visible; 0 stays until <code>Hide()</code> is called</td>
+</tr>
+<tr>
+<td>Fade Out</td>
+<td>Seconds to disappear; the object is then disabled</td>
+</tr>
+<tr>
+<td>Ignore Time Scale</td>
+<td>Keep fading while the game is frozen</td>
+</tr>
+<tr>
+<td>Override</td>
+<td>Tick a material value to set it for this element only</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">banner.Play();   // show and fade in
+banner.Hide();   // fade out now
+</code></pre>
+<p>An element with an override no longer batches with the others.</p>
+<h2 id="ui-button-highlight">UI Button Highlight</h2>
+<p>Put it on a button, or any object that receives raycasts, and list the effect layers to change. It has a look for <strong>Normal</strong>, <strong>Hover</strong>, <strong>Selected</strong> and <strong>Pressed</strong>. Each look can set alpha, tint, scale, flow speed, distortion, emission and an idle pulse, and can raise an event. It follows the Event System, so mouse, keyboard and gamepad all work. A button that is not interactable stays Normal. Code with its own selection system calls <code>SetState</code>.</p>
+<p>Both components use <code>SideScapeClock</code>, so <a href="pause.html">pausing effects</a> holds them.</p>
+<p>See also: <a href="cut-in.html">Cut In</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

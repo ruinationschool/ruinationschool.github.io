@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class WaterReflection | Ruination School Docs ">
       
-      <meta name="description" content="Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture; a water-shaped sprite samples that image below its horizontal surface line. Flow: follow the selected source camera -&amp;gt; mirror its view across water Y -&amp;gt; render selected GameObject Layers to a RT -&amp;gt; draw a child overlay.">
+      <meta name="description" content="Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture; a water-shaped sprite samples that image below its horizontal surface line. Flow: before the source camera or the Scene View renders, if the water is in view -&amp;gt; mirror that camera across water Y -&amp;gt; clip what is below the line -&amp;gt; render selected GameObject Layers to a RT -&amp;gt; draw a child overlay. Works in Edit Mode.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -99,7 +99,8 @@ Class WaterReflection
 
   <div class="markdown summary"><p>Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture;
 a water-shaped sprite samples that image below its horizontal surface line.
-Flow: follow the selected source camera -&gt; mirror its view across water Y -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay.</p>
+Flow: before the source camera or the Scene View renders, if the water is in view -&gt; mirror that camera across water Y -&gt;
+clip what is below the line -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay. Works in Edit Mode.</p>
 </div>
   <div class="markdown conceptual"></div>
 

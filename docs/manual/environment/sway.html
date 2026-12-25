@@ -134,7 +134,7 @@
 <li>Import the sprite with <strong>Mesh Type = Tight</strong>, and put its <strong>pivot</strong> where it is held (the base of a branch or bush).</li>
 <li>Paint a grayscale <strong>Sway Mask</strong> that matches the sprite: black stays still, white moves most.</li>
 <li><a href="prepare-sprite.html#subdivide-mesh">Subdivide the sprite's mesh</a> so it has enough vertices to bend: in the Sprite Editor choose <strong>RuinationSchool / Subdivide Mesh</strong>. The default <strong>Cell Size %</strong> is 10; raise it if the sprite needs fewer vertices.</li>
-<li>Open <strong>Tools → RuinationSchool → Sway Tools → Sway</strong> and follow the three steps below.</li>
+<li>Open <strong>Tools → RuinationSchool → SideScape</strong>, choose the <strong>Sway &amp; Wind</strong> card, go to the <strong>Sway</strong> tab and follow the three steps below.</li>
 </ol>
 <h3 id="the-sway-tab">The Sway tab</h3>
 <ol>
@@ -287,7 +287,7 @@
 <li>Editing a material changes every sprite that uses it. The window shows how many there are in the loaded scenes. Different materials cannot be batched together, so split them only when they really need different values.</li>
 </ul>
 <h2 id="upgrading-from-presets">Upgrading from presets</h2>
-<p>Earlier versions stored the hit response in presets. Open your scene and choose <strong>Tools → RuinationSchool → Migrate Sway Presets to Materials</strong> (or <strong>Migrate Presets</strong> in Sway Tools). The values are written into the materials and the preset files are kept. Until you migrate, the values in the material are used.</p>
+<p>Earlier versions stored the hit response in presets. Open your scene and press <strong>Migrate Presets</strong> in Sway Tools. The values are written into the materials and the preset files are kept. Until you migrate, the values in the material are used.</p>
 <ul>
 <li>Values specific to a scene can only be read from the open scene; open other scenes and check them.</li>
 <li>If one material had several presets, the first is written and the Console tells you. Duplicate the material to separate them.</li>

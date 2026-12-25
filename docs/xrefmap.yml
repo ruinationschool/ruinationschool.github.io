@@ -7,28 +7,6 @@ references:
   commentId: N:RuinationSchool.SideScape
   fullName: RuinationSchool.SideScape
   nameWithType: RuinationSchool.SideScape
-- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory
-  name: AtmospherePrototypeFactory
-  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html
-  commentId: T:RuinationSchool.SideScape.AtmospherePrototypeFactory
-  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory
-  nameWithType: AtmospherePrototypeFactory
-- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
-  name: Create(bool, Transform)
-  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html#RuinationSchool_SideScape_AtmospherePrototypeFactory_Create_System_Boolean_UnityEngine_Transform_
-  commentId: M:RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
-  name.vb: Create(Boolean, Transform)
-  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(bool, UnityEngine.Transform)
-  fullName.vb: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(Boolean, UnityEngine.Transform)
-  nameWithType: AtmospherePrototypeFactory.Create(bool, Transform)
-  nameWithType.vb: AtmospherePrototypeFactory.Create(Boolean, Transform)
-- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create*
-  name: Create
-  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html#RuinationSchool_SideScape_AtmospherePrototypeFactory_Create_
-  commentId: Overload:RuinationSchool.SideScape.AtmospherePrototypeFactory.Create
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create
-  nameWithType: AtmospherePrototypeFactory.Create
 - uid: RuinationSchool.SideScape.Blockout2D
   name: Blockout2D
   href: api/RuinationSchool.SideScape.Blockout2D.html
@@ -530,6 +508,84 @@ references:
   commentId: T:RuinationSchool.SideScape.BlurDistortAreaFadeExample
   fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample
   nameWithType: BlurDistortAreaFadeExample
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration
+  nameWithType: BlurDistortAreaFadeExample.FadeInDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeInDuration
+  nameWithType: BlurDistortAreaFadeExample.FadeInDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration
+  nameWithType: BlurDistortAreaFadeExample.FadeOutDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.FadeOutDuration
+  nameWithType: BlurDistortAreaFadeExample.FadeOutDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_Hide
+  commentId: M:RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide()
+  nameWithType: BlurDistortAreaFadeExample.Hide()
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_Hide_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Hide
+  nameWithType: BlurDistortAreaFadeExample.Hide
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_HoldDuration
+  commentId: P:RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration
+  nameWithType: BlurDistortAreaFadeExample.HoldDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.HoldDuration
+  nameWithType: BlurDistortAreaFadeExample.HoldDuration
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_IsPlaying
+  commentId: P:RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying
+  nameWithType: BlurDistortAreaFadeExample.IsPlaying
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.IsPlaying
+  nameWithType: BlurDistortAreaFadeExample.IsPlaying
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_Play
+  commentId: M:RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play()
+  nameWithType: BlurDistortAreaFadeExample.Play()
+- uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_Play_
+  commentId: Overload:RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.BlurDistortAreaFadeExample.Play
+  nameWithType: BlurDistortAreaFadeExample.Play
 - uid: RuinationSchool.SideScape.BlurDistortAreaFadeExample.PlayFade
   name: PlayFade()
   href: api/RuinationSchool.SideScape.BlurDistortAreaFadeExample.html#RuinationSchool_SideScape_BlurDistortAreaFadeExample_PlayFade
@@ -855,6 +911,147 @@ references:
   commentId: F:RuinationSchool.SideScape.BlurDistortAreaLoop.turbulence
   fullName: RuinationSchool.SideScape.BlurDistortAreaLoop.turbulence
   nameWithType: BlurDistortAreaLoop.turbulence
+- uid: RuinationSchool.SideScape.CutIn
+  name: CutIn
+  href: api/RuinationSchool.SideScape.CutIn.html
+  commentId: T:RuinationSchool.SideScape.CutIn
+  fullName: RuinationSchool.SideScape.CutIn
+  nameWithType: CutIn
+- uid: RuinationSchool.SideScape.CutIn.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.CutIn.FadeInDuration
+  fullName: RuinationSchool.SideScape.CutIn.FadeInDuration
+  nameWithType: CutIn.FadeInDuration
+- uid: RuinationSchool.SideScape.CutIn.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.FadeInDuration
+  nameWithType: CutIn.FadeInDuration
+- uid: RuinationSchool.SideScape.CutIn.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.CutIn.FadeOutDuration
+  fullName: RuinationSchool.SideScape.CutIn.FadeOutDuration
+  nameWithType: CutIn.FadeOutDuration
+- uid: RuinationSchool.SideScape.CutIn.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.FadeOutDuration
+  nameWithType: CutIn.FadeOutDuration
+- uid: RuinationSchool.SideScape.CutIn.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Hide
+  commentId: M:RuinationSchool.SideScape.CutIn.Hide
+  fullName: RuinationSchool.SideScape.CutIn.Hide()
+  nameWithType: CutIn.Hide()
+- uid: RuinationSchool.SideScape.CutIn.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Hide_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.Hide
+  nameWithType: CutIn.Hide
+- uid: RuinationSchool.SideScape.CutIn.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_HoldDuration
+  commentId: P:RuinationSchool.SideScape.CutIn.HoldDuration
+  fullName: RuinationSchool.SideScape.CutIn.HoldDuration
+  nameWithType: CutIn.HoldDuration
+- uid: RuinationSchool.SideScape.CutIn.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.HoldDuration
+  nameWithType: CutIn.HoldDuration
+- uid: RuinationSchool.SideScape.CutIn.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_IsPlaying
+  commentId: P:RuinationSchool.SideScape.CutIn.IsPlaying
+  fullName: RuinationSchool.SideScape.CutIn.IsPlaying
+  nameWithType: CutIn.IsPlaying
+- uid: RuinationSchool.SideScape.CutIn.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.IsPlaying
+  nameWithType: CutIn.IsPlaying
+- uid: RuinationSchool.SideScape.CutIn.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Play
+  commentId: M:RuinationSchool.SideScape.CutIn.Play
+  fullName: RuinationSchool.SideScape.CutIn.Play()
+  nameWithType: CutIn.Play()
+- uid: RuinationSchool.SideScape.CutIn.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Play_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.Play
+  nameWithType: CutIn.Play
+- uid: RuinationSchool.SideScape.CutIn.Setup(RuinationSchool.SideScape.CutInWindow,UnityEngine.GameObject,UnityEngine.GameObject)
+  name: Setup(CutInWindow, GameObject, GameObject)
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Setup_RuinationSchool_SideScape_CutInWindow_UnityEngine_GameObject_UnityEngine_GameObject_
+  commentId: M:RuinationSchool.SideScape.CutIn.Setup(RuinationSchool.SideScape.CutInWindow,UnityEngine.GameObject,UnityEngine.GameObject)
+  fullName: RuinationSchool.SideScape.CutIn.Setup(RuinationSchool.SideScape.CutInWindow, UnityEngine.GameObject, UnityEngine.GameObject)
+  nameWithType: CutIn.Setup(CutInWindow, GameObject, GameObject)
+- uid: RuinationSchool.SideScape.CutIn.Setup*
+  name: Setup
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_Setup_
+  commentId: Overload:RuinationSchool.SideScape.CutIn.Setup
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutIn.Setup
+  nameWithType: CutIn.Setup
+- uid: RuinationSchool.SideScape.CutIn.onClosed
+  name: onClosed
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_onClosed
+  commentId: F:RuinationSchool.SideScape.CutIn.onClosed
+  fullName: RuinationSchool.SideScape.CutIn.onClosed
+  nameWithType: CutIn.onClosed
+- uid: RuinationSchool.SideScape.CutIn.onOpened
+  name: onOpened
+  href: api/RuinationSchool.SideScape.CutIn.html#RuinationSchool_SideScape_CutIn_onOpened
+  commentId: F:RuinationSchool.SideScape.CutIn.onOpened
+  fullName: RuinationSchool.SideScape.CutIn.onOpened
+  nameWithType: CutIn.onOpened
+- uid: RuinationSchool.SideScape.CutInWindow
+  name: CutInWindow
+  href: api/RuinationSchool.SideScape.CutInWindow.html
+  commentId: T:RuinationSchool.SideScape.CutInWindow
+  fullName: RuinationSchool.SideScape.CutInWindow
+  nameWithType: CutInWindow
+- uid: RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial(UnityEngine.Material)
+  name: GetModifiedMaterial(Material)
+  href: api/RuinationSchool.SideScape.CutInWindow.html#RuinationSchool_SideScape_CutInWindow_GetModifiedMaterial_UnityEngine_Material_
+  commentId: M:RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial(UnityEngine.Material)
+  fullName: RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial(UnityEngine.Material)
+  nameWithType: CutInWindow.GetModifiedMaterial(Material)
+- uid: RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial*
+  name: GetModifiedMaterial
+  href: api/RuinationSchool.SideScape.CutInWindow.html#RuinationSchool_SideScape_CutInWindow_GetModifiedMaterial_
+  commentId: Overload:RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutInWindow.GetModifiedMaterial
+  nameWithType: CutInWindow.GetModifiedMaterial
+- uid: RuinationSchool.SideScape.CutInWindow.Progress
+  name: Progress
+  href: api/RuinationSchool.SideScape.CutInWindow.html#RuinationSchool_SideScape_CutInWindow_Progress
+  commentId: P:RuinationSchool.SideScape.CutInWindow.Progress
+  fullName: RuinationSchool.SideScape.CutInWindow.Progress
+  nameWithType: CutInWindow.Progress
+- uid: RuinationSchool.SideScape.CutInWindow.Progress*
+  name: Progress
+  href: api/RuinationSchool.SideScape.CutInWindow.html#RuinationSchool_SideScape_CutInWindow_Progress_
+  commentId: Overload:RuinationSchool.SideScape.CutInWindow.Progress
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.CutInWindow.Progress
+  nameWithType: CutInWindow.Progress
 - uid: RuinationSchool.SideScape.EnvironmentImpact
   name: EnvironmentImpact
   href: api/RuinationSchool.SideScape.EnvironmentImpact.html
@@ -2111,6 +2308,90 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ISwayImpactOverride.OverrideImpact
   nameWithType: ISwayImpactOverride.OverrideImpact
+- uid: RuinationSchool.SideScape.ITimedFade
+  name: ITimedFade
+  href: api/RuinationSchool.SideScape.ITimedFade.html
+  commentId: T:RuinationSchool.SideScape.ITimedFade
+  fullName: RuinationSchool.SideScape.ITimedFade
+  nameWithType: ITimedFade
+- uid: RuinationSchool.SideScape.ITimedFade.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ITimedFade.FadeInDuration
+  fullName: RuinationSchool.SideScape.ITimedFade.FadeInDuration
+  nameWithType: ITimedFade.FadeInDuration
+- uid: RuinationSchool.SideScape.ITimedFade.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.FadeInDuration
+  nameWithType: ITimedFade.FadeInDuration
+- uid: RuinationSchool.SideScape.ITimedFade.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ITimedFade.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ITimedFade.FadeOutDuration
+  nameWithType: ITimedFade.FadeOutDuration
+- uid: RuinationSchool.SideScape.ITimedFade.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.FadeOutDuration
+  nameWithType: ITimedFade.FadeOutDuration
+- uid: RuinationSchool.SideScape.ITimedFade.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_Hide
+  commentId: M:RuinationSchool.SideScape.ITimedFade.Hide
+  fullName: RuinationSchool.SideScape.ITimedFade.Hide()
+  nameWithType: ITimedFade.Hide()
+- uid: RuinationSchool.SideScape.ITimedFade.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.Hide
+  nameWithType: ITimedFade.Hide
+- uid: RuinationSchool.SideScape.ITimedFade.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ITimedFade.HoldDuration
+  fullName: RuinationSchool.SideScape.ITimedFade.HoldDuration
+  nameWithType: ITimedFade.HoldDuration
+- uid: RuinationSchool.SideScape.ITimedFade.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.HoldDuration
+  nameWithType: ITimedFade.HoldDuration
+- uid: RuinationSchool.SideScape.ITimedFade.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_IsPlaying
+  commentId: P:RuinationSchool.SideScape.ITimedFade.IsPlaying
+  fullName: RuinationSchool.SideScape.ITimedFade.IsPlaying
+  nameWithType: ITimedFade.IsPlaying
+- uid: RuinationSchool.SideScape.ITimedFade.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.IsPlaying
+  nameWithType: ITimedFade.IsPlaying
+- uid: RuinationSchool.SideScape.ITimedFade.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_Play
+  commentId: M:RuinationSchool.SideScape.ITimedFade.Play
+  fullName: RuinationSchool.SideScape.ITimedFade.Play()
+  nameWithType: ITimedFade.Play()
+- uid: RuinationSchool.SideScape.ITimedFade.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.ITimedFade.html#RuinationSchool_SideScape_ITimedFade_Play_
+  commentId: Overload:RuinationSchool.SideScape.ITimedFade.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ITimedFade.Play
+  nameWithType: ITimedFade.Play
 - uid: RuinationSchool.SideScape.IWindAreaListener
   name: IWindAreaListener
   href: api/RuinationSchool.SideScape.IWindAreaListener.html
@@ -2332,6 +2613,58 @@ references:
   commentId: F:RuinationSchool.SideScape.ModifierFade.Easing.Flat
   fullName: RuinationSchool.SideScape.ModifierFade.Easing.Flat
   nameWithType: ModifierFade.Easing.Flat
+- uid: RuinationSchool.SideScape.ModifierFade.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ModifierFade.FadeInDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.FadeInDuration
+  nameWithType: ModifierFade.FadeInDuration
+- uid: RuinationSchool.SideScape.ModifierFade.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.FadeInDuration
+  nameWithType: ModifierFade.FadeInDuration
+- uid: RuinationSchool.SideScape.ModifierFade.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ModifierFade.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.FadeOutDuration
+  nameWithType: ModifierFade.FadeOutDuration
+- uid: RuinationSchool.SideScape.ModifierFade.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.FadeOutDuration
+  nameWithType: ModifierFade.FadeOutDuration
+- uid: RuinationSchool.SideScape.ModifierFade.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Hide
+  commentId: M:RuinationSchool.SideScape.ModifierFade.Hide
+  fullName: RuinationSchool.SideScape.ModifierFade.Hide()
+  nameWithType: ModifierFade.Hide()
+- uid: RuinationSchool.SideScape.ModifierFade.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.Hide
+  nameWithType: ModifierFade.Hide
+- uid: RuinationSchool.SideScape.ModifierFade.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ModifierFade.HoldDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.HoldDuration
+  nameWithType: ModifierFade.HoldDuration
+- uid: RuinationSchool.SideScape.ModifierFade.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.HoldDuration
+  nameWithType: ModifierFade.HoldDuration
 - uid: RuinationSchool.SideScape.ModifierFade.In
   name: In()
   href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_In
@@ -2345,6 +2678,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ModifierFade.In
   nameWithType: ModifierFade.In
+- uid: RuinationSchool.SideScape.ModifierFade.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_IsPlaying
+  commentId: P:RuinationSchool.SideScape.ModifierFade.IsPlaying
+  fullName: RuinationSchool.SideScape.ModifierFade.IsPlaying
+  nameWithType: ModifierFade.IsPlaying
+- uid: RuinationSchool.SideScape.ModifierFade.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.IsPlaying
+  nameWithType: ModifierFade.IsPlaying
 - uid: RuinationSchool.SideScape.ModifierFade.Level
   name: Level
   href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Level
@@ -2358,6 +2704,32 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ModifierFade.Level
   nameWithType: ModifierFade.Level
+- uid: RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize
+  name: OnAfterDeserialize()
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_OnAfterDeserialize
+  commentId: M:RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize
+  fullName: RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize()
+  nameWithType: ModifierFade.OnAfterDeserialize()
+- uid: RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize*
+  name: OnAfterDeserialize
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_OnAfterDeserialize_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize
+  nameWithType: ModifierFade.OnAfterDeserialize
+- uid: RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize
+  name: OnBeforeSerialize()
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_OnBeforeSerialize
+  commentId: M:RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize
+  fullName: RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize()
+  nameWithType: ModifierFade.OnBeforeSerialize()
+- uid: RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize*
+  name: OnBeforeSerialize
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_OnBeforeSerialize_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize
+  nameWithType: ModifierFade.OnBeforeSerialize
 - uid: RuinationSchool.SideScape.ModifierFade.Out
   name: Out()
   href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Out
@@ -2371,6 +2743,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ModifierFade.Out
   nameWithType: ModifierFade.Out
+- uid: RuinationSchool.SideScape.ModifierFade.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Play
+  commentId: M:RuinationSchool.SideScape.ModifierFade.Play
+  fullName: RuinationSchool.SideScape.ModifierFade.Play()
+  nameWithType: ModifierFade.Play()
+- uid: RuinationSchool.SideScape.ModifierFade.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_Play_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ModifierFade.Play
+  nameWithType: ModifierFade.Play
 - uid: RuinationSchool.SideScape.ModifierFade.StartState
   name: ModifierFade.StartState
   href: api/RuinationSchool.SideScape.ModifierFade.StartState.html
@@ -2398,7 +2783,14 @@ references:
 - uid: RuinationSchool.SideScape.ModifierFade.duration
   name: duration
   href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_duration
-  commentId: F:RuinationSchool.SideScape.ModifierFade.duration
+  commentId: P:RuinationSchool.SideScape.ModifierFade.duration
+  fullName: RuinationSchool.SideScape.ModifierFade.duration
+  nameWithType: ModifierFade.duration
+- uid: RuinationSchool.SideScape.ModifierFade.duration*
+  name: duration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_duration_
+  commentId: Overload:RuinationSchool.SideScape.ModifierFade.duration
+  isSpec: "True"
   fullName: RuinationSchool.SideScape.ModifierFade.duration
   nameWithType: ModifierFade.duration
 - uid: RuinationSchool.SideScape.ModifierFade.easing
@@ -2407,12 +2799,36 @@ references:
   commentId: F:RuinationSchool.SideScape.ModifierFade.easing
   fullName: RuinationSchool.SideScape.ModifierFade.easing
   nameWithType: ModifierFade.easing
+- uid: RuinationSchool.SideScape.ModifierFade.fadeInDuration
+  name: fadeInDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_fadeInDuration
+  commentId: F:RuinationSchool.SideScape.ModifierFade.fadeInDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.fadeInDuration
+  nameWithType: ModifierFade.fadeInDuration
+- uid: RuinationSchool.SideScape.ModifierFade.fadeOutDuration
+  name: fadeOutDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_fadeOutDuration
+  commentId: F:RuinationSchool.SideScape.ModifierFade.fadeOutDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.fadeOutDuration
+  nameWithType: ModifierFade.fadeOutDuration
+- uid: RuinationSchool.SideScape.ModifierFade.holdDuration
+  name: holdDuration
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_holdDuration
+  commentId: F:RuinationSchool.SideScape.ModifierFade.holdDuration
+  fullName: RuinationSchool.SideScape.ModifierFade.holdDuration
+  nameWithType: ModifierFade.holdDuration
 - uid: RuinationSchool.SideScape.ModifierFade.onEnable
   name: onEnable
   href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_onEnable
   commentId: F:RuinationSchool.SideScape.ModifierFade.onEnable
   fullName: RuinationSchool.SideScape.ModifierFade.onEnable
   nameWithType: ModifierFade.onEnable
+- uid: RuinationSchool.SideScape.ModifierFade.useFade
+  name: useFade
+  href: api/RuinationSchool.SideScape.ModifierFade.html#RuinationSchool_SideScape_ModifierFade_useFade
+  commentId: F:RuinationSchool.SideScape.ModifierFade.useFade
+  fullName: RuinationSchool.SideScape.ModifierFade.useFade
+  nameWithType: ModifierFade.useFade
 - uid: RuinationSchool.SideScape.ModifierShape
   name: ModifierShape
   href: api/RuinationSchool.SideScape.ModifierShape.html
@@ -2578,6 +2994,58 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ReactionOpacityPulse.Drive
   nameWithType: ReactionOpacityPulse.Drive
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration
+  nameWithType: ReactionOpacityPulse.FadeInDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration
+  nameWithType: ReactionOpacityPulse.FadeInDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration
+  nameWithType: ReactionOpacityPulse.FadeOutDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration
+  nameWithType: ReactionOpacityPulse.FadeOutDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_Hide
+  commentId: M:RuinationSchool.SideScape.ReactionOpacityPulse.Hide
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.Hide()
+  nameWithType: ReactionOpacityPulse.Hide()
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.Hide
+  nameWithType: ReactionOpacityPulse.Hide
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration
+  nameWithType: ReactionOpacityPulse.HoldDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration
+  nameWithType: ReactionOpacityPulse.HoldDuration
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse.IsPlaying
   name: IsPlaying
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_IsPlaying
@@ -2591,6 +3059,32 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ReactionOpacityPulse.IsPlaying
   nameWithType: ReactionOpacityPulse.IsPlaying
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize
+  name: OnAfterDeserialize()
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_OnAfterDeserialize
+  commentId: M:RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize()
+  nameWithType: ReactionOpacityPulse.OnAfterDeserialize()
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize*
+  name: OnAfterDeserialize
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_OnAfterDeserialize_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize
+  nameWithType: ReactionOpacityPulse.OnAfterDeserialize
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize
+  name: OnBeforeSerialize()
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_OnBeforeSerialize
+  commentId: M:RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize()
+  nameWithType: ReactionOpacityPulse.OnBeforeSerialize()
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize*
+  name: OnBeforeSerialize
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_OnBeforeSerialize_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize
+  nameWithType: ReactionOpacityPulse.OnBeforeSerialize
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse.Play
   name: Play()
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_Play
@@ -2636,27 +3130,40 @@ references:
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse.duration
   name: duration
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_duration
-  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.duration
+  commentId: P:RuinationSchool.SideScape.ReactionOpacityPulse.duration
   fullName: RuinationSchool.SideScape.ReactionOpacityPulse.duration
   nameWithType: ReactionOpacityPulse.duration
-- uid: RuinationSchool.SideScape.ReactionOpacityPulse.fadeIn
-  name: fadeIn
-  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_fadeIn
-  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.fadeIn
-  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.fadeIn
-  nameWithType: ReactionOpacityPulse.fadeIn
-- uid: RuinationSchool.SideScape.ReactionOpacityPulse.fadeOut
-  name: fadeOut
-  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_fadeOut
-  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.fadeOut
-  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.fadeOut
-  nameWithType: ReactionOpacityPulse.fadeOut
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.duration*
+  name: duration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_duration_
+  commentId: Overload:RuinationSchool.SideScape.ReactionOpacityPulse.duration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.duration
+  nameWithType: ReactionOpacityPulse.duration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.fadeInDuration
+  name: fadeInDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_fadeInDuration
+  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.fadeInDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.fadeInDuration
+  nameWithType: ReactionOpacityPulse.fadeInDuration
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.fadeOutDuration
+  name: fadeOutDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_fadeOutDuration
+  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.fadeOutDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.fadeOutDuration
+  nameWithType: ReactionOpacityPulse.fadeOutDuration
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse.hideWhenIdle
   name: hideWhenIdle
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_hideWhenIdle
   commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.hideWhenIdle
   fullName: RuinationSchool.SideScape.ReactionOpacityPulse.hideWhenIdle
   nameWithType: ReactionOpacityPulse.hideWhenIdle
+- uid: RuinationSchool.SideScape.ReactionOpacityPulse.holdDuration
+  name: holdDuration
+  href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_holdDuration
+  commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.holdDuration
+  fullName: RuinationSchool.SideScape.ReactionOpacityPulse.holdDuration
+  nameWithType: ReactionOpacityPulse.holdDuration
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse.peakOpacity
   name: peakOpacity
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html#RuinationSchool_SideScape_ReactionOpacityPulse_peakOpacity
@@ -3117,6 +3624,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeIn
   nameWithType: ShaderDissolveArea.FadeIn
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration
+  nameWithType: ShaderDissolveArea.FadeInDuration
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeInDuration
+  nameWithType: ShaderDissolveArea.FadeInDuration
 - uid: RuinationSchool.SideScape.ShaderDissolveArea.FadeLevel
   name: FadeLevel
   href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_FadeLevel
@@ -3143,6 +3663,58 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeOut
   nameWithType: ShaderDissolveArea.FadeOut
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration
+  nameWithType: ShaderDissolveArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.FadeOutDuration
+  nameWithType: ShaderDissolveArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_Hide
+  commentId: M:RuinationSchool.SideScape.ShaderDissolveArea.Hide
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.Hide()
+  nameWithType: ShaderDissolveArea.Hide()
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.Hide
+  nameWithType: ShaderDissolveArea.Hide
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration
+  nameWithType: ShaderDissolveArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.HoldDuration
+  nameWithType: ShaderDissolveArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_IsPlaying
+  commentId: P:RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying
+  nameWithType: ShaderDissolveArea.IsPlaying
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.IsPlaying
+  nameWithType: ShaderDissolveArea.IsPlaying
 - uid: RuinationSchool.SideScape.ShaderDissolveArea.ModifierAreaShape
   name: ModifierAreaShape
   href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_ModifierAreaShape
@@ -3169,6 +3741,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderDissolveArea.OnEnable
   nameWithType: ShaderDissolveArea.OnEnable
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_Play
+  commentId: M:RuinationSchool.SideScape.ShaderDissolveArea.Play
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.Play()
+  nameWithType: ShaderDissolveArea.Play()
+- uid: RuinationSchool.SideScape.ShaderDissolveArea.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_Play_
+  commentId: Overload:RuinationSchool.SideScape.ShaderDissolveArea.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderDissolveArea.Play
+  nameWithType: ShaderDissolveArea.Play
 - uid: RuinationSchool.SideScape.ShaderDissolveArea.amount
   name: amount
   href: api/RuinationSchool.SideScape.ShaderDissolveArea.html#RuinationSchool_SideScape_ShaderDissolveArea_amount
@@ -3236,6 +3821,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeIn
   nameWithType: ShaderEmissionArea.FadeIn
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration
+  nameWithType: ShaderEmissionArea.FadeInDuration
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeInDuration
+  nameWithType: ShaderEmissionArea.FadeInDuration
 - uid: RuinationSchool.SideScape.ShaderEmissionArea.FadeLevel
   name: FadeLevel
   href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_FadeLevel
@@ -3262,6 +3860,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeOut
   nameWithType: ShaderEmissionArea.FadeOut
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration
+  nameWithType: ShaderEmissionArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.FadeOutDuration
+  nameWithType: ShaderEmissionArea.FadeOutDuration
 - uid: RuinationSchool.SideScape.ShaderEmissionArea.GetEmissionOffset(UnityEngine.SpriteRenderer)
   name: GetEmissionOffset(SpriteRenderer)
   href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_GetEmissionOffset_UnityEngine_SpriteRenderer_
@@ -3275,6 +3886,45 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderEmissionArea.GetEmissionOffset
   nameWithType: ShaderEmissionArea.GetEmissionOffset
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_Hide
+  commentId: M:RuinationSchool.SideScape.ShaderEmissionArea.Hide
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.Hide()
+  nameWithType: ShaderEmissionArea.Hide()
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.Hide
+  nameWithType: ShaderEmissionArea.Hide
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration
+  nameWithType: ShaderEmissionArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.HoldDuration
+  nameWithType: ShaderEmissionArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_IsPlaying
+  commentId: P:RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying
+  nameWithType: ShaderEmissionArea.IsPlaying
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.IsPlaying
+  nameWithType: ShaderEmissionArea.IsPlaying
 - uid: RuinationSchool.SideScape.ShaderEmissionArea.ModifierAreaShape
   name: ModifierAreaShape
   href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_ModifierAreaShape
@@ -3301,6 +3951,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderEmissionArea.OnEnable
   nameWithType: ShaderEmissionArea.OnEnable
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_Play
+  commentId: M:RuinationSchool.SideScape.ShaderEmissionArea.Play
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.Play()
+  nameWithType: ShaderEmissionArea.Play()
+- uid: RuinationSchool.SideScape.ShaderEmissionArea.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_Play_
+  commentId: Overload:RuinationSchool.SideScape.ShaderEmissionArea.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderEmissionArea.Play
+  nameWithType: ShaderEmissionArea.Play
 - uid: RuinationSchool.SideScape.ShaderEmissionArea.areaShape
   name: areaShape
   href: api/RuinationSchool.SideScape.ShaderEmissionArea.html#RuinationSchool_SideScape_ShaderEmissionArea_areaShape
@@ -3368,6 +4031,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderFogArea.FadeIn
   nameWithType: ShaderFogArea.FadeIn
+- uid: RuinationSchool.SideScape.ShaderFogArea.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.ShaderFogArea.FadeInDuration
+  fullName: RuinationSchool.SideScape.ShaderFogArea.FadeInDuration
+  nameWithType: ShaderFogArea.FadeInDuration
+- uid: RuinationSchool.SideScape.ShaderFogArea.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.FadeInDuration
+  nameWithType: ShaderFogArea.FadeInDuration
 - uid: RuinationSchool.SideScape.ShaderFogArea.FadeLevel
   name: FadeLevel
   href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_FadeLevel
@@ -3394,6 +4070,58 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderFogArea.FadeOut
   nameWithType: ShaderFogArea.FadeOut
+- uid: RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration
+  fullName: RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration
+  nameWithType: ShaderFogArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration
+  nameWithType: ShaderFogArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.ShaderFogArea.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_Hide
+  commentId: M:RuinationSchool.SideScape.ShaderFogArea.Hide
+  fullName: RuinationSchool.SideScape.ShaderFogArea.Hide()
+  nameWithType: ShaderFogArea.Hide()
+- uid: RuinationSchool.SideScape.ShaderFogArea.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_Hide_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.Hide
+  nameWithType: ShaderFogArea.Hide
+- uid: RuinationSchool.SideScape.ShaderFogArea.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_HoldDuration
+  commentId: P:RuinationSchool.SideScape.ShaderFogArea.HoldDuration
+  fullName: RuinationSchool.SideScape.ShaderFogArea.HoldDuration
+  nameWithType: ShaderFogArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderFogArea.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.HoldDuration
+  nameWithType: ShaderFogArea.HoldDuration
+- uid: RuinationSchool.SideScape.ShaderFogArea.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_IsPlaying
+  commentId: P:RuinationSchool.SideScape.ShaderFogArea.IsPlaying
+  fullName: RuinationSchool.SideScape.ShaderFogArea.IsPlaying
+  nameWithType: ShaderFogArea.IsPlaying
+- uid: RuinationSchool.SideScape.ShaderFogArea.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.IsPlaying
+  nameWithType: ShaderFogArea.IsPlaying
 - uid: RuinationSchool.SideScape.ShaderFogArea.ModifierAreaShape
   name: ModifierAreaShape
   href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_ModifierAreaShape
@@ -3420,6 +4148,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.ShaderFogArea.OnEnable
   nameWithType: ShaderFogArea.OnEnable
+- uid: RuinationSchool.SideScape.ShaderFogArea.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_Play
+  commentId: M:RuinationSchool.SideScape.ShaderFogArea.Play
+  fullName: RuinationSchool.SideScape.ShaderFogArea.Play()
+  nameWithType: ShaderFogArea.Play()
+- uid: RuinationSchool.SideScape.ShaderFogArea.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_Play_
+  commentId: Overload:RuinationSchool.SideScape.ShaderFogArea.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.ShaderFogArea.Play
+  nameWithType: ShaderFogArea.Play
 - uid: RuinationSchool.SideScape.ShaderFogArea.areaShape
   name: areaShape
   href: api/RuinationSchool.SideScape.ShaderFogArea.html#RuinationSchool_SideScape_ShaderFogArea_areaShape
@@ -3970,6 +4711,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeIn
   nameWithType: SwayGlobalColorController.FadeIn
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration
+  nameWithType: SwayGlobalColorController.FadeInDuration
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeInDuration
+  nameWithType: SwayGlobalColorController.FadeInDuration
 - uid: RuinationSchool.SideScape.SwayGlobalColorController.FadeOut
   name: FadeOut()
   href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_FadeOut
@@ -3983,6 +4737,19 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeOut
   nameWithType: SwayGlobalColorController.FadeOut
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration
+  nameWithType: SwayGlobalColorController.FadeOutDuration
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.FadeOutDuration
+  nameWithType: SwayGlobalColorController.FadeOutDuration
 - uid: RuinationSchool.SideScape.SwayGlobalColorController.ForScene(UnityEngine.SceneManagement.Scene)
   name: ForScene(Scene)
   href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_ForScene_UnityEngine_SceneManagement_Scene_
@@ -3996,12 +4763,64 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.SwayGlobalColorController.ForScene
   nameWithType: SwayGlobalColorController.ForScene
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_Hide
+  commentId: M:RuinationSchool.SideScape.SwayGlobalColorController.Hide
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.Hide()
+  nameWithType: SwayGlobalColorController.Hide()
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_Hide_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.Hide
+  nameWithType: SwayGlobalColorController.Hide
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_HoldDuration
+  commentId: P:RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration
+  nameWithType: SwayGlobalColorController.HoldDuration
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.HoldDuration
+  nameWithType: SwayGlobalColorController.HoldDuration
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_IsPlaying
+  commentId: P:RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying
+  nameWithType: SwayGlobalColorController.IsPlaying
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.IsPlaying
+  nameWithType: SwayGlobalColorController.IsPlaying
 - uid: RuinationSchool.SideScape.SwayGlobalColorController.MaxBoxVolumes
   name: MaxBoxVolumes
   href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_MaxBoxVolumes
   commentId: F:RuinationSchool.SideScape.SwayGlobalColorController.MaxBoxVolumes
   fullName: RuinationSchool.SideScape.SwayGlobalColorController.MaxBoxVolumes
   nameWithType: SwayGlobalColorController.MaxBoxVolumes
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_Play
+  commentId: M:RuinationSchool.SideScape.SwayGlobalColorController.Play
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.Play()
+  nameWithType: SwayGlobalColorController.Play()
+- uid: RuinationSchool.SideScape.SwayGlobalColorController.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_Play_
+  commentId: Overload:RuinationSchool.SideScape.SwayGlobalColorController.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SwayGlobalColorController.Play
+  nameWithType: SwayGlobalColorController.Play
 - uid: RuinationSchool.SideScape.SwayGlobalColorController.ValidBox
   name: ValidBox
   href: api/RuinationSchool.SideScape.SwayGlobalColorController.html#RuinationSchool_SideScape_SwayGlobalColorController_ValidBox
@@ -5117,6 +5936,357 @@ references:
   commentId: F:RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale
   fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale
   nameWithType: ToolkitHalfResolutionFar.scale
+- uid: RuinationSchool.SideScape.UIButtonHighlight
+  name: UIButtonHighlight
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html
+  commentId: T:RuinationSchool.SideScape.UIButtonHighlight
+  fullName: RuinationSchool.SideScape.UIButtonHighlight
+  nameWithType: UIButtonHighlight
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Current
+  name: Current
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_Current
+  commentId: P:RuinationSchool.SideScape.UIButtonHighlight.Current
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Current
+  nameWithType: UIButtonHighlight.Current
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Current*
+  name: Current
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_Current_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.Current
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Current
+  nameWithType: UIButtonHighlight.Current
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look
+  name: UIButtonHighlight.Look
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html
+  commentId: T:RuinationSchool.SideScape.UIButtonHighlight.Look
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look
+  nameWithType: UIButtonHighlight.Look
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.alpha
+  name: alpha
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_alpha
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.alpha
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.alpha
+  nameWithType: UIButtonHighlight.Look.alpha
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.distortion
+  name: distortion
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_distortion
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.distortion
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.distortion
+  nameWithType: UIButtonHighlight.Look.distortion
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.emissionColor
+  name: emissionColor
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_emissionColor
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.emissionColor
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.emissionColor
+  nameWithType: UIButtonHighlight.Look.emissionColor
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.emissionIntensity
+  name: emissionIntensity
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_emissionIntensity
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.emissionIntensity
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.emissionIntensity
+  nameWithType: UIButtonHighlight.Look.emissionIntensity
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.flowSpeed
+  name: flowSpeed
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_flowSpeed
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.flowSpeed
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.flowSpeed
+  nameWithType: UIButtonHighlight.Look.flowSpeed
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.onEnter
+  name: onEnter
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_onEnter
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.onEnter
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.onEnter
+  nameWithType: UIButtonHighlight.Look.onEnter
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.pulseLow
+  name: pulseLow
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_pulseLow
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.pulseLow
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.pulseLow
+  nameWithType: UIButtonHighlight.Look.pulseLow
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.pulsesPerSecond
+  name: pulsesPerSecond
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_pulsesPerSecond
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.pulsesPerSecond
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.pulsesPerSecond
+  nameWithType: UIButtonHighlight.Look.pulsesPerSecond
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.scale
+  name: scale
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_scale
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.scale
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.scale
+  nameWithType: UIButtonHighlight.Look.scale
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.tint
+  name: tint
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_tint
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.tint
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.tint
+  nameWithType: UIButtonHighlight.Look.tint
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useAlpha
+  name: useAlpha
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useAlpha
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useAlpha
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useAlpha
+  nameWithType: UIButtonHighlight.Look.useAlpha
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useDistortion
+  name: useDistortion
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useDistortion
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useDistortion
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useDistortion
+  nameWithType: UIButtonHighlight.Look.useDistortion
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionColor
+  name: useEmissionColor
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useEmissionColor
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionColor
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionColor
+  nameWithType: UIButtonHighlight.Look.useEmissionColor
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionIntensity
+  name: useEmissionIntensity
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useEmissionIntensity
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionIntensity
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useEmissionIntensity
+  nameWithType: UIButtonHighlight.Look.useEmissionIntensity
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useFlowSpeed
+  name: useFlowSpeed
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useFlowSpeed
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useFlowSpeed
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useFlowSpeed
+  nameWithType: UIButtonHighlight.Look.useFlowSpeed
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.usePulse
+  name: usePulse
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_usePulse
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.usePulse
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.usePulse
+  nameWithType: UIButtonHighlight.Look.usePulse
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useScale
+  name: useScale
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useScale
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useScale
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useScale
+  nameWithType: UIButtonHighlight.Look.useScale
+- uid: RuinationSchool.SideScape.UIButtonHighlight.Look.useTint
+  name: useTint
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.Look.html#RuinationSchool_SideScape_UIButtonHighlight_Look_useTint
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.Look.useTint
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.Look.useTint
+  nameWithType: UIButtonHighlight.Look.useTint
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnDeselect(UnityEngine.EventSystems.BaseEventData)
+  name: OnDeselect(BaseEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnDeselect_UnityEngine_EventSystems_BaseEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnDeselect(UnityEngine.EventSystems.BaseEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnDeselect(UnityEngine.EventSystems.BaseEventData)
+  nameWithType: UIButtonHighlight.OnDeselect(BaseEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnDeselect*
+  name: OnDeselect
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnDeselect_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnDeselect
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnDeselect
+  nameWithType: UIButtonHighlight.OnDeselect
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown(UnityEngine.EventSystems.PointerEventData)
+  name: OnPointerDown(PointerEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerDown_UnityEngine_EventSystems_PointerEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown(UnityEngine.EventSystems.PointerEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown(UnityEngine.EventSystems.PointerEventData)
+  nameWithType: UIButtonHighlight.OnPointerDown(PointerEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown*
+  name: OnPointerDown
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerDown_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerDown
+  nameWithType: UIButtonHighlight.OnPointerDown
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter(UnityEngine.EventSystems.PointerEventData)
+  name: OnPointerEnter(PointerEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerEnter_UnityEngine_EventSystems_PointerEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter(UnityEngine.EventSystems.PointerEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter(UnityEngine.EventSystems.PointerEventData)
+  nameWithType: UIButtonHighlight.OnPointerEnter(PointerEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter*
+  name: OnPointerEnter
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerEnter_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerEnter
+  nameWithType: UIButtonHighlight.OnPointerEnter
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit(UnityEngine.EventSystems.PointerEventData)
+  name: OnPointerExit(PointerEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerExit_UnityEngine_EventSystems_PointerEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit(UnityEngine.EventSystems.PointerEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit(UnityEngine.EventSystems.PointerEventData)
+  nameWithType: UIButtonHighlight.OnPointerExit(PointerEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit*
+  name: OnPointerExit
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerExit_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerExit
+  nameWithType: UIButtonHighlight.OnPointerExit
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp(UnityEngine.EventSystems.PointerEventData)
+  name: OnPointerUp(PointerEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerUp_UnityEngine_EventSystems_PointerEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp(UnityEngine.EventSystems.PointerEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp(UnityEngine.EventSystems.PointerEventData)
+  nameWithType: UIButtonHighlight.OnPointerUp(PointerEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp*
+  name: OnPointerUp
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnPointerUp_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnPointerUp
+  nameWithType: UIButtonHighlight.OnPointerUp
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnSelect(UnityEngine.EventSystems.BaseEventData)
+  name: OnSelect(BaseEventData)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnSelect_UnityEngine_EventSystems_BaseEventData_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.OnSelect(UnityEngine.EventSystems.BaseEventData)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnSelect(UnityEngine.EventSystems.BaseEventData)
+  nameWithType: UIButtonHighlight.OnSelect(BaseEventData)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.OnSelect*
+  name: OnSelect
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_OnSelect_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.OnSelect
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.OnSelect
+  nameWithType: UIButtonHighlight.OnSelect
+- uid: RuinationSchool.SideScape.UIButtonHighlight.SetState(RuinationSchool.SideScape.UIButtonHighlight.State)
+  name: SetState(State)
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_SetState_RuinationSchool_SideScape_UIButtonHighlight_State_
+  commentId: M:RuinationSchool.SideScape.UIButtonHighlight.SetState(RuinationSchool.SideScape.UIButtonHighlight.State)
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.SetState(RuinationSchool.SideScape.UIButtonHighlight.State)
+  nameWithType: UIButtonHighlight.SetState(UIButtonHighlight.State)
+- uid: RuinationSchool.SideScape.UIButtonHighlight.SetState*
+  name: SetState
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.html#RuinationSchool_SideScape_UIButtonHighlight_SetState_
+  commentId: Overload:RuinationSchool.SideScape.UIButtonHighlight.SetState
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.SetState
+  nameWithType: UIButtonHighlight.SetState
+- uid: RuinationSchool.SideScape.UIButtonHighlight.State
+  name: UIButtonHighlight.State
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.State.html
+  commentId: T:RuinationSchool.SideScape.UIButtonHighlight.State
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.State
+  nameWithType: UIButtonHighlight.State
+- uid: RuinationSchool.SideScape.UIButtonHighlight.State.Hover
+  name: Hover
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.State.html#RuinationSchool_SideScape_UIButtonHighlight_State_Hover
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.State.Hover
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.State.Hover
+  nameWithType: UIButtonHighlight.State.Hover
+- uid: RuinationSchool.SideScape.UIButtonHighlight.State.Normal
+  name: Normal
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.State.html#RuinationSchool_SideScape_UIButtonHighlight_State_Normal
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.State.Normal
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.State.Normal
+  nameWithType: UIButtonHighlight.State.Normal
+- uid: RuinationSchool.SideScape.UIButtonHighlight.State.Pressed
+  name: Pressed
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.State.html#RuinationSchool_SideScape_UIButtonHighlight_State_Pressed
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.State.Pressed
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.State.Pressed
+  nameWithType: UIButtonHighlight.State.Pressed
+- uid: RuinationSchool.SideScape.UIButtonHighlight.State.Selected
+  name: Selected
+  href: api/RuinationSchool.SideScape.UIButtonHighlight.State.html#RuinationSchool_SideScape_UIButtonHighlight_State_Selected
+  commentId: F:RuinationSchool.SideScape.UIButtonHighlight.State.Selected
+  fullName: RuinationSchool.SideScape.UIButtonHighlight.State.Selected
+  nameWithType: UIButtonHighlight.State.Selected
+- uid: RuinationSchool.SideScape.UIFadeAndOverride
+  name: UIFadeAndOverride
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html
+  commentId: T:RuinationSchool.SideScape.UIFadeAndOverride
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride
+  nameWithType: UIFadeAndOverride
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration
+  nameWithType: UIFadeAndOverride.FadeInDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.FadeInDuration
+  nameWithType: UIFadeAndOverride.FadeInDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration
+  nameWithType: UIFadeAndOverride.FadeOutDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.FadeOutDuration
+  nameWithType: UIFadeAndOverride.FadeOutDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial(UnityEngine.Material)
+  name: GetModifiedMaterial(Material)
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_GetModifiedMaterial_UnityEngine_Material_
+  commentId: M:RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial(UnityEngine.Material)
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial(UnityEngine.Material)
+  nameWithType: UIFadeAndOverride.GetModifiedMaterial(Material)
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial*
+  name: GetModifiedMaterial
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_GetModifiedMaterial_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.GetModifiedMaterial
+  nameWithType: UIFadeAndOverride.GetModifiedMaterial
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_Hide
+  commentId: M:RuinationSchool.SideScape.UIFadeAndOverride.Hide
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.Hide()
+  nameWithType: UIFadeAndOverride.Hide()
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_Hide_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.Hide
+  nameWithType: UIFadeAndOverride.Hide
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_HoldDuration
+  commentId: P:RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration
+  nameWithType: UIFadeAndOverride.HoldDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.HoldDuration
+  nameWithType: UIFadeAndOverride.HoldDuration
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_IsPlaying
+  commentId: P:RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying
+  nameWithType: UIFadeAndOverride.IsPlaying
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.IsPlaying
+  nameWithType: UIFadeAndOverride.IsPlaying
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_Play
+  commentId: M:RuinationSchool.SideScape.UIFadeAndOverride.Play
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.Play()
+  nameWithType: UIFadeAndOverride.Play()
+- uid: RuinationSchool.SideScape.UIFadeAndOverride.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.UIFadeAndOverride.html#RuinationSchool_SideScape_UIFadeAndOverride_Play_
+  commentId: Overload:RuinationSchool.SideScape.UIFadeAndOverride.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.UIFadeAndOverride.Play
+  nameWithType: UIFadeAndOverride.Play
 - uid: RuinationSchool.SideScape.WaterCharacterRipple
   name: WaterCharacterRipple
   href: api/RuinationSchool.SideScape.WaterCharacterRipple.html
@@ -6535,6 +7705,32 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.WindArea.Envelope
   nameWithType: WindArea.Envelope
+- uid: RuinationSchool.SideScape.WindArea.FadeInDuration
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_FadeInDuration
+  commentId: P:RuinationSchool.SideScape.WindArea.FadeInDuration
+  fullName: RuinationSchool.SideScape.WindArea.FadeInDuration
+  nameWithType: WindArea.FadeInDuration
+- uid: RuinationSchool.SideScape.WindArea.FadeInDuration*
+  name: FadeInDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_FadeInDuration_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.FadeInDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.FadeInDuration
+  nameWithType: WindArea.FadeInDuration
+- uid: RuinationSchool.SideScape.WindArea.FadeOutDuration
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_FadeOutDuration
+  commentId: P:RuinationSchool.SideScape.WindArea.FadeOutDuration
+  fullName: RuinationSchool.SideScape.WindArea.FadeOutDuration
+  nameWithType: WindArea.FadeOutDuration
+- uid: RuinationSchool.SideScape.WindArea.FadeOutDuration*
+  name: FadeOutDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_FadeOutDuration_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.FadeOutDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.FadeOutDuration
+  nameWithType: WindArea.FadeOutDuration
 - uid: RuinationSchool.SideScape.WindArea.ForceMode
   name: WindArea.ForceMode
   href: api/RuinationSchool.SideScape.WindArea.ForceMode.html
@@ -6569,6 +7765,32 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.WindArea.GetWindValues
   nameWithType: WindArea.GetWindValues
+- uid: RuinationSchool.SideScape.WindArea.Hide
+  name: Hide()
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_Hide
+  commentId: M:RuinationSchool.SideScape.WindArea.Hide
+  fullName: RuinationSchool.SideScape.WindArea.Hide()
+  nameWithType: WindArea.Hide()
+- uid: RuinationSchool.SideScape.WindArea.Hide*
+  name: Hide
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_Hide_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.Hide
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.Hide
+  nameWithType: WindArea.Hide
+- uid: RuinationSchool.SideScape.WindArea.HoldDuration
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_HoldDuration
+  commentId: P:RuinationSchool.SideScape.WindArea.HoldDuration
+  fullName: RuinationSchool.SideScape.WindArea.HoldDuration
+  nameWithType: WindArea.HoldDuration
+- uid: RuinationSchool.SideScape.WindArea.HoldDuration*
+  name: HoldDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_HoldDuration_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.HoldDuration
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.HoldDuration
+  nameWithType: WindArea.HoldDuration
 - uid: RuinationSchool.SideScape.WindArea.IsBlowing
   name: IsBlowing
   href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_IsBlowing
@@ -6582,6 +7804,32 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.WindArea.IsBlowing
   nameWithType: WindArea.IsBlowing
+- uid: RuinationSchool.SideScape.WindArea.IsPlaying
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_IsPlaying
+  commentId: P:RuinationSchool.SideScape.WindArea.IsPlaying
+  fullName: RuinationSchool.SideScape.WindArea.IsPlaying
+  nameWithType: WindArea.IsPlaying
+- uid: RuinationSchool.SideScape.WindArea.IsPlaying*
+  name: IsPlaying
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_IsPlaying_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.IsPlaying
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.IsPlaying
+  nameWithType: WindArea.IsPlaying
+- uid: RuinationSchool.SideScape.WindArea.Play
+  name: Play()
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_Play
+  commentId: M:RuinationSchool.SideScape.WindArea.Play
+  fullName: RuinationSchool.SideScape.WindArea.Play()
+  nameWithType: WindArea.Play()
+- uid: RuinationSchool.SideScape.WindArea.Play*
+  name: Play
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_Play_
+  commentId: Overload:RuinationSchool.SideScape.WindArea.Play
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.WindArea.Play
+  nameWithType: WindArea.Play
 - uid: RuinationSchool.SideScape.WindArea.StartCount
   name: StartCount
   href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_StartCount
@@ -6651,6 +7899,12 @@ references:
   commentId: F:RuinationSchool.SideScape.WindArea.emitOnEnable
   fullName: RuinationSchool.SideScape.WindArea.emitOnEnable
   nameWithType: WindArea.emitOnEnable
+- uid: RuinationSchool.SideScape.WindArea.holdDuration
+  name: holdDuration
+  href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_holdDuration
+  commentId: F:RuinationSchool.SideScape.WindArea.holdDuration
+  fullName: RuinationSchool.SideScape.WindArea.holdDuration
+  nameWithType: WindArea.holdDuration
 - uid: RuinationSchool.SideScape.WindArea.isDebug
   name: isDebug
   href: api/RuinationSchool.SideScape.WindArea.html#RuinationSchool_SideScape_WindArea_isDebug

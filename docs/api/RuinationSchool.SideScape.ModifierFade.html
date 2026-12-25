@@ -104,7 +104,7 @@ Flow: FadeIn/FadeOut set a target; the level is worked out from SideScapeClock.T
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Serializable]
-public sealed class ModifierFade</code></pre>
+public sealed class ModifierFade : ITimedFade, ISerializationCallbackReceiver</code></pre>
   </div>
 
 
@@ -118,6 +118,13 @@ public sealed class ModifierFade</code></pre>
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="RuinationSchool.SideScape.ITimedFade.html">ITimedFade</a></div>
+      <div><span class="xref">ISerializationCallbackReceiver</span></div>
+    </dd>
+  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -153,8 +160,39 @@ public sealed class ModifierFade</code></pre>
 
 
 
-  <h3 id="RuinationSchool_SideScape_ModifierFade_duration" data-uid="RuinationSchool.SideScape.ModifierFade.duration">
-  duration
+  <h3 id="RuinationSchool_SideScape_ModifierFade_easing" data-uid="RuinationSchool.SideScape.ModifierFade.easing">
+  easing
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Flat changes at a constant speed. Ease In starts slowly, Ease Out ends slowly. Applies to fade in and fade out.&quot;)]
+public ModifierFade.Easing easing</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.html">ModifierFade</a>.<a class="xref" href="RuinationSchool.SideScape.ModifierFade.Easing.html">Easing</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_fadeInDuration" data-uid="RuinationSchool.SideScape.ModifierFade.fadeInDuration">
+  fadeInDuration
   
   </h3>
 
@@ -163,8 +201,8 @@ public sealed class ModifierFade</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Min(0)]
-[Tooltip(&quot;Seconds for a full fade in or fade out. Zero switches at once.&quot;)]
-public float duration</code></pre>
+[Tooltip(&quot;Seconds for a full fade in. Zero switches at once.&quot;)]
+public float fadeInDuration</code></pre>
   </div>
 
 
@@ -185,8 +223,8 @@ public float duration</code></pre>
 
 
 
-  <h3 id="RuinationSchool_SideScape_ModifierFade_easing" data-uid="RuinationSchool.SideScape.ModifierFade.easing">
-  easing
+  <h3 id="RuinationSchool_SideScape_ModifierFade_fadeOutDuration" data-uid="RuinationSchool.SideScape.ModifierFade.fadeOutDuration">
+  fadeOutDuration
   
   </h3>
 
@@ -194,8 +232,9 @@ public float duration</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Flat changes at a constant speed. Ease In starts slowly, Ease Out ends slowly. Applies to fade in and fade out.&quot;)]
-public ModifierFade.Easing easing</code></pre>
+    <pre><code class="lang-csharp hljs">[Min(0)]
+[Tooltip(&quot;Seconds for a full fade out. Zero switches at once.&quot;)]
+public float fadeOutDuration</code></pre>
   </div>
 
 
@@ -203,7 +242,39 @@ public ModifierFade.Easing easing</code></pre>
 
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.html">ModifierFade</a>.<a class="xref" href="RuinationSchool.SideScape.ModifierFade.Easing.html">Easing</a></dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_holdDuration" data-uid="RuinationSchool.SideScape.ModifierFade.holdDuration">
+  holdDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Min(0)]
+[Tooltip(&quot;Seconds fully shown after a fade in before fading out by itself. 0 stays until Hide() or FadeOut().&quot;)]
+public float holdDuration</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
 
@@ -246,8 +317,167 @@ public ModifierFade.StartState onEnable</code></pre>
 
 
 
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_useFade" data-uid="RuinationSchool.SideScape.ModifierFade.useFade">
+  useFade
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;On: the effect can fade in, hold and fade out. Off: it affects all the time, at full strength.&quot;)]
+public bool useFade</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_FadeInDuration_" data-uid="RuinationSchool.SideScape.ModifierFade.FadeInDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_FadeInDuration" data-uid="RuinationSchool.SideScape.ModifierFade.FadeInDuration">
+  FadeInDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to appear after Play().</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeInDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_FadeOutDuration_" data-uid="RuinationSchool.SideScape.ModifierFade.FadeOutDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_FadeOutDuration" data-uid="RuinationSchool.SideScape.ModifierFade.FadeOutDuration">
+  FadeOutDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to disappear.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeOutDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_HoldDuration_" data-uid="RuinationSchool.SideScape.ModifierFade.HoldDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_HoldDuration" data-uid="RuinationSchool.SideScape.ModifierFade.HoldDuration">
+  HoldDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds fully shown before fading out by itself. 0 stays until Hide() is called.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float HoldDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_IsPlaying_" data-uid="RuinationSchool.SideScape.ModifierFade.IsPlaying*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_IsPlaying" data-uid="RuinationSchool.SideScape.ModifierFade.IsPlaying">
+  IsPlaying
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while shown or still fading.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsPlaying { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
 
 
   <a id="RuinationSchool_SideScape_ModifierFade_Level_" data-uid="RuinationSchool.SideScape.ModifierFade.Level*"></a>
@@ -281,8 +511,68 @@ public ModifierFade.StartState onEnable</code></pre>
 
 
 
+  <a id="RuinationSchool_SideScape_ModifierFade_duration_" data-uid="RuinationSchool.SideScape.ModifierFade.duration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_duration" data-uid="RuinationSchool.SideScape.ModifierFade.duration">
+  duration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets both fades to the same time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Use FadeInDuration and FadeOutDuration.&quot;)]
+public float duration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_Hide_" data-uid="RuinationSchool.SideScape.ModifierFade.Hide*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_Hide" data-uid="RuinationSchool.SideScape.ModifierFade.Hide">
+  Hide()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the fade out now, from however visible it is.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Hide()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
 
 
   <a id="RuinationSchool_SideScape_ModifierFade_In_" data-uid="RuinationSchool.SideScape.ModifierFade.In*"></a>
@@ -311,6 +601,60 @@ public ModifierFade.StartState onEnable</code></pre>
 
 
 
+  <a id="RuinationSchool_SideScape_ModifierFade_OnAfterDeserialize_" data-uid="RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_OnAfterDeserialize" data-uid="RuinationSchool.SideScape.ModifierFade.OnAfterDeserialize">
+  OnAfterDeserialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data back into runtime data types after an object is deserialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnAfterDeserialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_OnBeforeSerialize_" data-uid="RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_OnBeforeSerialize" data-uid="RuinationSchool.SideScape.ModifierFade.OnBeforeSerialize">
+  OnBeforeSerialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data into serializable data types immediately before an object is serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnBeforeSerialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="RuinationSchool_SideScape_ModifierFade_Out_" data-uid="RuinationSchool.SideScape.ModifierFade.Out*"></a>
 
   <h3 id="RuinationSchool_SideScape_ModifierFade_Out" data-uid="RuinationSchool.SideScape.ModifierFade.Out">
@@ -323,6 +667,33 @@ public ModifierFade.StartState onEnable</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Out()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ModifierFade_Play_" data-uid="RuinationSchool.SideScape.ModifierFade.Play*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ModifierFade_Play" data-uid="RuinationSchool.SideScape.ModifierFade.Play">
+  Play()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts again from fully hidden.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Play()</code></pre>
   </div>
 
 

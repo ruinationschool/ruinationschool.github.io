@@ -104,7 +104,7 @@ Flow: blend strength multiplier and optional color/noise targets by per-fragment
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[AddComponentMenu(&quot;RuinationSchool/SideScape/Fog Modifier Area&quot;)]
-public sealed class ShaderFogArea : ShaderBoxArea</code></pre>
+public sealed class ShaderFogArea : ShaderBoxArea, ITimedFade</code></pre>
   </div>
 
 
@@ -123,6 +123,12 @@ public sealed class ShaderFogArea : ShaderBoxArea</code></pre>
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="RuinationSchool.SideScape.ITimedFade.html">ITimedFade</a></div>
+    </dd>
+  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -873,6 +879,38 @@ public float noiseWidth</code></pre>
 </h2>
 
 
+  <a id="RuinationSchool_SideScape_ShaderFogArea_FadeInDuration_" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeInDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_FadeInDuration" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeInDuration">
+  FadeInDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to appear after Play().</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeInDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="RuinationSchool_SideScape_ShaderFogArea_FadeLevel_" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeLevel*"></a>
 
   <h3 id="RuinationSchool_SideScape_ShaderFogArea_FadeLevel" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeLevel">
@@ -894,6 +932,102 @@ public float noiseWidth</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ShaderFogArea_FadeOutDuration_" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_FadeOutDuration" data-uid="RuinationSchool.SideScape.ShaderFogArea.FadeOutDuration">
+  FadeOutDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to disappear.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeOutDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ShaderFogArea_HoldDuration_" data-uid="RuinationSchool.SideScape.ShaderFogArea.HoldDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_HoldDuration" data-uid="RuinationSchool.SideScape.ShaderFogArea.HoldDuration">
+  HoldDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds fully shown before fading out by itself. 0 stays until Hide() is called.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float HoldDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ShaderFogArea_IsPlaying_" data-uid="RuinationSchool.SideScape.ShaderFogArea.IsPlaying*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_IsPlaying" data-uid="RuinationSchool.SideScape.ShaderFogArea.IsPlaying">
+  IsPlaying
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True from Play() until the fade out has finished.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsPlaying { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd></dd>
   </dl>
 
@@ -946,7 +1080,7 @@ public float noiseWidth</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Call from game code or a UnityEvent. Takes fade.duration seconds.</p>
+  <div class="markdown level1 summary"><p>Call from game code or a UnityEvent. Uses the fade's times.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -992,6 +1126,33 @@ public float noiseWidth</code></pre>
 
 
 
+  <a id="RuinationSchool_SideScape_ShaderFogArea_Hide_" data-uid="RuinationSchool.SideScape.ShaderFogArea.Hide*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_Hide" data-uid="RuinationSchool.SideScape.ShaderFogArea.Hide">
+  Hide()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the fade out now, from however visible it is.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Hide()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="RuinationSchool_SideScape_ShaderFogArea_OnEnable_" data-uid="RuinationSchool.SideScape.ShaderFogArea.OnEnable*"></a>
 
   <h3 id="RuinationSchool_SideScape_ShaderFogArea_OnEnable" data-uid="RuinationSchool.SideScape.ShaderFogArea.OnEnable">
@@ -1004,6 +1165,33 @@ public float noiseWidth</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">protected override void OnEnable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ShaderFogArea_Play_" data-uid="RuinationSchool.SideScape.ShaderFogArea.Play*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ShaderFogArea_Play" data-uid="RuinationSchool.SideScape.ShaderFogArea.Play">
+  Play()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts again from the fade in.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Play()</code></pre>
   </div>
 
 

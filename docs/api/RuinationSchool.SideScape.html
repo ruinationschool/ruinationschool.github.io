@@ -95,10 +95,6 @@
 Classes
 </h3>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.AtmospherePrototypeFactory.html">AtmospherePrototypeFactory</a></dt>
-      <dd></dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.Blockout2D.html">Blockout2D</a></dt>
       <dd><p>A flat, unlit, solid polygon used to block out level shapes and hide whatever is drawn before it.
 The points are the saved data; the mesh is rebuilt from them and is never stored in the scene or project.</p>
@@ -171,6 +167,22 @@ separate from BlurDistortAreaEmitter's duration-driven one-shot impact envelope.
 Prior pitfalls: do not instantiate or edit the shared material; preserve unrelated property-block
 values; direction controls map travel, while strength is screen pixels and speed is UV/sec.
 This only distorts the captured scene and never renders smoke or owns gameplay timing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.CutIn.html">CutIn</a></dt>
+      <dd><p>Concept: one call plays a whole cut-in. The Stage (its own camera, character, background, effects)
+renders to a Render Texture that the window shows while it opens and closes.
+Flow: Play() turns the Stage on, so its Animator, particles and Timeline start from the beginning,
+opens the window, holds, closes and turns everything off again, costing nothing in between.
+Time comes from SideScapeClock, so SideScapeClock.Pause() holds the cut-in.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.CutInWindow.html">CutInWindow</a></dt>
+      <dd><p>Concept: the on-screen opening of a Cut In. Sends the progress and the rect's size to the shader.
+Flow: a Canvas has no MaterialPropertyBlock, so the values go to a private copy of the graphic's
+material (IMaterialModifier). The material asset itself is never changed.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -448,13 +460,13 @@ Generic sprite texture/tint alpha is supported; custom shader deformation/dissol
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceSource.html">SunRay2DScreenSpaceSource</a></dt>
-      <dd><p>ตัวกำหนดต้นกำเนิดแสง SunRay แบบ 2D Screen Space อิงตำแหน่ง Transform ของ GameObject และ Alpha ของ Sprite
-ทำหน้าที่ลงทะเบียน Source ที่เปิดใช้งาน ส่งค่าตำแหน่ง ทิศทาง และพารามิเตอร์การกระจายแสงให้ Material ของ Render Pass ในแต่ละกล้อง
-รองรับการเลือกรูปแบบการแตกของลำแสง (Off / Noise / Voronoi / Mixed) ปรับความเร็วการเคลื่อนไหว และเลือกใช้ค่าเริ่มต้นจาก Renderer Feature ได้
-แนวคิด: Sprite alpha เป็นหน้ากากกำเนิดแสง ส่วนตำแหน่ง Transform เป็นจุดกำเนิด; ความเข้มคุมการผสมแสงที่ได้จากหน้ากาก
-Flow: ลงทะเบียน Source -&gt; ตรวจ Sprite/กล้อง -&gt; ส่งพารามิเตอร์ -&gt; วาด alpha และ composite แสงกับฉาก; ระวังการเพิ่มความเข้มมากเกินไปจนต้นกำเนิดล้นเป็นสีขาว
-ปัญหาเดิมที่ควรระวัง: Radial Length ต่ำทำให้ตัวอย่าง alpha ไปไม่ถึงต้นกำเนิด และ Max Screen Radius ต่ำจำกัดระยะบนจอ
-ขอบแสง: เกลี่ยหน้ากากก่อนตรวจการบัง แล้วใช้หน้ากากเดียวกับ core/radial; อย่าตัดกลับด้วย silhouette เดิมหรือแบ่งน้ำหนักใน/นอกจนเกิดขอบเข้ม</p>
+      <dd><p>Source of a 2D screen-space SunRay, placed by the GameObject's Transform and shaped by the Sprite's alpha.
+Registers enabled sources and passes position, direction and scattering settings to each camera's render pass material.
+Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature.
+Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended.
+Flow: register source -&gt; check sprite and camera -&gt; send parameters -&gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white.
+Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach.
+Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -502,7 +514,7 @@ Source material/normal/rim bindings are never changed by this driver.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactPreset.html">SwayImpactPreset</a></dt>
       <dd><p>Legacy: impact response now lives in the sway material. The asset type stays so existing presets can be
-migrated (Tools/RuinationSchool/Migrate Sway Presets to Materials) and for SwaySpriteImpactReceiver.</p>
+migrated (Migrate Presets in Sway Tools) and for SwaySpriteImpactReceiver.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -589,6 +601,29 @@ Flow: enable -&gt; clone source -&gt; synchronize properties -&gt; restore sourc
       <dd><p>Put on the base camera of the stack (the one that draws Far). A hidden copy of it draws Far into a smaller texture,
 which is then stretched over the screen as the background; the overlay cameras stay at full resolution.
 Nothing on this camera is changed in the scene: its culling mask is cleared only while it renders.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.UIButtonHighlight.html">UIButtonHighlight</a></dt>
+      <dd><p>Concept: light and smoke layers answer hover, select and press; each game ticks only what it wants to change.
+Flow: put this on the button (or any object that receives raycasts), list the effect layers, set the states.
+It listens to the EventSystem, so mouse, keyboard and pad work, with or without a Button. A Selectable that is
+not interactable stays Normal. Code with its own selection calls SetState.
+Alpha, tint and scale blend over the transition time. Flow speed changes at once: a shader that scrolls by
+time would race if the speed were blended.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.UIButtonHighlight.Look.html">UIButtonHighlight.Look</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.UIFadeAndOverride.html">UIFadeAndOverride</a></dt>
+      <dd><p>Concept: timed fades for a UI effect, and per-element shader values while several elements keep one shared material.
+Flow: fading drives this object's CanvasGroup, so every child (back, content and front) fades together.
+Any property of the material can be overridden (the list is built by the Inspector); overrides go to a private copy of this object's own Graphic material, after Mask has applied its stencil.
+Time comes from SideScapeClock, so SideScapeClock.Pause() holds a fade.
+Beware: an element with an override stops batching with the others.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -680,7 +715,8 @@ Runs in Play Mode, and in Edit Mode while Simulate Water in Scene View is on.</l
       <dt><a class="xref" href="RuinationSchool.SideScape.WaterReflection.html">WaterReflection</a></dt>
       <dd><p>Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture;
 a water-shaped sprite samples that image below its horizontal surface line.
-Flow: follow the selected source camera -&gt; mirror its view across water Y -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay.</p>
+Flow: before the source camera or the Scene View renders, if the water is in view -&gt; mirror that camera across water Y -&gt;
+clip what is below the line -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay. Works in Edit Mode.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -792,6 +828,12 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ITimedFade.html">ITimedFade</a></dt>
+      <dd><p>Concept: anything that fades in, holds and fades out, under the same names, so one script can drive any of them.
+All three times are in seconds and run on SideScapeClock.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.IWindAreaListener.html">IWindAreaListener</a></dt>
       <dd><p>Another component on the same GameObject that follows the wind while it blows and when it stops.</p>
 </dd>
@@ -886,6 +928,10 @@ with the inverse box transform and inward world-unit falloff. Source materials s
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.SwayLayerFilterMode.html">SwayLayerFilterMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.UIButtonHighlight.State.html">UIButtonHighlight.State</a></dt>
       <dd></dd>
     </dl>
     <dl class="jumplist">

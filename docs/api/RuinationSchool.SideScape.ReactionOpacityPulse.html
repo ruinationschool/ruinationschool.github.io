@@ -109,7 +109,7 @@ Also previews in Edit Mode. Does not move the object; make it a child of whateve
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[DisallowMultipleComponent]
 [AddComponentMenu(&quot;RuinationSchool/SideScape/Reaction Opacity Pulse&quot;)]
-public sealed class ReactionOpacityPulse : MonoBehaviour</code></pre>
+public sealed class ReactionOpacityPulse : MonoBehaviour, ITimedFade, ISerializationCallbackReceiver</code></pre>
   </div>
 
 
@@ -127,6 +127,13 @@ public sealed class ReactionOpacityPulse : MonoBehaviour</code></pre>
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="RuinationSchool.SideScape.ITimedFade.html">ITimedFade</a></div>
+      <div><span class="xref">ISerializationCallbackReceiver</span></div>
+    </dd>
+  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -561,8 +568,8 @@ public sealed class ReactionOpacityPulse : MonoBehaviour</code></pre>
 
 
 
-  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_duration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.duration">
-  duration
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_fadeInDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.fadeInDuration">
+  fadeInDuration
   
   </h3>
 
@@ -570,9 +577,9 @@ public sealed class ReactionOpacityPulse : MonoBehaviour</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Length of one pulse, unless the caller overrides it.&quot;)]
-[Min(0.01)]
-public float duration</code></pre>
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds to appear.&quot;)]
+[Min(0)]
+public float fadeInDuration</code></pre>
   </div>
 
 
@@ -593,8 +600,8 @@ public float duration</code></pre>
 
 
 
-  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_fadeIn" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.fadeIn">
-  fadeIn
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_fadeOutDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.fadeOutDuration">
+  fadeOutDuration
   
   </h3>
 
@@ -602,41 +609,9 @@ public float duration</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Part of the duration spent fading in.&quot;)]
-[Range(0, 1)]
-public float fadeIn</code></pre>
-  </div>
-
-
-
-
-  <h4 class="section">Field Value</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_fadeOut" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.fadeOut">
-  fadeOut
-  
-  </h3>
-
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Part of the duration spent fading out.&quot;)]
-[Range(0, 1)]
-public float fadeOut</code></pre>
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds to disappear.&quot;)]
+[Min(0)]
+public float fadeOutDuration</code></pre>
   </div>
 
 
@@ -676,6 +651,38 @@ public bool hideWhenIdle</code></pre>
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_holdDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.holdDuration">
+  holdDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Seconds at full strength. 0 stays until Hide() is called.&quot;)]
+[Min(0)]
+public float holdDuration</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
 
@@ -755,6 +762,102 @@ public float widthPerRadius</code></pre>
 </h2>
 
 
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_FadeInDuration_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_FadeInDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.FadeInDuration">
+  FadeInDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to appear after Play().</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeInDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_FadeOutDuration_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_FadeOutDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.FadeOutDuration">
+  FadeOutDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds to disappear.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FadeOutDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_HoldDuration_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_HoldDuration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.HoldDuration">
+  HoldDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds fully shown before fading out by itself. 0 stays until Hide() is called.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float HoldDuration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="RuinationSchool_SideScape_ReactionOpacityPulse_IsPlaying_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.IsPlaying*"></a>
 
   <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_IsPlaying" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.IsPlaying">
@@ -762,7 +865,8 @@ public float widthPerRadius</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>True from Play() until the fade out has finished.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -776,6 +880,39 @@ public float widthPerRadius</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_duration_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.duration*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_duration" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.duration">
+  duration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Length of one whole pulse. Setting it stretches the three times in proportion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Use FadeInDuration, HoldDuration and FadeOutDuration.&quot;)]
+public float duration { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
 
@@ -834,6 +971,87 @@ because changing a running scroll direction makes the pattern jump.</p>
 
 
 
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_Hide_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.Hide*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_Hide" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.Hide">
+  Hide()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the fade out now, from the current strength.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Hide()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_OnAfterDeserialize_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_OnAfterDeserialize" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.OnAfterDeserialize">
+  OnAfterDeserialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data back into runtime data types after an object is deserialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnAfterDeserialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_ReactionOpacityPulse_OnBeforeSerialize_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_OnBeforeSerialize" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.OnBeforeSerialize">
+  OnBeforeSerialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data into serializable data types immediately before an object is serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnBeforeSerialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="RuinationSchool_SideScape_ReactionOpacityPulse_Play_" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.Play*"></a>
 
   <h3 id="RuinationSchool_SideScape_ReactionOpacityPulse_Play" data-uid="RuinationSchool.SideScape.ReactionOpacityPulse.Play">
@@ -841,7 +1059,8 @@ because changing a running scroll direction makes the pattern jump.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Starts again from the fade in.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
@@ -868,7 +1087,7 @@ public void Play()</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Seconds below 0 use Duration; strength scales the peak alpha (1 = Peak Opacity).</p>
+  <div class="markdown level1 summary"><p>Seconds below 0 use the three times; above 0 they are stretched in proportion to that total; strength scales the peak alpha (1 = Peak Opacity).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
