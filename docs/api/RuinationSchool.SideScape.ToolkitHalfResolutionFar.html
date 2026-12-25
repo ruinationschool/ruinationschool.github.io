@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class BlockoutDecor | Ruination School Docs </title>
+      <title>Class ToolkitHalfResolutionFar | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class BlockoutDecor | Ruination School Docs ">
+      <meta name="title" content="Class ToolkitHalfResolutionFar | Ruination School Docs ">
       
-      <meta name="description" content="Auto Decorate settings of one blockout, and the group of pieces generated from them. Data only: the pieces are ordinary GameObjects, made in the editor.">
+      <meta name="description" content="Put on the base camera of the stack (the one that draws Far). A hidden copy of it draws Far into a smaller texture, which is then stretched over the screen as the background; the overlay cameras stay at full resolution. Nothing on this camera is changed in the scene: its culling mask is cleared only while it renders.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -84,28 +84,31 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor">
+        <article data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar">
 
 
 
-  <h1 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor" class="text-break">
-Class BlockoutDecor  
+  <h1 id="RuinationSchool_SideScape_ToolkitHalfResolutionFar" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar" class="text-break">
+Class ToolkitHalfResolutionFar  
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScrollingEnvironmentToolkit.html">SideScrollingEnvironmentToolkit</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScape.html">SideScape</a></dd></dl>
   
   </div>
 
-  <div class="markdown summary"><p>Auto Decorate settings of one blockout, and the group of pieces generated from them.
-Data only: the pieces are ordinary GameObjects, made in the editor.</p>
+  <div class="markdown summary"><p>Put on the base camera of the stack (the one that draws Far). A hidden copy of it draws Far into a smaller texture,
+which is then stretched over the screen as the background; the overlay cameras stay at full resolution.
+Nothing on this camera is changed in the scene: its culling mask is cleared only while it renders.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[DisallowMultipleComponent]
-[RequireComponent(typeof(Blockout2D))]
-public sealed class BlockoutDecor : MonoBehaviour</code></pre>
+    <pre><code class="lang-csharp hljs">[ExecuteAlways]
+[DisallowMultipleComponent]
+[RequireComponent(typeof(Camera))]
+[AddComponentMenu(&quot;SideScape/Half Resolution Far&quot;)]
+public sealed class ToolkitHalfResolutionFar : MonoBehaviour</code></pre>
   </div>
 
 
@@ -119,7 +122,7 @@ public sealed class BlockoutDecor : MonoBehaviour</code></pre>
       <div><span class="xref">Component</span></div>
       <div><span class="xref">Behaviour</span></div>
       <div><span class="xref">MonoBehaviour</span></div>
-      <div><span class="xref">BlockoutDecor</span></div>
+      <div><span class="xref">ToolkitHalfResolutionFar</span></div>
     </dd>
   </dl>
 
@@ -557,39 +560,8 @@ public sealed class BlockoutDecor : MonoBehaviour</code></pre>
 
 
 
-  <h3 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_decor" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.decor">
-  decor
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>The generated group; replaced by the next Generate while it is still a child of this blockout.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Transform decor</code></pre>
-  </div>
-
-
-
-
-  <h4 class="section">Field Value</h4>
-  <dl class="parameters">
-    <dt><span class="xref">Transform</span></dt>
-    <dd></dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <h3 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_settings" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.settings">
-  settings
+  <h3 id="RuinationSchool_SideScape_ToolkitHalfResolutionFar_scale" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale">
+  scale
   
   </h3>
 
@@ -597,7 +569,9 @@ public sealed class BlockoutDecor : MonoBehaviour</code></pre>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public BlockoutDecor.Settings settings</code></pre>
+    <pre><code class="lang-csharp hljs">[Range(0.25, 1)]
+[Tooltip(&quot;Resolution of Far compared with the screen. 0.5 draws a quarter of the pixels.&quot;)]
+public float scale</code></pre>
   </div>
 
 
@@ -605,9 +579,75 @@ public sealed class BlockoutDecor : MonoBehaviour</code></pre>
 
   <h4 class="section">Field Value</h4>
   <dl class="parameters">
-    <dt><a class="xref" href="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.html">BlockoutDecor</a>.<a class="xref" href="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html">Settings</a></dt>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_ToolkitHalfResolutionFar_FarCamera_" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ToolkitHalfResolutionFar_FarCamera" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera">
+  FarCamera
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The hidden camera that draws Far. It renders before this one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Camera FarCamera { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Camera</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_ToolkitHalfResolutionFar_Sync_" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync*"></a>
+
+  <h3 id="RuinationSchool_SideScape_ToolkitHalfResolutionFar_Sync" data-uid="RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync">
+  Sync()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Sync()</code></pre>
+  </div>
+
+
+
+
 
 
 

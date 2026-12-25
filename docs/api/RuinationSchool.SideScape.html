@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Enum BlockoutDecor.Align | Ruination School Docs </title>
+      <title>Namespace RuinationSchool.SideScape | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Enum BlockoutDecor.Align | Ruination School Docs ">
+      <meta name="title" content="Namespace RuinationSchool.SideScape | Ruination School Docs ">
       
       
       <link rel="icon" href="../logo.png">
@@ -84,46 +84,65 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align">
+        <article data-uid="RuinationSchool.SideScape">
 
+  <h1 id="RuinationSchool_SideScape" data-uid="RuinationSchool.SideScape" class="text-break">Namespace RuinationSchool.SideScape</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
 
-
-
-  <h1 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Align" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align" class="text-break">
-Enum BlockoutDecor.Align  
-  </h1>
-
-  <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScrollingEnvironmentToolkit.html">SideScrollingEnvironmentToolkit</a></dd></dl>
-  
-  </div>
-
-  <div class="markdown summary"></div>
-  <div class="markdown conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public enum BlockoutDecor.Align</code></pre>
-  </div>
-
-
-
-
-
-
-
-
-
-  <h2 id="fields">Fields
-</h2>
-  <dl class="parameters">
-    <dt id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Align_Outward"><code>Outward = 1</code></dt>
-  
-  <dd></dd>
-    <dt id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Align_Upright"><code>Upright = 0</code></dt>
-  
-  <dd></dd>
-  </dl>
-
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.AtmospherePrototypeFactory.html">AtmospherePrototypeFactory</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Blockout2D.html">Blockout2D</a></dt>
+      <dd><p>A flat, unlit, solid polygon used to block out level shapes and hide whatever is drawn before it.
+The points are the saved data; the mesh is rebuilt from them and is never stored in the scene or project.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.html">BlockoutDecor</a></dt>
+      <dd><p>Auto Decorate settings of one blockout, and the group of pieces generated from them.
+Data only: the pieces are ordinary GameObjects, made in the editor.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.Rotation.html">BlockoutDecor.Rotation</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.Settings.html">BlockoutDecor.Settings</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDepthPrepass.html">BlockoutDepthPrepass</a></dt>
+      <dd><p>Optional renderer feature: before the base camera draws anything, writes the depth of every blockout that camera
+does not draw itself. Sprites behind a blockout (such as Far) then fail the depth test and their pixels are not
+shaded. No colour is written. Game view only. Needs the stacked camera set-up and a Depth/Stencil Buffer.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ToolkitCameraStackSync.html">ToolkitCameraStackSync</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ToolkitHalfResolutionFar.html">ToolkitHalfResolutionFar</a></dt>
+      <dd><p>Put on the base camera of the stack (the one that draws Far). A hidden copy of it draws Far into a smaller texture,
+which is then stretched over the screen as the background; the overlay cameras stay at full resolution.
+Nothing on this camera is changed in the scene: its culling mask is cleared only while it renders.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.Align.html">BlockoutDecor.Align</a></dt>
+      <dd></dd>
+    </dl>
 
 
 </article>

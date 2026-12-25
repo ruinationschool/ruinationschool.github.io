@@ -137,6 +137,14 @@
 <li>Assign one of the sample materials, or a material using a <code>RuinationSchool/Flow/Flowify2D</code> shader.</li>
 <li>Adjust the material and check it at your real camera size.</li>
 </ol>
+<h2 id="on-canvas-ui">On Canvas UI</h2>
+<p>Use the <code>RuinationSchool/Flow/Flowify2D_UI</code> shader on an <strong>Image</strong> or <strong>RawImage</strong>. It runs the same flow as Flowify2D with the same setting names, and works with Rect Mask 2D.</p>
+<ol>
+<li>Use a RawImage, or an Image with a Full Rect sprite outside any Sprite Atlas. Set the texture's Wrap Mode to Repeat.</li>
+<li>Put a material with the shader in the graphic's <strong>Material</strong> slot. <code>Flow2D_UI_Example</code> is a starting point.</li>
+<li>Choose <strong>Alpha</strong> or <strong>Additive</strong> under Blend Mode.</li>
+</ol>
+<p>The UI version is unlit, and has no world position seed or per-renderer overrides. Give an element its own material when it needs different settings.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li>It moves its own texture and does not distort the scene behind it. For that, use <a href="blur-distort-area.html">Blur &amp; Distort Area</a>.</li>

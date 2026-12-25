@@ -214,7 +214,7 @@ Left click goes to the previous image, right click to the next, wrapping at the 
 <li>It only helps where drawing overlapping pixels is the bottleneck and blockouts fill much of the screen. Measure GPU time on your target device.</li>
 </ul>
 <h2 id="half-resolution-far-optional">Half Resolution Far (optional)</h2>
-<p>Add <strong>Component &gt; Side-Scrolling Environment Toolkit &gt; Half Resolution Far</strong> to the base camera of the stack (the one that draws Far). Far is drawn at a lower resolution and stretched over the screen, while Mid, Front, HUD and UI stay sharp. <strong>Scale</strong> 0.5 draws a quarter of the Far pixels.</p>
+<p>Add <strong>Component &gt; SideScape &gt; Half Resolution Far</strong> to the base camera of the stack (the one that draws Far). Far is drawn at a lower resolution and stretched over the screen, while Mid, Front, HUD and UI stay sharp. <strong>Scale</strong> 0.5 draws a quarter of the Far pixels.</p>
 <p>It helps when Far has many large overlapping sprites. It costs an extra camera and a copy to the screen, so a light Far layer can get slower. Far also looks softer. Remove or disable the component to go back.</p>
 
 </article>

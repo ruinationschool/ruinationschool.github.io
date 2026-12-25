@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class BlockoutDepthPrepass | Ruination School Docs </title>
+      <title>Class BlockoutDecor | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class BlockoutDepthPrepass | Ruination School Docs ">
+      <meta name="title" content="Class BlockoutDecor | Ruination School Docs ">
       
-      <meta name="description" content="Optional renderer feature: before the base camera draws anything, writes the depth of every blockout that camera does not draw itself. Sprites behind a blockout (such as Far) then fail the depth test and their pixels are not shaded. No colour is written. Game view only. Needs the stacked camera set-up and a Depth/Stencil Buffer.">
+      <meta name="description" content="Auto Decorate settings of one blockout, and the group of pieces generated from them. Data only: the pieces are ordinary GameObjects, made in the editor.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -84,27 +84,28 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass">
+        <article data-uid="RuinationSchool.SideScape.BlockoutDecor">
 
 
 
-  <h1 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass" class="text-break">
-Class BlockoutDepthPrepass  
+  <h1 id="RuinationSchool_SideScape_BlockoutDecor" data-uid="RuinationSchool.SideScape.BlockoutDecor" class="text-break">
+Class BlockoutDecor  
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScrollingEnvironmentToolkit.html">SideScrollingEnvironmentToolkit</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScape.html">SideScape</a></dd></dl>
   
   </div>
 
-  <div class="markdown summary"><p>Optional renderer feature: before the base camera draws anything, writes the depth of every blockout that camera
-does not draw itself. Sprites behind a blockout (such as Far) then fail the depth test and their pixels are not
-shaded. No colour is written. Game view only. Needs the stacked camera set-up and a Depth/Stencil Buffer.</p>
+  <div class="markdown summary"><p>Auto Decorate settings of one blockout, and the group of pieces generated from them.
+Data only: the pieces are ordinary GameObjects, made in the editor.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class BlockoutDepthPrepass : ScriptableRendererFeature, IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">[DisallowMultipleComponent]
+[RequireComponent(typeof(Blockout2D))]
+public sealed class BlockoutDecor : MonoBehaviour</code></pre>
   </div>
 
 
@@ -115,49 +116,224 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
     <dd>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
       <div><span class="xref">Object</span></div>
-      <div><span class="xref">ScriptableObject</span></div>
-      <div><span class="xref">ScriptableRendererFeature</span></div>
-      <div><span class="xref">BlockoutDepthPrepass</span></div>
+      <div><span class="xref">Component</span></div>
+      <div><span class="xref">Behaviour</span></div>
+      <div><span class="xref">MonoBehaviour</span></div>
+      <div><span class="xref">BlockoutDecor</span></div>
     </dd>
   </dl>
 
-  <dl class="typelist implements">
-    <dt>Implements</dt>
-    <dd>
-      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
-    </dd>
-  </dl>
 
 
   <dl class="typelist inheritedMembers">
     <dt>Inherited Members</dt>
     <dd>
     <div>
-      <span class="xref">ScriptableRendererFeature.SetupRenderPasses(ScriptableRenderer, in RenderingData)</span>
+      <span class="xref">MonoBehaviour.IsInvoking()</span>
     </div>
     <div>
-      <span class="xref">ScriptableRendererFeature.OnCameraPreCull(ScriptableRenderer, in CameraData)</span>
+      <span class="xref">MonoBehaviour.CancelInvoke()</span>
     </div>
     <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">ScriptableRendererFeature.SetActive(bool)</a>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.Invoke(string, float)</a>
     </div>
     <div>
-      <span class="xref">ScriptableRendererFeature.Dispose()</span>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.InvokeRepeating(string, float, float)</a>
     </div>
     <div>
-      <span class="xref">ScriptableRendererFeature.isActive</span>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.CancelInvoke(string)</a>
     </div>
     <div>
-      <span class="xref">ScriptableObject.SetDirty()</span>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.IsInvoking(string)</a>
     </div>
     <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">ScriptableObject.CreateInstance(string)</a>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string)</a>
     </div>
     <div>
-      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">ScriptableObject.CreateInstance(Type)</a>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string, object)</a>
     </div>
     <div>
-      <span class="xref">ScriptableObject.CreateInstance&lt;T&gt;()</span>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine_Auto(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StopCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.StopCoroutine(Coroutine)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StopCoroutine(string)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.StopAllCoroutines()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">MonoBehaviour.print(object)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.destroyCancellationToken</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.useGUILayout</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.didStart</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.didAwake</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.runInEditMode</span>
+    </div>
+    <div>
+      <span class="xref">Behaviour.enabled</span>
+    </div>
+    <div>
+      <span class="xref">Behaviour.isActiveAndEnabled</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponent(Type)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.TryGetComponent(Type, out Component)</a>
+    </div>
+    <div>
+      <span class="xref">Component.TryGetComponent&lt;T&gt;(out T)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.GetComponent(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentsInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponentsInChildren&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInParent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentsInParent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type, List&lt;Component&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponents&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponents&lt;T&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentIndex()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.CompareTag(string)</a>
+    </div>
+    <div>
+      <span class="xref">Component.CompareTag(TagHandle)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <span class="xref">Component.transform</span>
+    </div>
+    <div>
+      <span class="xref">Component.transformHandle</span>
+    </div>
+    <div>
+      <span class="xref">Component.gameObject</span>
+    </div>
+    <div>
+      <span class="xref">Component.tag</span>
     </div>
     <div>
       <span class="xref">Object.GetEntityId()</span>
@@ -376,29 +552,30 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
 
 
 
-  <h2 class="section" id="methods">Methods
+  <h2 class="section" id="fields">Fields
 </h2>
 
 
-  <a id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_AddRenderPasses_" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses*"></a>
 
-  <h3 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_AddRenderPasses_UnityEngine_Rendering_Universal_ScriptableRenderer_UnityEngine_Rendering_Universal_RenderingData__" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)">
-  AddRenderPasses(ScriptableRenderer, ref RenderingData)
+  <h3 id="RuinationSchool_SideScape_BlockoutDecor_decor" data-uid="RuinationSchool.SideScape.BlockoutDecor.decor">
+  decor
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>The generated group; replaced by the next Generate while it is still a child of this blockout.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)</code></pre>
+    <pre><code class="lang-csharp hljs">public Transform decor</code></pre>
   </div>
 
-  <h4 class="section">Parameters</h4>
+
+
+
+  <h4 class="section">Field Value</h4>
   <dl class="parameters">
-    <dt><code>renderer</code> <span class="xref">ScriptableRenderer</span></dt>
-    <dd></dd>
-    <dt><code>renderingData</code> <span class="xref">RenderingData</span></dt>
+    <dt><span class="xref">Transform</span></dt>
     <dd></dd>
   </dl>
 
@@ -411,12 +588,8 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
 
 
 
-
-
-  <a id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Create_" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create*"></a>
-
-  <h3 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Create" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create">
-  Create()
+  <h3 id="RuinationSchool_SideScape_BlockoutDecor_settings" data-uid="RuinationSchool.SideScape.BlockoutDecor.settings">
+  settings
   
   </h3>
 
@@ -424,43 +597,17 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override void Create()</code></pre>
+    <pre><code class="lang-csharp hljs">public BlockoutDecor.Settings settings</code></pre>
   </div>
 
 
 
 
-
-
-
-
-
-
-
-
-
-  <a id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Dispose_" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose*"></a>
-
-  <h3 id="RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Dispose_System_Boolean_" data-uid="RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose(System.Boolean)">
-  Dispose(bool)
-  
-  </h3>
-
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected override void Dispose(bool disposing)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
+  <h4 class="section">Field Value</h4>
   <dl class="parameters">
-    <dt><code>disposing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.html">BlockoutDecor</a>.<a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.Settings.html">Settings</a></dt>
     <dd></dd>
   </dl>
-
-
-
 
 
 

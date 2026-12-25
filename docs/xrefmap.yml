@@ -1,375 +1,375 @@
 ### YamlMime:XRefMap
 sorted: true
 references:
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit
-  name: RuinationSchool.SideScrollingEnvironmentToolkit
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.html
-  commentId: N:RuinationSchool.SideScrollingEnvironmentToolkit
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit
-  nameWithType: RuinationSchool.SideScrollingEnvironmentToolkit
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory
+- uid: RuinationSchool.SideScape
+  name: RuinationSchool.SideScape
+  href: api/RuinationSchool.SideScape.html
+  commentId: N:RuinationSchool.SideScape
+  fullName: RuinationSchool.SideScape
+  nameWithType: RuinationSchool.SideScape
+- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory
   name: AtmospherePrototypeFactory
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory
+  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html
+  commentId: T:RuinationSchool.SideScape.AtmospherePrototypeFactory
+  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory
   nameWithType: AtmospherePrototypeFactory
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
+- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
   name: Create(bool, Transform)
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.html#RuinationSchool_SideScrollingEnvironmentToolkit_AtmospherePrototypeFactory_Create_System_Boolean_UnityEngine_Transform_
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
+  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html#RuinationSchool_SideScape_AtmospherePrototypeFactory_Create_System_Boolean_UnityEngine_Transform_
+  commentId: M:RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(System.Boolean,UnityEngine.Transform)
   name.vb: Create(Boolean, Transform)
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create(bool, UnityEngine.Transform)
-  fullName.vb: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create(Boolean, UnityEngine.Transform)
+  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(bool, UnityEngine.Transform)
+  fullName.vb: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create(Boolean, UnityEngine.Transform)
   nameWithType: AtmospherePrototypeFactory.Create(bool, Transform)
   nameWithType.vb: AtmospherePrototypeFactory.Create(Boolean, Transform)
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create*
+- uid: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create*
   name: Create
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.html#RuinationSchool_SideScrollingEnvironmentToolkit_AtmospherePrototypeFactory_Create_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create
+  href: api/RuinationSchool.SideScape.AtmospherePrototypeFactory.html#RuinationSchool_SideScape_AtmospherePrototypeFactory_Create_
+  commentId: Overload:RuinationSchool.SideScape.AtmospherePrototypeFactory.Create
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.AtmospherePrototypeFactory.Create
+  fullName: RuinationSchool.SideScape.AtmospherePrototypeFactory.Create
   nameWithType: AtmospherePrototypeFactory.Create
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D
+- uid: RuinationSchool.SideScape.Blockout2D
   name: Blockout2D
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D
+  href: api/RuinationSchool.SideScape.Blockout2D.html
+  commentId: T:RuinationSchool.SideScape.Blockout2D
+  fullName: RuinationSchool.SideScape.Blockout2D
   nameWithType: Blockout2D
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape
+- uid: RuinationSchool.SideScape.Blockout2D.IsValidShape
   name: IsValidShape
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_IsValidShape
-  commentId: P:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_IsValidShape
+  commentId: P:RuinationSchool.SideScape.Blockout2D.IsValidShape
+  fullName: RuinationSchool.SideScape.Blockout2D.IsValidShape
   nameWithType: Blockout2D.IsValidShape
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape*
+- uid: RuinationSchool.SideScape.Blockout2D.IsValidShape*
   name: IsValidShape
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_IsValidShape_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_IsValidShape_
+  commentId: Overload:RuinationSchool.SideScape.Blockout2D.IsValidShape
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.IsValidShape
+  fullName: RuinationSchool.SideScape.Blockout2D.IsValidShape
   nameWithType: Blockout2D.IsValidShape
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points
+- uid: RuinationSchool.SideScape.Blockout2D.Points
   name: Points
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_Points
-  commentId: P:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_Points
+  commentId: P:RuinationSchool.SideScape.Blockout2D.Points
+  fullName: RuinationSchool.SideScape.Blockout2D.Points
   nameWithType: Blockout2D.Points
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points*
+- uid: RuinationSchool.SideScape.Blockout2D.Points*
   name: Points
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_Points_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_Points_
+  commentId: Overload:RuinationSchool.SideScape.Blockout2D.Points
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Points
+  fullName: RuinationSchool.SideScape.Blockout2D.Points
   nameWithType: Blockout2D.Points
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild
+- uid: RuinationSchool.SideScape.Blockout2D.Rebuild
   name: Rebuild()
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_Rebuild
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild()
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_Rebuild
+  commentId: M:RuinationSchool.SideScape.Blockout2D.Rebuild
+  fullName: RuinationSchool.SideScape.Blockout2D.Rebuild()
   nameWithType: Blockout2D.Rebuild()
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild*
+- uid: RuinationSchool.SideScape.Blockout2D.Rebuild*
   name: Rebuild
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.html#RuinationSchool_SideScrollingEnvironmentToolkit_Blockout2D_Rebuild_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild
+  href: api/RuinationSchool.SideScape.Blockout2D.html#RuinationSchool_SideScape_Blockout2D_Rebuild_
+  commentId: Overload:RuinationSchool.SideScape.Blockout2D.Rebuild
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.Blockout2D.Rebuild
+  fullName: RuinationSchool.SideScape.Blockout2D.Rebuild
   nameWithType: Blockout2D.Rebuild
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor
+- uid: RuinationSchool.SideScape.BlockoutDecor
   name: BlockoutDecor
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor
+  href: api/RuinationSchool.SideScape.BlockoutDecor.html
+  commentId: T:RuinationSchool.SideScape.BlockoutDecor
+  fullName: RuinationSchool.SideScape.BlockoutDecor
   nameWithType: BlockoutDecor
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align
+- uid: RuinationSchool.SideScape.BlockoutDecor.Align
   name: BlockoutDecor.Align
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Align.html
+  commentId: T:RuinationSchool.SideScape.BlockoutDecor.Align
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Align
   nameWithType: BlockoutDecor.Align
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Outward
+- uid: RuinationSchool.SideScape.BlockoutDecor.Align.Outward
   name: Outward
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Align_Outward
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Outward
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Outward
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Align.html#RuinationSchool_SideScape_BlockoutDecor_Align_Outward
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Align.Outward
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Align.Outward
   nameWithType: BlockoutDecor.Align.Outward
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Upright
+- uid: RuinationSchool.SideScape.BlockoutDecor.Align.Upright
   name: Upright
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Align_Upright
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Upright
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Align.Upright
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Align.html#RuinationSchool_SideScape_BlockoutDecor_Align_Upright
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Align.Upright
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Align.Upright
   nameWithType: BlockoutDecor.Align.Upright
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation
+- uid: RuinationSchool.SideScape.BlockoutDecor.Rotation
   name: BlockoutDecor.Rotation
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Rotation.html
+  commentId: T:RuinationSchool.SideScape.BlockoutDecor.Rotation
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Rotation
   nameWithType: BlockoutDecor.Rotation
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.align
+- uid: RuinationSchool.SideScape.BlockoutDecor.Rotation.align
   name: align
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Rotation_align
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.align
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.align
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Rotation.html#RuinationSchool_SideScape_BlockoutDecor_Rotation_align
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Rotation.align
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Rotation.align
   nameWithType: BlockoutDecor.Rotation.align
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.angleOffset
+- uid: RuinationSchool.SideScape.BlockoutDecor.Rotation.angleOffset
   name: angleOffset
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Rotation_angleOffset
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.angleOffset
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.angleOffset
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Rotation.html#RuinationSchool_SideScape_BlockoutDecor_Rotation_angleOffset
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Rotation.angleOffset
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Rotation.angleOffset
   nameWithType: BlockoutDecor.Rotation.angleOffset
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.randomRotation
+- uid: RuinationSchool.SideScape.BlockoutDecor.Rotation.randomRotation
   name: randomRotation
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Rotation_randomRotation
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.randomRotation
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Rotation.randomRotation
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Rotation.html#RuinationSchool_SideScape_BlockoutDecor_Rotation_randomRotation
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Rotation.randomRotation
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Rotation.randomRotation
   nameWithType: BlockoutDecor.Rotation.randomRotation
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings
   name: BlockoutDecor.Settings
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html
+  commentId: T:RuinationSchool.SideScape.BlockoutDecor.Settings
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings
   nameWithType: BlockoutDecor.Settings
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottom
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.bottom
   name: bottom
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_bottom
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottom
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottom
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_bottom
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.bottom
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.bottom
   nameWithType: BlockoutDecor.Settings.bottom
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottomFolderGuid
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.bottomFolderGuid
   name: bottomFolderGuid
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_bottomFolderGuid
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottomFolderGuid
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.bottomFolderGuid
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_bottomFolderGuid
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.bottomFolderGuid
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.bottomFolderGuid
   nameWithType: BlockoutDecor.Settings.bottomFolderGuid
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.centerSpacing
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.centerSpacing
   name: centerSpacing
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_centerSpacing
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.centerSpacing
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.centerSpacing
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_centerSpacing
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.centerSpacing
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.centerSpacing
   nameWithType: BlockoutDecor.Settings.centerSpacing
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.cornerSize
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.cornerSize
   name: cornerSize
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_cornerSize
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.cornerSize
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.cornerSize
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_cornerSize
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.cornerSize
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.cornerSize
   nameWithType: BlockoutDecor.Settings.cornerSize
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.edgeWidth
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.edgeWidth
   name: edgeWidth
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_edgeWidth
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.edgeWidth
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.edgeWidth
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_edgeWidth
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.edgeWidth
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.edgeWidth
   nameWithType: BlockoutDecor.Settings.edgeWidth
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fill
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.fill
   name: fill
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_fill
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fill
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fill
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_fill
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.fill
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.fill
   nameWithType: BlockoutDecor.Settings.fill
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillCenter
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.fillCenter
   name: fillCenter
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_fillCenter
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillCenter
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillCenter
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_fillCenter
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.fillCenter
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.fillCenter
   nameWithType: BlockoutDecor.Settings.fillCenter
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillFolderGuid
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.fillFolderGuid
   name: fillFolderGuid
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_fillFolderGuid
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillFolderGuid
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillFolderGuid
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_fillFolderGuid
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.fillFolderGuid
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.fillFolderGuid
   nameWithType: BlockoutDecor.Settings.fillFolderGuid
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillGaps
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.fillGaps
   name: fillGaps
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_fillGaps
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillGaps
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillGaps
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_fillGaps
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.fillGaps
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.fillGaps
   nameWithType: BlockoutDecor.Settings.fillGaps
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillMargin
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.fillMargin
   name: fillMargin
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_fillMargin
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillMargin
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.fillMargin
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_fillMargin
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.fillMargin
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.fillMargin
   nameWithType: BlockoutDecor.Settings.fillMargin
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.folderGuid
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.folderGuid
   name: folderGuid
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_folderGuid
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.folderGuid
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.folderGuid
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_folderGuid
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.folderGuid
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.folderGuid
   nameWithType: BlockoutDecor.Settings.folderGuid
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerDarker
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.innerDarker
   name: innerDarker
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_innerDarker
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerDarker
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerDarker
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_innerDarker
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.innerDarker
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.innerDarker
   nameWithType: BlockoutDecor.Settings.innerDarker
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerOnTop
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.innerOnTop
   name: innerOnTop
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_innerOnTop
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerOnTop
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.innerOnTop
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_innerOnTop
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.innerOnTop
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.innerOnTop
   nameWithType: BlockoutDecor.Settings.innerOnTop
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.maxPieces
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.maxPieces
   name: maxPieces
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_maxPieces
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.maxPieces
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.maxPieces
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_maxPieces
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.maxPieces
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.maxPieces
   nameWithType: BlockoutDecor.Settings.maxPieces
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overhang
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.overhang
   name: overhang
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_overhang
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overhang
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overhang
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_overhang
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.overhang
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.overhang
   nameWithType: BlockoutDecor.Settings.overhang
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overlap
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.overlap
   name: overlap
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_overlap
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overlap
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.overlap
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_overlap
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.overlap
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.overlap
   nameWithType: BlockoutDecor.Settings.overlap
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.randomFlip
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.randomFlip
   name: randomFlip
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_randomFlip
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.randomFlip
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.randomFlip
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_randomFlip
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.randomFlip
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.randomFlip
   nameWithType: BlockoutDecor.Settings.randomFlip
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.scale
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.scale
   name: scale
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_scale
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.scale
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.scale
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_scale
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.scale
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.scale
   nameWithType: BlockoutDecor.Settings.scale
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.seed
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.seed
   name: seed
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_seed
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.seed
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.seed
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_seed
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.seed
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.seed
   nameWithType: BlockoutDecor.Settings.seed
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.side
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.side
   name: side
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_side
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.side
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.side
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_side
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.side
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.side
   nameWithType: BlockoutDecor.Settings.side
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.sideFolderGuid
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.sideFolderGuid
   name: sideFolderGuid
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_sideFolderGuid
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.sideFolderGuid
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.sideFolderGuid
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_sideFolderGuid
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.sideFolderGuid
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.sideFolderGuid
   nameWithType: BlockoutDecor.Settings.sideFolderGuid
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.top
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.top
   name: top
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_top
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.top
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.top
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_top
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.top
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.top
   nameWithType: BlockoutDecor.Settings.top
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.topFolderGuid
+- uid: RuinationSchool.SideScape.BlockoutDecor.Settings.topFolderGuid
   name: topFolderGuid
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_Settings_topFolderGuid
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.topFolderGuid
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.Settings.topFolderGuid
+  href: api/RuinationSchool.SideScape.BlockoutDecor.Settings.html#RuinationSchool_SideScape_BlockoutDecor_Settings_topFolderGuid
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.Settings.topFolderGuid
+  fullName: RuinationSchool.SideScape.BlockoutDecor.Settings.topFolderGuid
   nameWithType: BlockoutDecor.Settings.topFolderGuid
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.decor
+- uid: RuinationSchool.SideScape.BlockoutDecor.decor
   name: decor
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_decor
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.decor
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.decor
+  href: api/RuinationSchool.SideScape.BlockoutDecor.html#RuinationSchool_SideScape_BlockoutDecor_decor
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.decor
+  fullName: RuinationSchool.SideScape.BlockoutDecor.decor
   nameWithType: BlockoutDecor.decor
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.settings
+- uid: RuinationSchool.SideScape.BlockoutDecor.settings
   name: settings
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDecor_settings
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.settings
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDecor.settings
+  href: api/RuinationSchool.SideScape.BlockoutDecor.html#RuinationSchool_SideScape_BlockoutDecor_settings
+  commentId: F:RuinationSchool.SideScape.BlockoutDecor.settings
+  fullName: RuinationSchool.SideScape.BlockoutDecor.settings
   nameWithType: BlockoutDecor.settings
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass
   name: BlockoutDepthPrepass
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html
+  commentId: T:RuinationSchool.SideScape.BlockoutDepthPrepass
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass
   nameWithType: BlockoutDepthPrepass
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
   name: AddRenderPasses(ScriptableRenderer, ref RenderingData)
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_AddRenderPasses_UnityEngine_Rendering_Universal_ScriptableRenderer_UnityEngine_Rendering_Universal_RenderingData__
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_AddRenderPasses_UnityEngine_Rendering_Universal_ScriptableRenderer_UnityEngine_Rendering_Universal_RenderingData__
+  commentId: M:RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
   name.vb: AddRenderPasses(ScriptableRenderer, RenderingData)
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, ref UnityEngine.Rendering.Universal.RenderingData)
-  fullName.vb: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, UnityEngine.Rendering.Universal.RenderingData)
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, ref UnityEngine.Rendering.Universal.RenderingData)
+  fullName.vb: RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, UnityEngine.Rendering.Universal.RenderingData)
   nameWithType: BlockoutDepthPrepass.AddRenderPasses(ScriptableRenderer, ref RenderingData)
   nameWithType.vb: BlockoutDepthPrepass.AddRenderPasses(ScriptableRenderer, RenderingData)
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses*
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses*
   name: AddRenderPasses
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_AddRenderPasses_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_AddRenderPasses_
+  commentId: Overload:RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.AddRenderPasses
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.AddRenderPasses
   nameWithType: BlockoutDepthPrepass.AddRenderPasses
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.Create
   name: Create()
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Create
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create()
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_Create
+  commentId: M:RuinationSchool.SideScape.BlockoutDepthPrepass.Create
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.Create()
   nameWithType: BlockoutDepthPrepass.Create()
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create*
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.Create*
   name: Create
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Create_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_Create_
+  commentId: Overload:RuinationSchool.SideScape.BlockoutDepthPrepass.Create
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Create
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.Create
   nameWithType: BlockoutDepthPrepass.Create
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose(System.Boolean)
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose(System.Boolean)
   name: Dispose(bool)
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Dispose_System_Boolean_
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose(System.Boolean)
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_Dispose_System_Boolean_
+  commentId: M:RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose(System.Boolean)
   name.vb: Dispose(Boolean)
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose(bool)
-  fullName.vb: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose(Boolean)
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose(bool)
+  fullName.vb: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose(Boolean)
   nameWithType: BlockoutDepthPrepass.Dispose(bool)
   nameWithType.vb: BlockoutDepthPrepass.Dispose(Boolean)
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose*
+- uid: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose*
   name: Dispose
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.html#RuinationSchool_SideScrollingEnvironmentToolkit_BlockoutDepthPrepass_Dispose_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose
+  href: api/RuinationSchool.SideScape.BlockoutDepthPrepass.html#RuinationSchool_SideScape_BlockoutDepthPrepass_Dispose_
+  commentId: Overload:RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.BlockoutDepthPrepass.Dispose
+  fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose
   nameWithType: BlockoutDepthPrepass.Dispose
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitCameraStackSync
+- uid: RuinationSchool.SideScape.ToolkitCameraStackSync
   name: ToolkitCameraStackSync
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitCameraStackSync.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitCameraStackSync
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitCameraStackSync
+  href: api/RuinationSchool.SideScape.ToolkitCameraStackSync.html
+  commentId: T:RuinationSchool.SideScape.ToolkitCameraStackSync
+  fullName: RuinationSchool.SideScape.ToolkitCameraStackSync
   nameWithType: ToolkitCameraStackSync
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar
   name: ToolkitHalfResolutionFar
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html
-  commentId: T:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html
+  commentId: T:RuinationSchool.SideScape.ToolkitHalfResolutionFar
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar
   nameWithType: ToolkitHalfResolutionFar
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera
   name: FarCamera
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html#RuinationSchool_SideScrollingEnvironmentToolkit_ToolkitHalfResolutionFar_FarCamera
-  commentId: P:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html#RuinationSchool_SideScape_ToolkitHalfResolutionFar_FarCamera
+  commentId: P:RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera
   nameWithType: ToolkitHalfResolutionFar.FarCamera
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera*
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera*
   name: FarCamera
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html#RuinationSchool_SideScrollingEnvironmentToolkit_ToolkitHalfResolutionFar_FarCamera_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html#RuinationSchool_SideScape_ToolkitHalfResolutionFar_FarCamera_
+  commentId: Overload:RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.FarCamera
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.FarCamera
   nameWithType: ToolkitHalfResolutionFar.FarCamera
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync
   name: Sync()
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html#RuinationSchool_SideScrollingEnvironmentToolkit_ToolkitHalfResolutionFar_Sync
-  commentId: M:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync()
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html#RuinationSchool_SideScape_ToolkitHalfResolutionFar_Sync
+  commentId: M:RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync()
   nameWithType: ToolkitHalfResolutionFar.Sync()
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync*
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync*
   name: Sync
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html#RuinationSchool_SideScrollingEnvironmentToolkit_ToolkitHalfResolutionFar_Sync_
-  commentId: Overload:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html#RuinationSchool_SideScape_ToolkitHalfResolutionFar_Sync_
+  commentId: Overload:RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync
   isSpec: "True"
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.Sync
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.Sync
   nameWithType: ToolkitHalfResolutionFar.Sync
-- uid: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.scale
+- uid: RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale
   name: scale
-  href: api/RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.html#RuinationSchool_SideScrollingEnvironmentToolkit_ToolkitHalfResolutionFar_scale
-  commentId: F:RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.scale
-  fullName: RuinationSchool.SideScrollingEnvironmentToolkit.ToolkitHalfResolutionFar.scale
+  href: api/RuinationSchool.SideScape.ToolkitHalfResolutionFar.html#RuinationSchool_SideScape_ToolkitHalfResolutionFar_scale
+  commentId: F:RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale
+  fullName: RuinationSchool.SideScape.ToolkitHalfResolutionFar.scale
   nameWithType: ToolkitHalfResolutionFar.scale
