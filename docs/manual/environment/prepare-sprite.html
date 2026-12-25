@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Prepare Sprites | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Prepare Sprites | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="prepare-sprites">Prepare Sprites</h1>
+
+<blockquote>
+<p>SideScape is coming soon. This page describes the current development version.</p>
+</blockquote>
+<p>Two tools get a sprite ready for SideScape:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rim Light Map</td>
+<td>Makes the light mask a rim light reads</td>
+<td>Sprites that need a lit edge</td>
+</tr>
+<tr>
+<td>Subdivide Mesh</td>
+<td>Adds points to the sprite's mesh</td>
+<td>Sprites that need to bend with Sway</td>
+</tr>
+</tbody>
+</table>
+<p>Both are in the SideScape window, step <strong>3 Effects</strong>, card <strong>Sprite Prep</strong>.</p>
+<h2 id="rim-light-map">Rim Light Map</h2>
+<p>Open it from the Sprite Prep page, or with <strong>Tools &gt; RuinationSchool &gt; Rim Light Map</strong>.</p>
+<ol>
+<li>Select one or more sprites, textures, or scene objects with a Sprite Renderer.</li>
+<li>Set the options and check the preview.</li>
+<li>Press <strong>Generate</strong>.</li>
+</ol>
+<p>The tool saves <code>YourImage_RimLight.png</code> next to the image and links it as the sprite's <code>_MaskTex</code> secondary texture. Other secondary textures, such as an emission map, are kept. It asks before overwriting a map that already exists.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rim Width</td>
+<td>Thickness of the rim, in pixels</td>
+</tr>
+<tr>
+<td>Softness</td>
+<td>From a hard edge to a gentle fade</td>
+</tr>
+<tr>
+<td>Base Fade</td>
+<td>Keeps the foot of the object dark, so the rim does not glow where it meets the ground</td>
+</tr>
+<tr>
+<td>Rim Direction</td>
+<td>All around, or only the side facing the light</td>
+</tr>
+<tr>
+<td>Source Channel</td>
+<td>Which channels give an outline: A is the shape of the sprite; R, G and B are areas where that colour is strong</td>
+</tr>
+<tr>
+<td>Colour Threshold</td>
+<td>How strong a colour must be to count</td>
+</tr>
+</tbody>
+</table>
+<p>A rim only shows with a Light 2D whose Blend Style uses the mask texture.</p>
+<p>The map is calculated from outlines. Edges inside the picture that no colour channel separates, such as overlapping leaves of the same colour, have to be painted by hand.</p>
+<h2 id="subdivide-mesh">Subdivide Mesh</h2>
+<p>A sprite bends smoothly only if its mesh has enough points.</p>
+<h3 id="one-click-default-settings">One click, default settings</h3>
+<ul>
+<li>Right-click a sprite in the Project window or an object in the Hierarchy and choose <strong>RuinationSchool &gt; Subdivide Sprite Mesh</strong>, or</li>
+<li>select sprites and press <strong>Subdivide … Selected (Default Settings)</strong> on the Sprite Prep page.</li>
+</ul>
+<p>This saves the mesh at once, with 10% cells, curve 0.5 and an edge ring of 10%. Sprites whose points you have moved by hand are left alone.</p>
+<h3 id="edit-the-mesh-in-the-sprite-editor">Edit the mesh in the Sprite Editor</h3>
+<p>Press <strong>Edit Mesh</strong> on the Sprite Prep page. The Sprite Editor opens in <strong>RuinationSchool / Subdivide Mesh</strong> and makes a mesh right away. <strong>Apply</strong> keeps it; <strong>Revert</strong> drops it.</p>
+<p>The mesh follows the visible pixels of the image. An outline you drew yourself in Custom Outline is used instead.</p>
+<p><strong>Mesh</strong> settings take effect when you press <strong>Generate</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell Size %</td>
+<td>Size of a grid cell; smaller makes more points</td>
+</tr>
+<tr>
+<td>Curve H, Curve V</td>
+<td>How far the grid lines bow, from -1 to 1; 0 is straight</td>
+</tr>
+<tr>
+<td>Edge Ring %</td>
+<td>Adds a second edge line this far inside the outline; 0 turns it off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remove Mesh</strong> goes back to the sprite's own mesh.</p>
+<p><strong>Modify</strong> moves points with a brush: drag on the mesh, and the points under the brush follow.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brush Size</td>
+<td>Radius of the brush, in sprite pixels</td>
+</tr>
+<tr>
+<td>Softness</td>
+<td>At 0 all points under the brush move equally; at 1 they move less the farther they are from its centre</td>
+</tr>
+<tr>
+<td>Reset Points</td>
+<td>Puts all points back where Generate made them</td>
+</tr>
+</tbody>
+</table>
+<p>Generating again replaces points you moved by hand.</p>
+<p>The <strong>Preview</strong> box shows the mesh moving with the package's Sway material. You can choose another material. The preview does not show the material's lighting.</p>
+<h3 id="limits">Limits</h3>
+<ul>
+<li>Following the image's alpha works with PNG and JPG files. Other formats get the grid on Unity's own mesh.</li>
+<li>Maps in the same folder, such as normal or mask maps, are not changed unless you select them.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
