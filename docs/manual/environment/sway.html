@@ -96,15 +96,6 @@
 <em>No Sway Mask: the sprite's own mesh (left, 4 vertices) and the subdivided mesh (right). Everything moves, the base included.</em></p>
 <p><img src="../images/sway-mesh-mask.gif" alt="Sway with a Sway Mask, unsubdivided and subdivided">
 <em>With a Sway Mask: the base stays put and the top moves. With 4 vertices (left) the sprite can only tilt as a flat piece; the subdivided mesh (right) has points to bend with.</em></p>
-<h2 id="what-it-can-do">What it can do</h2>
-<p><img src="../images/sway-bone-bounce.gif" alt="A flower with Sway, then with a 2D bone rig, then with Sway Bounce, all dragged left and right">
-<em>Left to right: Sway alone, Sway on top of a 2D bone rig, and the same with <strong>Sway Bounce</strong>. The bones pose the flower, Sway bends the result, and Bounce answers the movement.</em></p>
-<p><img src="../images/sway-vs-bone.gif" alt="Sway with Bounce and no bones, next to a bone rig on the default sprite shader">
-<em>Left: Sway and Bounce, no bones. Right: a bone rig on Unity's default sprite material. The rig moves the head and leaves separately, as animated; Sway needs no rig or animation and leans and springs back when the object moves.</em></p>
-<ul>
-<li><strong>Start without bones.</strong> Grass, small plants and anything far away only need a sway material, and <a href="#sway-bounce-wobble-when-the-object-moves">Sway Bounce</a> if they move.</li>
-<li><strong>Add bones for hero objects</strong> whose parts must move on their own. This needs Unity's <strong>2D Animation</strong> package. The sample is in <code>Sway/Samples/BoneDemo</code>.</li>
-</ul>
 <h2 id="use-only-what-each-object-needs">Use only what each object needs</h2>
 <p>Not everything should sway. Pick the shader per object:</p>
 <table>
@@ -328,6 +319,14 @@
 <p>To turn the wind around smoothly, ease <strong>Wind Direction</strong> X from 1 to -1. A direction shorter than 1 is a weaker wind, so it dies down through 0 and builds up on the other side.</p>
 <h3 id="sway-bounce-wobble-when-the-object-moves">Sway Bounce: wobble when the object moves</h3>
 <p>Add <strong>Sway Bounce</strong> to a moving sprite and it behaves like soft jelly: drag or move it to the right and it leans back to the left, then springs past its resting shape and settles. Moving up or down squashes and stretches it. It works only on sprites with a sway material, and the Sway Mask decides which parts wobble.</p>
+<p><img src="../images/sway-bone-bounce.gif" alt="A flower with Sway, then with a 2D bone rig, then with Sway Bounce, all dragged left and right">
+<em>Left to right: Sway alone, Sway on top of a 2D bone rig, and the same with <strong>Sway Bounce</strong>. The bones pose the flower, Sway bends the result, and Bounce answers the movement.</em></p>
+<p><img src="../images/sway-vs-bone.gif" alt="Sway with Bounce and no bones, next to a bone rig on the default sprite shader">
+<em>Left: Sway and Bounce, no bones. Right: a bone rig on Unity's default sprite material. The rig moves the head and leaves separately, as animated; Sway needs no rig or animation and leans and springs back when the object moves.</em></p>
+<ul>
+<li><strong>Start without bones.</strong> Grass, small plants and anything far away only need a sway material, and Sway Bounce if they move.</li>
+<li><strong>Add bones for hero objects</strong> whose parts must move on their own. This needs Unity's <strong>2D Animation</strong> package. The sample is in <code>Sway/Samples/BoneDemo</code>.</li>
+</ul>
 <p>Select the sprites, then <strong>Sway Tools → Add-ons → Sway Bounce</strong>.</p>
 <table>
 <thead>
