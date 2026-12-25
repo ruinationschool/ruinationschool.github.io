@@ -147,6 +147,8 @@
 <p>The UI version is unlit, and has no world position seed or per-renderer overrides. Give an element its own material when it needs different settings.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
+<li><strong>Use it when:</strong> A still image should look like it is flowing and frame-by-frame animation would be too much work: waterfalls, smoke, flames, magic.</li>
+<li><strong>Avoid:</strong> Large or heavily overlapping areas, which can make the frame rate drop. For water the player can jump into, use <a href="water-surface.html">Water Surface</a>.</li>
 <li>It moves its own texture and does not distort the scene behind it. For that, use <a href="blur-distort-area.html">Blur &amp; Distort Area</a>.</li>
 <li>Choose the Lit shader when 2D lights should affect the sprite.</li>
 <li>Full-screen or heavily stacked use can be costly; profile on your target device. See the <a href="../performance.html#flowify">performance tests</a>.</li>

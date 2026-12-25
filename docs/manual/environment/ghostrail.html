@@ -150,6 +150,8 @@
 <p>A showcase scene shows them side by side. You can also make your own by copying one of the shaders.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
+<li><strong>Use it when:</strong> Something moves so fast that players can lose track of it: a dash, a sword swing, a projectile, a teleport.</li>
+<li><strong>Avoid:</strong> Trails on everything on screen. It costs performance and can make the game stutter, and when everything leaves a trail nothing stands out.</li>
 <li><code>BlurDistort</code> also needs the <a href="blur-distort-area.html">Blur &amp; Distort Area</a> renderer feature.</li>
 <li>Each different material keeps a full-screen image in graphics memory. Give crowds the same material and lifetime, and profile on your target device.</li>
 <li>Sources visible to one camera must share the same world Z plane.</li>
