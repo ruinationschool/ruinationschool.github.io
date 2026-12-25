@@ -1,3 +1,6 @@
 #logo { height: 28px; width: auto; margin-right: 12px; }
 .navbar-brand { display: flex; align-items: center; letter-spacing: .12em; font-weight: 700; font-size: .95rem; }
 [data-bs-theme="dark"] { --bs-body-bg: #090d1c; --bs-tertiary-bg-rgb: 17, 24, 49; }
+
+/* A caption written under a picture sits under it, even when the picture is narrower than the page. */
+article a:has(> img) + em, article img + em { display: block; margin-top: .4rem; }
