@@ -226,6 +226,10 @@
 <li>Following the image's alpha works with PNG and JPG files. Other formats get the grid on Unity's own mesh.</li>
 <li>Maps in the same folder, such as normal or mask maps, are not changed unless you select them.</li>
 </ul>
+<h2 id="sway-mask">Sway Mask</h2>
+<p><strong>One rule: paint one mask per sprite, fitted to that sprite.</strong> Black stays still, white moves most.</p>
+<p>It does not matter whether the sprite is its own file, cut from a sprite sheet or packed in a Sprite Atlas. The <strong>Sway Sprite Manager</strong> places the mask for you, so keep one in the scene (<a href="sway.html#sway-sprite-manager">Sway &amp; Wind</a>). Without it, sprites from a sheet or atlas read the wrong part of the mask.</p>
+<p>A mask that has the same size or layout as a whole sprite sheet, or is linked as the <code>_SwayMask</code> secondary texture, is read with the sheet's layout instead.</p>
 
 </article>
 

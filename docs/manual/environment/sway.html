@@ -96,6 +96,44 @@
 <em>No Sway Mask: the sprite's own mesh (left, 4 vertices) and the subdivided mesh (right). Everything moves, the base included.</em></p>
 <p><img src="../images/sway-mesh-mask.gif" alt="Sway with a Sway Mask, unsubdivided and subdivided">
 <em>With a Sway Mask: the base stays put and the top moves. With 4 vertices (left) the sprite can only tilt as a flat piece; the subdivided mesh (right) has points to bend with.</em></p>
+<h2 id="what-it-can-do">What it can do</h2>
+<p><img src="../images/sway-bone-bounce.gif" alt="A flower with Sway, then with a 2D bone rig, then with Sway Bounce, all dragged left and right">
+<em>Left to right: Sway alone, Sway on top of a 2D bone rig, and the same with <strong>Sway Bounce</strong>. The bones pose the flower, Sway bends the result, and Bounce answers the movement.</em></p>
+<p><img src="../images/sway-vs-bone.gif" alt="Sway with Bounce and no bones, next to a bone rig on the default sprite shader">
+<em>Left: Sway and Bounce, no bones. Right: a bone rig on Unity's default sprite material. The rig moves the head and leaves separately, as animated; Sway needs no rig or animation and leans and springs back when the object moves.</em></p>
+<ul>
+<li><strong>Start without bones.</strong> Grass, small plants and anything far away only need a sway material, and <a href="#sway-bounce-wobble-when-the-object-moves">Sway Bounce</a> if they move.</li>
+<li><strong>Add bones for hero objects</strong> whose parts must move on their own. This needs Unity's <strong>2D Animation</strong> package. The sample is in <code>Sway/Samples/BoneDemo</code>.</li>
+</ul>
+<h2 id="use-only-what-each-object-needs">Use only what each object needs</h2>
+<p>Not everything should sway. Pick the shader per object:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grass, leaves, vines, cloth, a bush the player walks through</td>
+<td>Sway</td>
+</tr>
+<tr>
+<td>The same, far enough back to need haze</td>
+<td>Sway + Depth Fog</td>
+</tr>
+<tr>
+<td>Ground, walls, rocks, props that should stay still</td>
+<td>Fog only (<strong>Sprite Fog Lit</strong>)</td>
+</tr>
+<tr>
+<td>Sharp play-layer art that needs neither motion nor fog</td>
+<td>A normal Sprite Lit material</td>
+</tr>
+</tbody>
+</table>
+<p>Setting the sway strength to zero does not remove the shader's sway work, so give still objects a shader without sway.</p>
 <h2 id="set-up-a-sprite">Set up a sprite</h2>
 <div class="IMPORTANT">
 <h5>Important</h5>
@@ -109,10 +147,107 @@
 </ol>
 <h3 id="the-sway-tab">The Sway tab</h3>
 <ol>
-<li><strong>Select</strong> a plant in the scene, or a Sprite in the Project.</li>
-<li><strong>Apply</strong> with <strong>Use Sway Material</strong>. It creates one sway material per sprite, or reuses the one made before, and gives it to the selected SpriteRenderers. Undo restores the old material. Selecting only a Sprite asset creates the material without changing the scene.</li>
-<li><strong>Adjust</strong> the material of what is selected: <strong>Sway Amount</strong>, <strong>Speed</strong>, <strong>Up/Down Stretch</strong> and <strong>Sway Mask</strong>. Hit response, emission and the other settings are under <strong>More settings</strong>. <strong>See All</strong> lists every sway material, so you can edit one without selecting its plant.</li>
+<li><p><strong>Select</strong> a plant in the scene, or a Sprite in the Project.</p>
+</li>
+<li><p><strong>Apply</strong>: choose an <strong>Effect</strong>, then press <strong>Use ... Material</strong>. The selected SpriteRenderers switch to it, and Undo restores them. Selecting only a Sprite asset creates the material without changing the scene.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sway</td>
+<td>Moves, no fog</td>
+</tr>
+<tr>
+<td>Fog</td>
+<td>Stays still, with fog (<strong>Sprite Fog Lit</strong>)</td>
+</tr>
+<tr>
+<td>Sway + Depth Fog</td>
+<td>Moves and takes fog</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><strong>Adjust</strong> the material of what is selected. <strong>See All</strong> lists every sway material, so you can edit one without selecting its plant.</p>
+</li>
 </ol>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motion</td>
+<td>Sway Amount, Speed, Up/Down Stretch, Sway Mask, Stiff Base, and wind and timing such as Use Scene Wind Mass</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>How the plant reacts to a force</td>
+</tr>
+<tr>
+<td>Emission</td>
+<td>Emission map, color and strength</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Receive 2D Light, Color, Light Mask and Normal Map</td>
+</tr>
+<tr>
+<td>Fog</td>
+<td>Depth fog color, strength, Start and End distance from the camera, ground fog by world Y, the bottom-of-screen gradient and fog noise. Shown for materials with fog. A <strong>Fog</strong> material has no Motion or Impact tab.</td>
+</tr>
+<tr>
+<td>More</td>
+<td>Dissolve (map, amount and edge softness), render queue, instancing and copying settings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sway Amount</strong> is the strength of the idle sway, which moves evenly to both sides. It does not scale outside forces: Impact Emitters, Wind Areas and movement wind push on top of it, each in its own direction.</p>
+<h3 id="wind-mass-on-their-own-or-together">Wind Mass: on their own or together</h3>
+<table>
+<thead>
+<tr>
+<th>Use Scene Wind Mass</th>
+<th>How it sways</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off (default)</td>
+<td>Every sprite has its own timing, even when they share a material</td>
+<td>Single props: mushrooms, flowers, signs</td>
+</tr>
+<tr>
+<td>On</td>
+<td>Neighbours move together, so the wind travels along in soft clumps</td>
+<td>Rows of grass, hedges, crops</td>
+</tr>
+</tbody>
+</table>
+<p>With the option off, each material has its own <strong>Wind Mass Size</strong>: low values make the parts of a plant ripple at different moments, high values move the plant as one. Plants keep their own timing at any value.</p>
+<p>With the option on, <strong>Scene Wind Mass Size</strong> sets how big a clump is, for every material that has the option on: 0 gives small clumps, higher values bigger ones, and at 1 everything moves as one. Change it in Sway Tools or on the Sway Sprite Manager; the scene needs an active manager.</p>
+<p>The Sway Mask is used as painted: white moves fully, 50% grey moves half as much, black stays still. Keep <strong>sRGB (Color Texture)</strong> on in the mask's import settings.</p>
+<p><strong>Stiff Base</strong> reshapes the Sway Mask without repainting it. At 0 the mask is used as it is. Raise it to make grey areas move less, so the base looks stiffer while the white tips move as before. Tick <strong>Show Sway Map</strong> to watch the greys change as you drag it.</p>
+<h2 id="switching-effects">Switching effects</h2>
+<p>Change <strong>Effect</strong> and press the button again to switch back and forth. Each effect keeps its own material, so nothing is lost:</p>
+<ul>
+<li>Settings both effects have, such as color, emission, dissolve, maps and depth fog, are carried over to the material you switch to.</li>
+<li>Settings only one effect has, such as Sway Amount, stay in that material until you switch back.</li>
+<li>Only the selected objects change. If the material you switch to is also used by other objects, it keeps its own settings and the window says so.</li>
+</ul>
+<h2 id="turn-off-2d-light">Turn off 2D light</h2>
+<p>Untick <strong>Receive 2D Light</strong> in the Light tab to show a sprite in its own colors, whatever the lights in the scene do. Use it for backgrounds with painted lighting, or things that must stay readable in a dark scene. Light Mask and Normal Map have no effect while it is off.</p>
+<h2 id="dissolve">Dissolve</h2>
+<p>Sway materials can dissolve with a grayscale <strong>Dissolve Map</strong>: tick <strong>Dissolve</strong>, then raise <strong>Amount</strong> from 0 (whole) to 1 (gone). Dark parts of the map go first. To dissolve one plant only, add the <strong>Sprite Fog Dissolve</strong> component to it. For sprites from a sheet or Sprite Atlas, keep a Sway Sprite Manager in the scene so the map covers each sprite.</p>
 <h2 id="sway-sprite-manager">Sway Sprite Manager</h2>
 <p>One <strong>Sway Sprite Manager</strong> per scene tells each sprite's shader which GameObject layer and Sorting Layer it is on. Plants sway without it, but <strong>forces cannot be filtered by layer without it</strong>: a Sorting Layer filter reaches nothing.</p>
 <ul>
@@ -157,7 +292,7 @@
 <p><strong>Set Default</strong> restores these values.</p>
 <ul>
 <li><strong>One sprite, two behaviours:</strong> duplicate the material (<strong>Ctrl+D</strong>), change the copy, select the SpriteRenderers, drop the copy into the <strong>Material</strong> field of step 3 and click <strong>Use … on selected renderer(s)</strong>.</li>
-<li><strong>Copy settings:</strong> under <strong>More settings</strong>, use <strong>Copy Settings From → Copy Material Settings</strong>. The destination keeps its own textures.</li>
+<li><strong>Copy settings:</strong> on the <strong>More</strong> tab, use <strong>Copy Settings From → Copy Material Settings</strong>. The destination keeps its own textures.</li>
 <li>Editing a material changes every sprite that uses it. The window shows how many there are in the loaded scenes. Different materials cannot be batched together, so split them only when they really need different values.</li>
 </ul>
 <h2 id="upgrading-from-presets">Upgrading from presets</h2>
@@ -189,7 +324,47 @@
 </tr>
 </tbody>
 </table>
-<p>Each one can affect chosen Sorting Layers, GameObject layers, or every swaying sprite. Add them from <strong>Sway Tools → Add-ons</strong>.</p>
+<p>A Wind Area pushes each sprite as a whole, using the point of the sprite nearest the middle of the area: a sprite on the edge leans without folding, and a leaf tip reaching in still counts. Cut long pictures, such as a strip of grass, into shorter sprites so each part reacts on its own.</p>
+<p>To turn the wind around smoothly, ease <strong>Wind Direction</strong> X from 1 to -1. A direction shorter than 1 is a weaker wind, so it dies down through 0 and builds up on the other side.</p>
+<h3 id="sway-bounce-wobble-when-the-object-moves">Sway Bounce: wobble when the object moves</h3>
+<p>Add <strong>Sway Bounce</strong> to a moving sprite and it behaves like soft jelly: drag or move it to the right and it leans back to the left, then springs past its resting shape and settles. Moving up or down squashes and stretches it. It works only on sprites with a sway material, and the Sway Mask decides which parts wobble.</p>
+<p>Select the sprites, then <strong>Sway Tools → Add-ons → Sway Bounce</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bounciness</td>
+<td>0 settles without overshooting, 1 keeps wobbling longer</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Wobbles per second: low feels heavy, high feels stiff</td>
+</tr>
+<tr>
+<td>Side Bend</td>
+<td>How far it leans against a sideways move</td>
+</tr>
+<tr>
+<td>Squash And Stretch</td>
+<td>How much it changes height on an up or down move</td>
+</tr>
+<tr>
+<td>Max Bend</td>
+<td>Largest lean in degrees. The material's Max Angle also limits it</td>
+</tr>
+<tr>
+<td>Calm Idle While Moving</td>
+<td>Stills the idle sway while the object is dragged so the drag reads clearly; it returns about a second after stopping. 0 leaves idle as it is</td>
+</tr>
+</tbody>
+</table>
+<p>It also previews in Edit Mode while you drag the object.</p>
+<p>Each one of the forces above can affect chosen Sorting Layers, GameObject layers, or every swaying sprite. Add them from <strong>Sway Tools → Add-ons</strong>.</p>
 <p>On your own components, <strong>Affect By</strong> starts at <strong>GameObject Layer</strong>, which reaches every Sorting Layer. To hit only some Sorting Layers, set <strong>Affect By</strong> to <strong>Sorting Layer</strong> and pick them.</p>
 <h2 id="try-it-the-impact-sample">Try it: the impact sample</h2>
 <p>Open <code>Sway/Samples/ImpactDemo/SwayImpactDemo.unity</code> in the package and press <strong>Play</strong>. It needs Sorting Layers named <strong>Far</strong> and <strong>Front</strong>.</p>
@@ -223,7 +398,7 @@
 <ul>
 <li>Shaders with and without depth fog.</li>
 <li>Emission maps, scene and box colour modifiers, and emission areas with a breathing glow.</li>
-<li>An <strong>X Orbit Pivot Influence</strong> setting, from sliding freely to swinging around the pivot.</li>
+<li>A <strong>Rotate Around Pivot</strong> setting, from sliding freely to swinging around the pivot.</li>
 </ul>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
