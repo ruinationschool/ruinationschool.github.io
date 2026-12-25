@@ -89,6 +89,13 @@
 
 <p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
 <p>Make grass, leaves, branches and cloth move, bend to wind, and react when something hits them or walks past. The motion is drawn on the GPU: colliders, hitboxes and Transforms do not move.</p>
+<h2 id="see-the-difference">See the difference</h2>
+<p><img src="../images/sway-still.png" alt="A bush standing still">
+<em>The sprite at rest.</em></p>
+<p><img src="../images/sway-mesh-nomask.gif" alt="Sway without a Sway Mask, unsubdivided and subdivided">
+<em>No Sway Mask: the sprite's own mesh (left, 4 vertices) and the subdivided mesh (right). Everything moves, the base included.</em></p>
+<p><img src="../images/sway-mesh-mask.gif" alt="Sway with a Sway Mask, unsubdivided and subdivided">
+<em>With a Sway Mask: the base stays put and the top moves. With 4 vertices (left) the sprite can only tilt as a flat piece; the subdivided mesh (right) has points to bend with.</em></p>
 <h2 id="set-up-a-sprite">Set up a sprite</h2>
 <div class="IMPORTANT">
 <h5>Important</h5>
