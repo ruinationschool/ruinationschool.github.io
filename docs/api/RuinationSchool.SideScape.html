@@ -126,6 +126,17 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LoopVariation.html">LoopVariation</a></dt>
+      <dd><p>Part of SideScape – Living Scene Toolkit (coming soon).
+Concept: let objects that share one looping material (Flowify, Flipbook Distort, Blur &amp; Distort Area) run out of step.
+Flow: add Time Offset and Seed to the material's own _TimeOffset / _Seed. A UI Graphic gets a private material copy,
+after Mask has applied its stencil; a Renderer gets a MaterialPropertyBlock. The shared material is never edited.
+Original problem: everything using one material showed the same frame and the same noise at the same moment.
+Beware: each UI element with this component stops batching with the others. On a Renderer, the Seed written here
+replaces one written by Flow2D World Position Seed. A shader without a property ignores that value.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.ToolkitCameraStackSync.html">ToolkitCameraStackSync</a></dt>
       <dd></dd>
     </dl>

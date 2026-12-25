@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Loop Variation | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Loop Variation | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="loop-variation">Loop Variation</h1>
+
+<p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
+<p>Objects that share one looping material show the same frame at the same moment. Add <strong>Loop Variation</strong> (<strong>Component → RuinationSchool → SideScape</strong>) to give each one its own timing and noise, without editing the shared material. It works on a UI Image or RawImage and on a Sprite Renderer.</p>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time Offset</td>
+<td>Seconds this object is ahead of the others</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>A different noise pattern. 0 leaves the look unchanged</td>
+</tr>
+<tr>
+<td>Randomize On Enable</td>
+<td>Picks a random offset and seed in Play Mode</td>
+</tr>
+<tr>
+<td>Random Time Range</td>
+<td>Largest random offset, in seconds</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Randomize</strong> command in the component menu fills in fixed values while you edit.</p>
+<h2 id="shader-property-names">Shader property names</h2>
+<p>Every looping shader below uses the same two names, so your own scripts can set them too.</p>
+<table>
+<thead>
+<tr>
+<th>Shader</th>
+<th><code>_Seed</code></th>
+<th><code>_TimeOffset</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flowify (UI and Pigment Curl)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Flowify (Sprite, Shader Graph)</td>
+<td>Yes</td>
+<td>No, use the seed</td>
+</tr>
+<tr>
+<td>Flipbook Distort (Sprite and UI)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Blur &amp; Distort Area</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="script">Script</h2>
+<pre><code class="lang-csharp">var variation = GetComponent&lt;LoopVariation&gt;();
+variation.TimeOffset = 2.5f;
+variation.Seed = 31f;
+</code></pre>
+<p>See the <a class="xref" href="../../api/RuinationSchool.SideScape.LoopVariation.html">API reference</a>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Use it when:</strong> several copies of one effect are on screen together, such as a row of buttons, torches or waterfalls.</li>
+<li><strong>Avoid:</strong> adding it to a single effect, which changes nothing you can see. On UI, each element with it stops batching with the others.</li>
+<li>On a Sprite Renderer, its seed replaces one written by Flow2D World Position Seed.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

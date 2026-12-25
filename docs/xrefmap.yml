@@ -329,6 +329,51 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.BlockoutDepthPrepass.Dispose
   nameWithType: BlockoutDepthPrepass.Dispose
+- uid: RuinationSchool.SideScape.LoopVariation
+  name: LoopVariation
+  href: api/RuinationSchool.SideScape.LoopVariation.html
+  commentId: T:RuinationSchool.SideScape.LoopVariation
+  fullName: RuinationSchool.SideScape.LoopVariation
+  nameWithType: LoopVariation
+- uid: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
+  name: GetModifiedMaterial(Material)
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_GetModifiedMaterial_UnityEngine_Material_
+  commentId: M:RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
+  fullName: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
+  nameWithType: LoopVariation.GetModifiedMaterial(Material)
+- uid: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial*
+  name: GetModifiedMaterial
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_GetModifiedMaterial_
+  commentId: Overload:RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial
+  nameWithType: LoopVariation.GetModifiedMaterial
+- uid: RuinationSchool.SideScape.LoopVariation.Seed
+  name: Seed
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_Seed
+  commentId: P:RuinationSchool.SideScape.LoopVariation.Seed
+  fullName: RuinationSchool.SideScape.LoopVariation.Seed
+  nameWithType: LoopVariation.Seed
+- uid: RuinationSchool.SideScape.LoopVariation.Seed*
+  name: Seed
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_Seed_
+  commentId: Overload:RuinationSchool.SideScape.LoopVariation.Seed
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.LoopVariation.Seed
+  nameWithType: LoopVariation.Seed
+- uid: RuinationSchool.SideScape.LoopVariation.TimeOffset
+  name: TimeOffset
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_TimeOffset
+  commentId: P:RuinationSchool.SideScape.LoopVariation.TimeOffset
+  fullName: RuinationSchool.SideScape.LoopVariation.TimeOffset
+  nameWithType: LoopVariation.TimeOffset
+- uid: RuinationSchool.SideScape.LoopVariation.TimeOffset*
+  name: TimeOffset
+  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_TimeOffset_
+  commentId: Overload:RuinationSchool.SideScape.LoopVariation.TimeOffset
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.LoopVariation.TimeOffset
+  nameWithType: LoopVariation.TimeOffset
 - uid: RuinationSchool.SideScape.ToolkitCameraStackSync
   name: ToolkitCameraStackSync
   href: api/RuinationSchool.SideScape.ToolkitCameraStackSync.html
