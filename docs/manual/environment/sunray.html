@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>SunRay | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="SunRay | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sunray">SunRay</h1>
+
+<p><em>Part of 2.5D Environment (coming soon).</em></p>
+<p>Light rays that stream out from a sprite's shape, for sun through leaves, windows and caves. There are two kinds. Neither creates a Light 2D or lights other objects.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SunRay</th>
+<th>Layered SunRay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it works</td>
+<td>Builds rays on screen from the sprite's alpha</td>
+<td>Draws enlarged copies of the sprite's color in layers</td>
+</tr>
+<tr>
+<td>Shape it with</td>
+<td>Intensity, radius, cone, shaft breakup</td>
+<td>Layer count, scale, curve, gradient, noise</td>
+</tr>
+<tr>
+<td>Drawn</td>
+<td>Before post-processing</td>
+<td>In a Sorting Layer of your choice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="set-up-sunray">Set up SunRay</h2>
+<ol>
+<li>Open <strong>Tools → RuinationSchool → SideScape</strong> and choose <strong>Components</strong>.</li>
+<li>Click <strong>Create SunRay Source</strong>. It appears at the selected object, or at the Scene View pivot.</li>
+<li>Choose your camera's <strong>URP 2D Renderer Data</strong> and click <strong>Install / Enable SunRay Renderer Feature</strong>. This changes the renderer asset.</li>
+<li>Check that the camera renders the source's layer, then set <strong>Occluder Layers</strong> to the foreground sprites that should block the rays.</li>
+</ol>
+<h2 id="set-up-layered-sunray">Set up Layered SunRay</h2>
+<ol>
+<li>In SideScape, open <strong>Settings → Renderer Setup</strong>, choose the 2D Renderer Data and click <strong>Install Layered SunRay Feature</strong>.</li>
+<li>In <strong>Components</strong>, click <strong>Create Layered SunRay Source</strong>.</li>
+<li>Adjust it in the Inspector and save the scene.</li>
+</ol>
+<h2 id="what-you-can-control">What you can control</h2>
+<table>
+<thead>
+<tr>
+<th>SunRay</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ray Color, Ray Intensity</td>
+<td>Color and brightness (HDR)</td>
+</tr>
+<tr>
+<td>Max Screen Radius, End Fade</td>
+<td>How far the rays reach and how they fade out</td>
+</tr>
+<tr>
+<td>Direction Angle, Cone Angle</td>
+<td>Aim the rays, from a narrow fan to all directions</td>
+</tr>
+<tr>
+<td>Shaft Breakup</td>
+<td>Noise, Voronoi or a mix, to break up and animate the edges</td>
+</tr>
+<tr>
+<td>Sample Count</td>
+<td>Smoother rays for more GPU work</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Layered SunRay</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer Count, Max Scale</td>
+<td>How many copies and how large the outer one is</td>
+</tr>
+<tr>
+<td>Opacity By Layer, Color By Layer</td>
+<td>A curve and a gradient from the inner layer to the outer</td>
+</tr>
+<tr>
+<td>Blend Mode</td>
+<td>Add, Alpha or Multiply</td>
+</tr>
+<tr>
+<td>Noise Strength, Scale, Speed</td>
+<td>Break up the source so the rays shimmer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Only Sprite Renderers block the light. Other renderers and shader deformation are not taken into account.</li>
+<li>Layers are GameObject Layers, not Sorting Layers.</li>
+<li>SunRay can be costly: more blockers, samples and cameras add work. Profile on your target device.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
