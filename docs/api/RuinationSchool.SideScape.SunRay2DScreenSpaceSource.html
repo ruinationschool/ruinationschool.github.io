@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SunRay2DScreenSpaceSource | Ruination School Docs ">
       
-      <meta name="description" content="Source of a 2D screen-space SunRay, placed by the GameObject&#39;s Transform and shaped by the Sprite&#39;s alpha. Registers enabled sources and passes position, direction and scattering settings to each camera&#39;s render pass material. Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature. Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended. Flow: register source -&amp;gt; check sprite and camera -&amp;gt; send parameters -&amp;gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white. Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach. Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.">
+      <meta name="description" content="Source of a 2D screen-space SunRay, placed by the GameObject&#39;s Transform and shaped by the Sprite&#39;s alpha. Registers enabled sources and passes position, direction and scattering settings to each camera&#39;s render pass material. Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature. Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended. Flow: register source -&amp;gt; check sprite and camera -&amp;gt; send parameters -&amp;gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white. Note: Ray Length alone sets the reach; the radial samples cover only the sprite&#39;s neighbourhood around the origin. Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -102,7 +102,7 @@ Registers enabled sources and passes position, direction and scattering settings
 Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature.
 Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended.
 Flow: register source -&gt; check sprite and camera -&gt; send parameters -&gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white.
-Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach.
+Note: Ray Length alone sets the reach; the radial samples cover only the sprite's neighbourhood around the origin.
 Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.</p>
 </div>
   <div class="markdown conceptual"></div>

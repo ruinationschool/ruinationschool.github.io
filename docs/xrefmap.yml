@@ -2433,111 +2433,6 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.IWindAreaOverride.OverrideWind
   nameWithType: IWindAreaOverride.OverrideWind
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature
-  name: LayeredSunRayFeature
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html
-  commentId: T:RuinationSchool.SideScape.LayeredSunRayFeature
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature
-  nameWithType: LayeredSunRayFeature
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
-  name: AddRenderPasses(ScriptableRenderer, ref RenderingData)
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_AddRenderPasses_UnityEngine_Rendering_Universal_ScriptableRenderer_UnityEngine_Rendering_Universal_RenderingData__
-  commentId: M:RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData@)
-  name.vb: AddRenderPasses(ScriptableRenderer, RenderingData)
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, ref UnityEngine.Rendering.Universal.RenderingData)
-  fullName.vb: RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer, UnityEngine.Rendering.Universal.RenderingData)
-  nameWithType: LayeredSunRayFeature.AddRenderPasses(ScriptableRenderer, ref RenderingData)
-  nameWithType.vb: LayeredSunRayFeature.AddRenderPasses(ScriptableRenderer, RenderingData)
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses*
-  name: AddRenderPasses
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_AddRenderPasses_
-  commentId: Overload:RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.AddRenderPasses
-  nameWithType: LayeredSunRayFeature.AddRenderPasses
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.Create
-  name: Create()
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_Create
-  commentId: M:RuinationSchool.SideScape.LayeredSunRayFeature.Create
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.Create()
-  nameWithType: LayeredSunRayFeature.Create()
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.Create*
-  name: Create
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_Create_
-  commentId: Overload:RuinationSchool.SideScape.LayeredSunRayFeature.Create
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.Create
-  nameWithType: LayeredSunRayFeature.Create
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.Dispose(System.Boolean)
-  name: Dispose(bool)
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_Dispose_System_Boolean_
-  commentId: M:RuinationSchool.SideScape.LayeredSunRayFeature.Dispose(System.Boolean)
-  name.vb: Dispose(Boolean)
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.Dispose(bool)
-  fullName.vb: RuinationSchool.SideScape.LayeredSunRayFeature.Dispose(Boolean)
-  nameWithType: LayeredSunRayFeature.Dispose(bool)
-  nameWithType.vb: LayeredSunRayFeature.Dispose(Boolean)
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.Dispose*
-  name: Dispose
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.html#RuinationSchool_SideScape_LayeredSunRayFeature_Dispose_
-  commentId: Overload:RuinationSchool.SideScape.LayeredSunRayFeature.Dispose
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.Dispose
-  nameWithType: LayeredSunRayFeature.Dispose
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings
-  name: LayeredSunRayFeature.FeatureSettings
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.html
-  commentId: T:RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings
-  nameWithType: LayeredSunRayFeature.FeatureSettings
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.isDebug
-  name: isDebug
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.html#RuinationSchool_SideScape_LayeredSunRayFeature_FeatureSettings_isDebug
-  commentId: F:RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.isDebug
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.isDebug
-  nameWithType: LayeredSunRayFeature.FeatureSettings.isDebug
-- uid: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.layeredShader
-  name: layeredShader
-  href: api/RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.html#RuinationSchool_SideScape_LayeredSunRayFeature_FeatureSettings_layeredShader
-  commentId: F:RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.layeredShader
-  fullName: RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.layeredShader
-  nameWithType: LayeredSunRayFeature.FeatureSettings.layeredShader
-- uid: RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute
-  name: LayeredSunRaySortingLayerAttribute
-  href: api/RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute.html
-  commentId: T:RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute
-  fullName: RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute
-  nameWithType: LayeredSunRaySortingLayerAttribute
-- uid: RuinationSchool.SideScape.LayeredSunRaySource
-  name: LayeredSunRaySource
-  href: api/RuinationSchool.SideScape.LayeredSunRaySource.html
-  commentId: T:RuinationSchool.SideScape.LayeredSunRaySource
-  fullName: RuinationSchool.SideScape.LayeredSunRaySource
-  nameWithType: LayeredSunRaySource
-- uid: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode
-  name: LayeredSunRaySource.BlendMode
-  href: api/RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html
-  commentId: T:RuinationSchool.SideScape.LayeredSunRaySource.BlendMode
-  fullName: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode
-  nameWithType: LayeredSunRaySource.BlendMode
-- uid: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Add
-  name: Add
-  href: api/RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html#RuinationSchool_SideScape_LayeredSunRaySource_BlendMode_Add
-  commentId: F:RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Add
-  fullName: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Add
-  nameWithType: LayeredSunRaySource.BlendMode.Add
-- uid: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Alpha
-  name: Alpha
-  href: api/RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html#RuinationSchool_SideScape_LayeredSunRaySource_BlendMode_Alpha
-  commentId: F:RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Alpha
-  fullName: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Alpha
-  nameWithType: LayeredSunRaySource.BlendMode.Alpha
-- uid: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Multiply
-  name: Multiply
-  href: api/RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html#RuinationSchool_SideScape_LayeredSunRaySource_BlendMode_Multiply
-  commentId: F:RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Multiply
-  fullName: RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.Multiply
-  nameWithType: LayeredSunRaySource.BlendMode.Multiply
 - uid: RuinationSchool.SideScape.LoopVariation
   name: LoopVariation
   href: api/RuinationSchool.SideScape.LoopVariation.html
@@ -4592,6 +4487,60 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.PushParametersToMaterial
   nameWithType: SunRay2DScreenSpaceSource.PushParametersToMaterial
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode
+  name: SunRay2DScreenSpaceSource.RayBlendMode
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html
+  commentId: T:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode
+  nameWithType: SunRay2DScreenSpaceSource.RayBlendMode
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Additive
+  name: Additive
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayBlendMode_Additive
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Additive
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Additive
+  nameWithType: SunRay2DScreenSpaceSource.RayBlendMode.Additive
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Alpha
+  name: Alpha
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayBlendMode_Alpha
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Alpha
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Alpha
+  nameWithType: SunRay2DScreenSpaceSource.RayBlendMode.Alpha
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Multiply
+  name: Multiply
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayBlendMode_Multiply
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Multiply
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Multiply
+  nameWithType: SunRay2DScreenSpaceSource.RayBlendMode.Multiply
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Premultiply
+  name: Premultiply
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayBlendMode_Premultiply
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Premultiply
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.Premultiply
+  nameWithType: SunRay2DScreenSpaceSource.RayBlendMode.Premultiply
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode
+  name: SunRay2DScreenSpaceSource.RayColorMode
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.html
+  commentId: T:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode
+  nameWithType: SunRay2DScreenSpaceSource.RayColorMode
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.Color
+  name: Color
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayColorMode_Color
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.Color
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.Color
+  nameWithType: SunRay2DScreenSpaceSource.RayColorMode.Color
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromArea
+  name: ColorFromArea
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayColorMode_ColorFromArea
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromArea
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromArea
+  nameWithType: SunRay2DScreenSpaceSource.RayColorMode.ColorFromArea
+- uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromSprite
+  name: ColorFromSprite
+  href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_RayColorMode_ColorFromSprite
+  commentId: F:RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromSprite
+  fullName: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.ColorFromSprite
+  nameWithType: SunRay2DScreenSpaceSource.RayColorMode.ColorFromSprite
 - uid: RuinationSchool.SideScape.SunRay2DScreenSpaceSource.Reset
   name: Reset()
   href: api/RuinationSchool.SideScape.SunRay2DScreenSpaceSource.html#RuinationSchool_SideScape_SunRay2DScreenSpaceSource_Reset

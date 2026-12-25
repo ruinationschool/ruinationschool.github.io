@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PlanarZReflection | Ruination School Docs ">
       
-      <meta name="description" content="Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture, then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y; reflecting across it flips world Y while preserving world X and Z. Flow: before each Game/Scene View camera -&amp;gt; reflect that camera and clip at the plane -&amp;gt; render selected Layers synchronously with inverted culling -&amp;gt; provide the matching texture and projection through a MaterialPropertyBlock.">
+      <meta name="description" content="Two surface layouts: a flat plane in XZ (normal +Y, mirrored across itself), or an upright surface such as a SpriteRenderer facing a side-view camera, which mirrors across its top edge and draws its own sprite underneath. Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture, then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y; reflecting across it flips world Y while preserving world X and Z. Flow: before each Game/Scene View camera -&amp;gt; reflect that camera and clip at the plane -&amp;gt; render selected Layers synchronously with inverted culling -&amp;gt; provide the matching texture and projection through a MaterialPropertyBlock.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -97,7 +97,9 @@ Class PlanarZReflection
   
   </div>
 
-  <div class="markdown summary"><p>Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
+  <div class="markdown summary"><p>Two surface layouts: a flat plane in XZ (normal +Y, mirrored across itself), or an upright surface such as a
+SpriteRenderer facing a side-view camera, which mirrors across its top edge and draws its own sprite underneath.
+Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
 then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y;
 reflecting across it flips world Y while preserving world X and Z.
 Flow: before each Game/Scene View camera -&gt; reflect that camera and clip at the plane -&gt; render selected Layers

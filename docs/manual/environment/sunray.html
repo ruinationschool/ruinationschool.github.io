@@ -88,100 +88,172 @@
 <h1 id="sunray">SunRay</h1>
 
 <p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
-<p>Light rays that stream out from a sprite's shape, for sun through leaves, windows and caves. There are two kinds. Neither creates a Light 2D or lights other objects.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>SunRay</th>
-<th>Layered SunRay</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>How it works</td>
-<td>Builds rays on screen from the sprite's alpha</td>
-<td>Draws enlarged copies of the sprite's color in layers</td>
-</tr>
-<tr>
-<td>Shape it with</td>
-<td>Intensity, radius, cone, shaft breakup</td>
-<td>Layer count, scale, curve, gradient, noise</td>
-</tr>
-<tr>
-<td>Drawn</td>
-<td>Before post-processing</td>
-<td>In a Sorting Layer of your choice</td>
-</tr>
-</tbody>
-</table>
-<h2 id="set-up-sunray">Set up SunRay</h2>
+<p>Light rays that stream out from a sprite's shape, for sun through leaves, windows and caves. The rays are built on screen from the sprite's alpha, or from a circle of the scene in Color From Area, and drawn before post-processing. SunRay does not create a Light 2D or light other objects.</p>
+<h2 id="set-up">Set up</h2>
 <ol>
 <li>Open <strong>Tools → RuinationSchool → SideScape</strong> and choose <strong>Components</strong>.</li>
 <li>Click <strong>Create SunRay Source</strong>. It appears at the selected object, or at the Scene View pivot.</li>
 <li>Choose your camera's <strong>URP 2D Renderer Data</strong> and click <strong>Install / Enable SunRay Renderer Feature</strong>. This changes the renderer asset.</li>
-<li>Check that the camera renders the source's layer, then set <strong>Occluder Layers</strong> to the foreground sprites that should block the rays.</li>
+<li>Check that the camera renders the source's layer, then set <strong>Layers That Block Light</strong> to the foreground sprites that should block it.</li>
 </ol>
-<h2 id="set-up-layered-sunray">Set up Layered SunRay</h2>
-<ol>
-<li>In SideScape, open <strong>Settings → Renderer Setup</strong>, choose the 2D Renderer Data and click <strong>Install Layered SunRay Feature</strong>.</li>
-<li>In <strong>Components</strong>, click <strong>Create Layered SunRay Source</strong>.</li>
-<li>Adjust it in the Inspector and save the scene.</li>
-</ol>
-<h2 id="what-you-can-control">What you can control</h2>
+<p>The sprite in the object's Sprite Renderer is the shape of the light. Swap that sprite to change the shape. Except in Color From Area, its Sprite Renderer color alpha is the strength: at alpha 0 there are no rays. In the Scene View the source has a sun icon; click it to select the object.</p>
+<h2 id="ready-made-prefabs">Ready-made prefabs</h2>
+<p>Drag one from <code>SunRay/Samples</code> into the scene. The renderer feature from step 3 is still needed.</p>
 <table>
 <thead>
 <tr>
-<th>SunRay</th>
-<th>What it does</th>
+<th>Prefab</th>
+<th>What you get</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ray Color, Ray Intensity</td>
-<td>Color and brightness (HDR)</td>
+<td><code>SunRay_Color</code></td>
+<td>A warm sun in one color</td>
 </tr>
 <tr>
-<td>Max Screen Radius, End Fade</td>
-<td>How far the rays reach and how they fade out</td>
+<td><code>SunRay_ColorFromSprite</code></td>
+<td>A stained-glass disc that casts colored rays</td>
 </tr>
 <tr>
-<td>Direction Angle, Cone Angle</td>
-<td>Aim the rays, from a narrow fan to all directions</td>
-</tr>
-<tr>
-<td>Shaft Breakup</td>
-<td>Noise, Voronoi or a mix, to break up and animate the edges</td>
-</tr>
-<tr>
-<td>Sample Count</td>
-<td>Smoother rays for more GPU work</td>
+<td><code>SunRay_ColorFromArea</code></td>
+<td>No visible sun: rays in the colors of the scene inside its circle</td>
 </tr>
 </tbody>
 </table>
+<h2 id="what-you-can-control">What you can control</h2>
+<h3 id="light">Light</h3>
 <table>
 <thead>
 <tr>
-<th>Layered SunRay</th>
+<th>Setting</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Layer Count, Max Scale</td>
-<td>How many copies and how large the outer one is</td>
+<td>Color Mode</td>
+<td>Where the ray color comes from, see below</td>
 </tr>
 <tr>
-<td>Opacity By Layer, Color By Layer</td>
-<td>A curve and a gradient from the inner layer to the outer</td>
+<td>Color, Brightness</td>
+<td>Color (HDR) and strength. In the sprite and area modes Color is a tint</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>How far the rays reach, in screen heights. 1 is one screen height; large values go past the screen edge</td>
 </tr>
 <tr>
 <td>Blend Mode</td>
-<td>Add, Alpha or Multiply</td>
+<td>Alpha, Premultiply, Additive (default) or Multiply</td>
+</tr>
+</tbody>
+</table>
+<h3 id="color-mode">Color Mode</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Ray color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color</td>
+<td>The Color field only</td>
 </tr>
 <tr>
-<td>Noise Strength, Scale, Speed</td>
-<td>Break up the source so the rays shimmer</td>
+<td>Color From Sprite</td>
+<td>Each ray takes the color of the part of the sprite it comes from, like light through stained glass</td>
+</tr>
+<tr>
+<td>Color From Area</td>
+<td>The light is a circle of the scene around the source: the rays stream from it in its own colors. The sprite's shape and alpha are not used</td>
+</tr>
+</tbody>
+</table>
+<p>Set <strong>Color</strong> to white to keep the sampled colors as they are. <strong>Color From Area</strong> has two more settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Area Radius</td>
+<td>Radius of the circle in world units; it is drawn in the Scene View while the source is selected</td>
+</tr>
+<tr>
+<td>Area Falloff</td>
+<td>Soft rim of the circle</td>
+</tr>
+</tbody>
+</table>
+<p>Area colors come from the scene itself, so use Additive or Premultiply. With Alpha the rays paint the scene with its own color and are hard to see.</p>
+<h3 id="softness-and-direction">Softness and direction</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glow Spread, Glow Softness</td>
+<td>Spread and soften the source shape</td>
+</tr>
+<tr>
+<td>Quality (Samples)</td>
+<td>Smoother rays for more GPU work</td>
+</tr>
+<tr>
+<td>Rotation, Fan Angle, Fan Edge Softness</td>
+<td>Aim the rays, from a narrow fan to all directions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ray-pattern">Ray Pattern</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pattern</td>
+<td>Off, Noise, Voronoi or Mixed: breaks the rays into uneven shafts</td>
+</tr>
+<tr>
+<td>Speed, Strength, Density, Seed</td>
+<td>How the pattern moves, how strong and fine it is, and which variation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced">Advanced</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers That Block Light</td>
+<td>Sprites in front on these GameObject Layers cut the source where they cover it</td>
+</tr>
+<tr>
+<td>Use Material Settings</td>
+<td>Use the values on the Renderer Feature's material; the matching fields are greyed out</td>
+</tr>
+<tr>
+<td>Debug Logs</td>
+<td>Writes a message when the preview refreshes</td>
 </tr>
 </tbody>
 </table>
@@ -189,9 +261,10 @@
 <ul>
 <li><strong>Use it when:</strong> You want to lead the eye or set a mood at a few chosen spots: a window, a cave opening, sun through leaves.</li>
 <li><strong>Avoid:</strong> Many sources on screen at once, or rays over places where players need to see hazards clearly.</li>
+<li>Blocking happens where a sprite covers the source. Rays can still glow over foreground sprites, and no shadow is cast behind them.</li>
 <li>Only Sprite Renderers block the light. Other renderers and shader deformation are not taken into account.</li>
 <li>Layers are GameObject Layers, not Sorting Layers.</li>
-<li>SunRay can be costly: more blockers, samples and cameras add work. Profile on your target device.</li>
+<li>SunRay can be costly: more blockers, samples and cameras add work, and Color From Area adds more. Profile on your target device.</li>
 </ul>
 
 </article>

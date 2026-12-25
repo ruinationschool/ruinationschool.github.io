@@ -302,31 +302,6 @@ Pitfalls: Scene View had no Ghostrail output because the source registry was onl
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRayFeature.html">LayeredSunRayFeature</a></dt>
-      <dd><p>Concept: copy visible source sprite pixels into progressively expanded screen-space layers.
-Flow: capture source, attenuate it with foreground sprites, then apply the profile and blend into camera color.
-Prior pitfalls: camera alpha is not a source mask and shared materials can mix camera settings.
-Sprite texture and tint alpha are supported; custom shader effects and non-sprite occluders are not captured.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.html">LayeredSunRayFeature.FeatureSettings</a></dt>
-      <dd></dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute.html">LayeredSunRaySortingLayerAttribute</a></dt>
-      <dd></dd>
-    </dl>
-    <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySource.html">LayeredSunRaySource</a></dt>
-      <dd><p>Concept: capture visible source pixels and expand copies using a distance curve and color gradient.
-Flow: register source, validate camera, upload layer and animated noise parameters, then render via LayeredSunRayFeature.
-Prior pitfall: changing radial brightness also whitened the source; this effect does not add a separate core.
-Noise morphs the captured source alpha once in source UV space before radial copies expand it.
-Only SpriteRenderer texture/tint and foreground sprite alpha are captured, not custom material shading.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.LoopVariation.html">LoopVariation</a></dt>
       <dd><p>Part of SideScape – Living Scene Toolkit (coming soon).
 Concept: let objects that share one looping material (Flowify, Flipbook Distort, Blur &amp; Distort Area) run out of step.
@@ -359,7 +334,9 @@ component stops new footprints but existing ones remain until their recovery end
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.PlanarZReflection.html">PlanarZReflection</a></dt>
-      <dd><p>Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
+      <dd><p>Two surface layouts: a flat plane in XZ (normal +Y, mirrored across itself), or an upright surface such as a
+SpriteRenderer facing a side-view camera, which mirrors across its top edge and draws its own sprite underneath.
+Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
 then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y;
 reflecting across it flips world Y while preserving world X and Z.
 Flow: before each Game/Scene View camera -&gt; reflect that camera and clip at the plane -&gt; render selected Layers
@@ -465,7 +442,7 @@ Registers enabled sources and passes position, direction and scattering settings
 Supports ray break-up modes (Off / Noise / Voronoi / Mixed), animation speed, and defaults taken from the Renderer Feature.
 Concept: sprite alpha is the emission mask and the Transform is the origin; intensity controls how the masked light is blended.
 Flow: register source -&gt; check sprite and camera -&gt; send parameters -&gt; draw alpha and composite with the scene. Too much intensity washes the origin out to white.
-Note: a low Radial Length stops the alpha samples short of the origin, and a low Max Screen Radius limits the on-screen reach.
+Note: Ray Length alone sets the reach; the radial samples cover only the sprite's neighbourhood around the origin.
 Light edge: soften the mask before the occlusion test and use the same mask for core and radial; do not clip by the original silhouette again.</p>
 </dd>
     </dl>
@@ -884,10 +861,6 @@ Enums
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html">LayeredSunRaySource.BlendMode</a></dt>
-      <dd></dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.Easing.html">ModifierFade.Easing</a></dt>
       <dd></dd>
     </dl>
@@ -908,6 +881,14 @@ with the inverse box transform and inward world-unit falloff. Source materials s
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.SpriteSceneDepthFeature.AlphaMode.html">SpriteSceneDepthFeature.AlphaMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayBlendMode.html">SunRay2DScreenSpaceSource.RayBlendMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceSource.RayColorMode.html">SunRay2DScreenSpaceSource.RayColorMode</a></dt>
       <dd></dd>
     </dl>
     <dl class="jumplist">

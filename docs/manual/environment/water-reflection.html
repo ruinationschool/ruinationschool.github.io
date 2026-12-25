@@ -106,7 +106,7 @@
 <tr>
 <td>Reflection shape</td>
 <td>Clipped to the sprite's alpha, below the waterline</td>
-<td>Projected on the plane</td>
+<td>Upright sprite below its top edge, or a flat plane</td>
 </tr>
 <tr>
 <td>Effects</td>
@@ -122,7 +122,7 @@
 </table>
 <h2 id="2dreflection">2DReflection</h2>
 <ol>
-<li>Drag <code>2DReflection_Prototype.prefab</code> from <code>WaterReflection/Samples</code> into the scene, or use <strong>Add Component → RuinationSchool → SideScape → 2DReflection</strong> on your own water sprite.</li>
+<li>Select your water sprite and press <strong>Add 2DReflection to Selected Sprite</strong> in the SideScape window, or use <strong>Add Component → RuinationSchool → SideScape → 2DReflection</strong>. The sprite needs a material.</li>
 <li>Make sure the scene has a camera tagged Main Camera, or assign <strong>Source Camera</strong>.</li>
 <li>Choose the GameObject Layers to reflect in <strong>Reflection Culling Mask</strong>.</li>
 <li>Adjust <strong>Surface Local Y</strong> until the waterline matches the water you see. The Scene View shows the result without pressing Play.</li>
@@ -164,8 +164,8 @@
 <p>It supports a horizontal waterline only, with no refraction.</p>
 <h2 id="planar-z-reflection">Planar Z Reflection</h2>
 <ol>
-<li>Drag <code>PlanarZReflection_Prototype.prefab</code> from <code>WaterReflection/PlanarZ/Samples</code> into the scene at the water height.</li>
-<li>Keep the plane facing up and size it to cover the water. The camera must look down on it at an angle.</li>
+<li>Press <strong>Add Planar Z Reflection to Scene</strong> in the SideScape window, or drag <code>PlanarZReflection_Prototype.prefab</code> from <code>WaterReflection/PlanarZ/Samples</code> into the scene.</li>
+<li>Move and scale it to cover the water. For a <strong>side-view camera</strong> keep it standing as it is: it mirrors what is above its top edge and shows its own water sprite. For a <strong>tilted camera</strong> looking down, set Rotation X to -90 to lay it flat.</li>
 <li>Choose the layers to reflect in <strong>Reflection Culling Mask</strong>. Leave the water's own layer out.</li>
 </ol>
 <table>
