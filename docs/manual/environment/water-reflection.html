@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Water Reflection | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Water Reflection | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="water-reflection">Water Reflection</h1>
+
+<p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
+<p>Two reflection components for water that does not need a full <a href="water-surface.html">Water Surface</a>. Both are early prototypes, so check them in your own scene before relying on them.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2DReflection</th>
+<th>Planar Z Reflection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface</td>
+<td>A water sprite with a horizontal waterline</td>
+<td>A flat plane lying in XZ, facing up</td>
+</tr>
+<tr>
+<td>Reflection shape</td>
+<td>Clipped to the sprite's alpha, below the waterline</td>
+<td>Projected on the plane</td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>Tint, opacity, small wave distortion</td>
+<td>Tint, opacity, noise distortion, ripples, blur</td>
+</tr>
+<tr>
+<td>Edit Mode preview</td>
+<td>No, Play Mode only</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2dreflection">2DReflection</h2>
+<ol>
+<li>Drag <code>2DReflection_Prototype.prefab</code> from <code>WaterReflection/Samples</code> into the scene, or use <strong>Add Component → RuinationSchool → SideScape → 2DReflection</strong> on your own water sprite.</li>
+<li>Make sure the scene has a camera tagged Main Camera, or assign <strong>Source Camera</strong>.</li>
+<li>Choose the GameObject Layers to reflect in <strong>Reflection Culling Mask</strong>.</li>
+<li>Adjust <strong>Surface Local Y</strong> until the waterline matches the water you see, then press Play.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflection Tint, Opacity</td>
+<td>Color and strength of the reflection</td>
+</tr>
+<tr>
+<td>Wave Distortion, Scale, Speed</td>
+<td>Small horizontal ripples in the reflection</td>
+</tr>
+<tr>
+<td>Resolution Scale</td>
+<td>Size of the reflection texture; 0.5 is the default</td>
+</tr>
+<tr>
+<td>Sorting Order Offset</td>
+<td>Draw order of the reflection against the water sprite</td>
+</tr>
+</tbody>
+</table>
+<p>It supports a horizontal waterline only, with no refraction and no special handling of camera stacks.</p>
+<h2 id="planar-z-reflection">Planar Z Reflection</h2>
+<ol>
+<li>Drag <code>PlanarZReflection_Prototype.prefab</code> from <code>WaterReflection/PlanarZ/Samples</code> into the scene at the water height.</li>
+<li>Keep the plane facing up and size it to cover the water. The camera must look down on it at an angle.</li>
+<li>Choose the layers to reflect in <strong>Reflection Culling Mask</strong>. Leave the water's own layer out.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflection Tint, Opacity</td>
+<td>Color and strength</td>
+</tr>
+<tr>
+<td>Distortion Direction</td>
+<td>Direction of both the noise flow and the ripples</td>
+</tr>
+<tr>
+<td>Reflection Blur</td>
+<td>Blur radius, 0 to 8; 0 switches it off</td>
+</tr>
+<tr>
+<td>Resolution Scale</td>
+<td>Lower is cheaper and coarser</td>
+</tr>
+<tr>
+<td>Clip Plane Offset</td>
+<td>Keep at 0; try a small negative value if the contact edge is cut</td>
+</tr>
+</tbody>
+</table>
+<p>Noise texture, noise strength and ripple spacing are on the material in <strong>Reflection Template</strong>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Use it when:</strong> You only want a mirrored image, without waves, splashes or floating objects.</li>
+<li><strong>Avoid:</strong> Many reflections on screen. Each one renders the scene again for every camera.</li>
+<li>Layers are GameObject Layers, not Sorting Layers.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

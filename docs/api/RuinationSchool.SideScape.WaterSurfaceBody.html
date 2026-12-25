@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WaterSurfaceBody | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WaterSurfaceBody | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="RuinationSchool.SideScape.WaterSurfaceBody">
+
+
+
+  <h1 id="RuinationSchool_SideScape_WaterSurfaceBody" data-uid="RuinationSchool.SideScape.WaterSurfaceBody" class="text-break">
+Class WaterSurfaceBody  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="RuinationSchool.html">RuinationSchool</a>.<a class="xref" href="RuinationSchool.SideScape.html">SideScape</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ExecuteAlways]
+[DisallowMultipleComponent]
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer), typeof(BoxCollider2D))]
+[AddComponentMenu(&quot;RuinationSchool/SideScape/Water Surface Body&quot;)]
+public sealed class WaterSurfaceBody : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Object</span></div>
+      <div><span class="xref">Component</span></div>
+      <div><span class="xref">Behaviour</span></div>
+      <div><span class="xref">MonoBehaviour</span></div>
+      <div><span class="xref">WaterSurfaceBody</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <span class="xref">MonoBehaviour.IsInvoking()</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.CancelInvoke()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.Invoke(string, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.InvokeRepeating(string, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.CancelInvoke(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.IsInvoking(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine_Auto(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StopCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.StopCoroutine(Coroutine)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StopCoroutine(string)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.StopAllCoroutines()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">MonoBehaviour.print(object)</a>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.destroyCancellationToken</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.useGUILayout</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.didStart</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.didAwake</span>
+    </div>
+    <div>
+      <span class="xref">MonoBehaviour.runInEditMode</span>
+    </div>
+    <div>
+      <span class="xref">Behaviour.enabled</span>
+    </div>
+    <div>
+      <span class="xref">Behaviour.isActiveAndEnabled</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponent(Type)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.TryGetComponent(Type, out Component)</a>
+    </div>
+    <div>
+      <span class="xref">Component.TryGetComponent&lt;T&gt;(out T)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.GetComponent(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentsInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponentsInChildren&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInParent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentsInParent&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type, List&lt;Component&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponents&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponents&lt;T&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentIndex()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.CompareTag(string)</a>
+    </div>
+    <div>
+      <span class="xref">Component.CompareTag(TagHandle)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <span class="xref">Component.transform</span>
+    </div>
+    <div>
+      <span class="xref">Component.transformHandle</span>
+    </div>
+    <div>
+      <span class="xref">Component.gameObject</span>
+    </div>
+    <div>
+      <span class="xref">Component.tag</span>
+    </div>
+    <div>
+      <span class="xref">Object.GetEntityId()</span>
+    </div>
+    <div>
+      <span class="xref">Object.GetInstanceID()</span>
+    </div>
+    <div>
+      <span class="xref">Object.GetHashCode()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object.Equals(object)</a>
+    </div>
+    <div>
+      <span class="xref">Object.InstantiateAsync&lt;T&gt;(T)</span>
+    </div>
+    <div>
+      <span class="xref">Object.InstantiateAsync&lt;T&gt;(T, Transform)</span>
+    </div>
+    <div>
+      <span class="xref">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion)</span>
+    </div>
+    <div>
+      <span class="xref">Object.InstantiateAsync&lt;T&gt;(T, Transform, Vector3, Quaternion)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate(Object, Vector3, Quaternion)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate(Object, Vector3, Quaternion, Transform)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate(Object)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate(Object, Scene)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T, InstantiateParameters)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate(Object, Transform)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate(Object, Transform, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, Transform)</span>
+    </div>
+    <div>
+      <span class="xref">Object.Instantiate&lt;T&gt;(T, Transform)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate&lt;T&gt;(T, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.Destroy(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Destroy(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.DestroyImmediate(Object, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyImmediate(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DontDestroyOnLoad(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.DestroyObject(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyObject(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindSceneObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeIncludingAssets(Type)</a>
+    </div>
+    <div>
+      <span class="xref">Object.FindObjectsOfType&lt;T&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">Object.FindObjectsByType&lt;T&gt;(FindObjectsSortMode)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectsOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.FindObjectsByType&lt;T&gt;(FindObjectsInactive, FindObjectsSortMode)</span>
+    </div>
+    <div>
+      <span class="xref">Object.FindObjectOfType&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.FindFirstObjectByType&lt;T&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">Object.FindAnyObjectByType&lt;T&gt;()</span>
+    </div>
+    <div>
+      <span class="xref">Object.FindFirstObjectByType&lt;T&gt;(FindObjectsInactive)</span>
+    </div>
+    <div>
+      <span class="xref">Object.FindAnyObjectByType&lt;T&gt;(FindObjectsInactive)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeAll(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <span class="xref">Object.ToString()</span>
+    </div>
+    <div>
+      <span class="xref">Object.name</span>
+    </div>
+    <div>
+      <span class="xref">Object.hideFlags</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AreaXZ_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AreaXZ*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AreaXZ" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AreaXZ">
+  AreaXZ
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World rectangle of the water on X and Z: x min, x max, front z, back z.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector4 AreaXZ { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_BaseSurfaceWorldY_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.BaseSurfaceWorldY*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_BaseSurfaceWorldY" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.BaseSurfaceWorldY">
+  BaseSurfaceWorldY
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World height of the waterline with no level offset: the reference for named levels.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float BaseSurfaceWorldY { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_IceAmount_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.IceAmount*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_IceAmount" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.IceAmount">
+  IceAmount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>0 = water, 1 = frozen over. Setting it stops a running Freeze or Melt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float IceAmount { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_IsFrozen_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.IsFrozen*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_IsFrozen" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.IsFrozen">
+  IsFrozen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the ice holds things up.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsFrozen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_LevelOffset_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.LevelOffset*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_LevelOffset" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.LevelOffset">
+  LevelOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Current level offset in world units. Setting it moves the surface, trigger and shader values at once.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LevelOffset { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_RainAmount_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.RainAmount*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_RainAmount" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.RainAmount">
+  RainAmount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rain on the surface, 0..1. Set it from a weather script to start or stop the rain gradually.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float RainAmount { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_SurfaceWorldY_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SurfaceWorldY*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_SurfaceWorldY" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SurfaceWorldY">
+  SurfaceWorldY
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float SurfaceWorldY { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_UnityEngine_Vector3_System_Single_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast(UnityEngine.Vector3,System.Single,System.Single)">
+  AddBlast(Vector3, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Radial shock (explosion, skill, falling rock) in 3D. Each water takes the distance from the point to its
+surface: height above or below the waterline, and how far the point is in front of or behind the strip of
+surface that runs from the front edge back by Surface Depth Z. Water farther than radius is not touched,
+so a source near the front water no longer shakes a water far behind it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddBlast(Vector3 worldPosition, float radius, float strength)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_UnityEngine_Vector3_System_Single_System_Single_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast(UnityEngine.Vector3,System.Single,System.Single,System.Single)">
+  AddBlast(Vector3, float, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same, with a separate reach: radius is how wide the push spreads along the surface, reach how far
+in 3D the source can be and still move this water (for example a source deep underwater).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddBlast(Vector3 worldPosition, float radius, float strength, float reach)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>reach</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast_UnityEngine_Vector3_System_Single_System_Single_System_Single_UnityEngine_Vector2_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast(UnityEngine.Vector3,System.Single,System.Single,System.Single,UnityEngine.Vector2)">
+  AddBlast(Vector3, float, float, float, Vector2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same, for a moving source: heading is its movement in world XZ (zero = none). The push and the ring
+trail behind it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddBlast(Vector3 worldPosition, float radius, float strength, float reach, Vector2 heading)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>reach</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>heading</code> <span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast2D_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast2D*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddBlast2D_UnityEngine_Vector2_System_Single_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddBlast2D(UnityEngine.Vector2,System.Single,System.Single)">
+  AddBlast2D(Vector2, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>2D form kept for callers without depth: ignores Z, as before.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddBlast2D(Vector2 worldPosition, float radius, float strength)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector2</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddDistortionRipple_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddDistortionRipple*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddDistortionRipple_UnityEngine_Vector3_System_Single_UnityEngine_Vector2_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddDistortionRipple(UnityEngine.Vector3,System.Single,UnityEngine.Vector2)">
+  AddDistortionRipple(Vector3, float, Vector2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a ring that bends the reflection and what is under the water, without moving the surface.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddDistortionRipple(Vector3 worldPosition, float strength, Vector2 heading)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>heading</code> <span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddForce_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddForce*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddForce_System_Single_System_Single_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddForce(System.Single,System.Single,System.Single)">
+  AddForce(float, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pushes the surface around a world X. Positive velocity raises water, negative presses it down.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddForce(float worldX, float velocity, float radius = 0.4)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>velocity</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddRipple_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddRipple*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddRipple_UnityEngine_Vector3_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddRipple(UnityEngine.Vector3,System.Single)">
+  AddRipple(Vector3, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts a ring on the top surface of every water. Strength 1 is a normal splash.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddRipple(Vector3 worldPosition, float strength)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddRipple_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddRipple*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddRipple_UnityEngine_Vector3_System_Single_UnityEngine_Vector2_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddRipple(UnityEngine.Vector3,System.Single,UnityEngine.Vector2)">
+  AddRipple(Vector3, float, Vector2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same, for a moving source: heading is its movement in world XZ. The ring stays strong behind it and
+fades out ahead. Zero heading = a full circle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddRipple(Vector3 worldPosition, float strength, Vector2 heading)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>heading</code> <span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_AddWindSource_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddWindSource*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_AddWindSource_RuinationSchool_SideScape_WaterSurfaceBody_IWindSource_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.AddWindSource(RuinationSchool.SideScape.WaterSurfaceBody.IWindSource)">
+  AddWindSource(IWindSource)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddWindSource(WaterSurfaceBody.IWindSource source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html">WaterSurfaceBody</a>.<a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.IWindSource.html">IWindSource</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_DistanceToSurface_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.DistanceToSurface*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_DistanceToSurface_UnityEngine_Vector3_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.DistanceToSurface(UnityEngine.Vector3)">
+  DistanceToSurface(Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>3D distance from a point to this water's surface strip (X inside the width counts as on it).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float DistanceToSurface(Vector3 worldPosition)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_DrawSourceGizmo_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.DrawSourceGizmo*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_DrawSourceGizmo_UnityEngine_Vector3_System_Single_System_Single_System_Boolean_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.DrawSourceGizmo(UnityEngine.Vector3,System.Single,System.Single,System.Boolean)">
+  DrawSourceGizmo(Vector3, float, float, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Editor gizmo shared by water sources: marker always, spread and 3D reach when selected, plus a line
+to every water this source can move and how strongly (line brightness).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DrawSourceGizmo(Vector3 position, float radius, float reach, bool selected)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>reach</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>selected</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_FindWater_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.FindWater*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_FindWater_UnityEngine_Vector3_System_Single__UnityEngine_Transform_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.FindWater(UnityEngine.Vector3,System.Single@,UnityEngine.Transform)">
+  FindWater(Vector3, out float, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same, and returns the water itself (null = none there), for example to ask if it is frozen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static WaterSurfaceBody FindWater(Vector3 worldPosition, out float surfaceY, Transform owner = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>surfaceY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>owner</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html">WaterSurfaceBody</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_Freeze_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Freeze*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_Freeze_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Freeze(System.Single)">
+  Freeze(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Freezes over in this many seconds from the current amount (Play Mode). For UnityEvents and scripts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Freeze(float seconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_Melt_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Melt*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_Melt_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Melt(System.Single)">
+  Melt(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Melts in this many seconds from the current amount (Play Mode).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Melt(float seconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_Rebuild_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Rebuild*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_Rebuild" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Rebuild">
+  Rebuild()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recreates the mesh, trigger and material from the current settings. Flattens the surface.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Rebuild()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_RemoveWindSource_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.RemoveWindSource*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_RemoveWindSource_RuinationSchool_SideScape_WaterSurfaceBody_IWindSource_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.RemoveWindSource(RuinationSchool.SideScape.WaterSurfaceBody.IWindSource)">
+  RemoveWindSource(IWindSource)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RemoveWindSource(WaterSurfaceBody.IWindSource source)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html">WaterSurfaceBody</a>.<a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.IWindSource.html">IWindSource</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_ReportImpact_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.ReportImpact*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_ReportImpact_UnityEngine_Vector3_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.ReportImpact(UnityEngine.Vector3,System.Single)">
+  ReportImpact(Vector3, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>One splash at a surface contact. Strength is a visual weight in the range 0..1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ReportImpact(Vector3 worldPosition, float strength = 1)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>strength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_SampleSurfaceWorldY_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SampleSurfaceWorldY*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_SampleSurfaceWorldY_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SampleSurfaceWorldY(System.Single)">
+  SampleSurfaceWorldY(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Current animated water height at a world X.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float SampleSurfaceWorldY(float worldX)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_Simulate_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Simulate*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_Simulate_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.Simulate(System.Single)">
+  Simulate(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Advances the springs. Called from Update in Play Mode; public for editor tests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Simulate(float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_SurfaceWorldYAt_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SurfaceWorldYAt*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_SurfaceWorldYAt_System_Single_System_Single_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.SurfaceWorldYAt(System.Single,System.Single)">
+  SurfaceWorldYAt(float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Animated height of the top surface at a world X and Z: front-edge waves fade with depth, rings count
+where they are. Matches the mesh.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float SurfaceWorldYAt(float worldX, float worldZ)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>worldZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_TryGetSurface_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.TryGetSurface*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_TryGetSurface_UnityEngine_Vector3_System_Single__" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.TryGetSurface(UnityEngine.Vector3,System.Single@)">
+  TryGetSurface(Vector3, out float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the water whose surface strip lies over or under this point (inside its width and its Z range) and
+returns the animated surface height there. Picks the surface nearest in height when several overlap.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetSurface(Vector3 worldPosition, out float surfaceY)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>surfaceY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_WaterSurfaceBody_TryGetSurface_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.TryGetSurface*"></a>
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_TryGetSurface_UnityEngine_Vector3_System_Single__UnityEngine_Transform_" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.TryGetSurface(UnityEngine.Vector3,System.Single@,UnityEngine.Transform)">
+  TryGetSurface(Vector3, out float, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same, but Water Exclude Areas that are children of <code class="paramref">owner</code> do not count (a boat's own interior).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetSurface(Vector3 worldPosition, out float surfaceY, Transform owner)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPosition</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>surfaceY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>owner</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_ContactEntered" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.ContactEntered">
+  ContactEntered
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A Collider2D starts touching a water (Play Mode). Raised once per object however many of its colliders overlap.
+The one place to hook splashes, sounds and gameplay; the water's own reaction runs independently of it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;WaterContact&gt; ContactEntered</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="RuinationSchool.SideScape.WaterContact.html">WaterContact</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_ContactExited" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.ContactExited">
+  ContactExited
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The object has left the water completely. Not raised when the object is destroyed or disabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;WaterContact&gt; ContactExited</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="RuinationSchool.SideScape.WaterContact.html">WaterContact</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="RuinationSchool_SideScape_WaterSurfaceBody_ContactMoving" data-uid="RuinationSchool.SideScape.WaterSurfaceBody.ContactMoving">
+  ContactMoving
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An object keeps moving in the water. Raised every 0.2 s per object at most, in Play Mode only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;WaterContact&gt; ContactMoving</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="RuinationSchool.SideScape.WaterContact.html">WaterContact</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

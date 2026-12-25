@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Environment Reaction | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Environment Reaction | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="environment-reaction">Environment Reaction</h1>
+
+<p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
+<p>Set up a force once and let several systems react to it together: sway, water, distortion, flipbook effects and Flowify.</p>
+<h2 id="create-one">Create one</h2>
+<p>Open <strong>Tools → RuinationSchool → SideScape</strong>, go to <strong>3 Effects → Environment Forces</strong> and choose:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it makes</th>
+<th>What reacts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create Environment Impact</td>
+<td>A one-off hit, such as a landing or an explosion</td>
+<td>Sway, water, distortion, flipbook, Flowify</td>
+</tr>
+<tr>
+<td>Create Environment Wind Area</td>
+<td>A box of wind</td>
+<td>Sway, water, Flowify</td>
+</tr>
+<tr>
+<td>Create Environment Movement Wind</td>
+<td>Wind that follows a moving object</td>
+<td>Sway, water, Flowify</td>
+</tr>
+</tbody>
+</table>
+<p>Each button creates a parent object with its effect children already connected.</p>
+<h2 id="shared-settings">Shared settings</h2>
+<p>Tick a setting on the parent to use one value everywhere. Leave it unticked and each part keeps its own.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radius or Box Size</td>
+<td>Size of the effect</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Force for sway and water, and how strongly the effects show</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>How long the effect lasts; for wind areas, blank means it blows until <strong>End Wind</strong></td>
+</tr>
+<tr>
+<td>Water Strength</td>
+<td>Multiplier for water only; 0 leaves water alone</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wind-areas-and-moving-wind">Wind areas and moving wind</h2>
+<ul>
+<li>Use <strong>Start Wind</strong> and <strong>End Wind</strong> on a wind area. Its direction is set on the <strong>Wind Area</strong> component.</li>
+<li>Movement Wind works in Play Mode. Make it a child of the character or object that moves.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Use it when:</strong> One event should be felt by the whole scene.</li>
+<li>Water uses its own physics: it ignores falloff, layer filters and duration, and measures distance in 3D.</li>
+<li>Layer filters on the emitter affect sway only.</li>
+<li>Sway shares 16 movement footprints, so many moving objects replace old trails sooner.</li>
+<li>To set up sway itself, see <a href="sway.html">Sway &amp; Wind</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

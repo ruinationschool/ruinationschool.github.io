@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Color &amp; Modifier Areas | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Color &amp; Modifier Areas | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="color--modifier-areas">Color &amp; Modifier Areas</h1>
+
+<p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
+<p>Change the look of part of a level without editing materials: color, emission, fog and dissolve. The areas work on Sway and Depth Fog sprites, and the materials stay untouched.</p>
+<h2 id="set-up">Set up</h2>
+<p>Open <strong>Tools → RuinationSchool → SideScape</strong>, go to <strong>3 Effects → Color and Areas</strong> and create what you need. Then size the area's collider over the part of the scene it should change.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create Scene Color Modifier</td>
+<td>Color of the whole scene</td>
+</tr>
+<tr>
+<td>Create Box Color Modifier</td>
+<td>Color inside a box or sphere</td>
+</tr>
+<tr>
+<td>Create Emission Area</td>
+<td>Adds to or takes from material emission, with optional breathing</td>
+</tr>
+<tr>
+<td>Create Fog Modifier Area</td>
+<td>Fog strength, color or noise</td>
+</tr>
+<tr>
+<td>Create Dissolve Area</td>
+<td>Breaks sprites up with noise</td>
+</tr>
+</tbody>
+</table>
+<h2 id="color-settings">Color settings</h2>
+<p>Hue, saturation and lightness, plus <strong>Snow Amount</strong> and <strong>Snow Color</strong> to whiten a season or a zone. Areas blend inward from their faces, and higher priority is applied last.</p>
+<h2 id="fading-from-game-code">Fading from game code</h2>
+<p>Every area has <code>FadeIn()</code> and <code>FadeOut()</code>. Call them from a script or a UnityEvent; the fade takes the area's duration. You can preview it from the Inspector without entering Play Mode.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Limit an area to selected Sorting Layers when the foreground should not change. Selecting nothing affects no sprites.</li>
+<li>A sprite uses at most the eight highest priority color boxes on its layer.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

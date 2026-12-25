@@ -395,7 +395,8 @@ bool frozen = water.IsFrozen;
 </code></pre>
 <p>While the water is frozen there are no splashes or water events.</p>
 <h2 id="samples">Samples</h2>
-<p>Open the sample folder from the <strong>Setup</strong> tab. In <code>Samples/Interaction/WaterInteraction_Showcase</code> press Play and try:</p>
+<p>Open the sample folder from the <strong>Setup</strong> tab. <code>Samples/Interaction</code> holds ready-made floating objects (barrel, boat, buoy, crate, lily pad, plank) to drag into a scene that has a water body.</p>
+<p>To play with them by mouse, add the <code>WaterInteractionDemo</code> component to an object in the scene, give it some <strong>Drop Prefabs</strong> and press Play. It uses the Input System.</p>
 <table>
 <thead>
 <tr>
@@ -405,20 +406,24 @@ bool frozen = water.IsFrozen;
 </thead>
 <tbody>
 <tr>
-<td>A / D, W</td>
-<td>Walk and jump</td>
-</tr>
-<tr>
 <td>Drag with the left button</td>
-<td>Pick up and throw objects</td>
+<td>Pick up and throw a floating object</td>
 </tr>
 <tr>
-<td>Left click / Right click</td>
-<td>Ripple / Drop an object</td>
+<td>Left click elsewhere</td>
+<td>Splash</td>
+</tr>
+<tr>
+<td>Right click</td>
+<td>Drop an object</td>
 </tr>
 <tr>
 <td>Space</td>
-<td>Blast</td>
+<td>Blast at the pointer</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Next water level, when the scene has a Water Level Controller</td>
 </tr>
 </tbody>
 </table>
@@ -434,8 +439,8 @@ bool frozen = water.IsFrozen;
 <h2 id="other-reflection-components"><img src="../images/icon-reflection.png" width="28" height="28" alt="" style="margin-right:10px">Other reflection components</h2>
 <p>The toolkit also has two early prototypes that are separate from Water Surface Body. Test them in your own scene before relying on them.</p>
 <ul>
-<li><strong>Water Reflection</strong>: a mirrored overlay on a water sprite, along a horizontal waterline.</li>
-<li><strong>Planar Z Reflection</strong>: a reflection on a flat plane lying in XZ, with noise distortion and blur.</li>
+<li><strong><a href="water-reflection.html#2dreflection">2DReflection</a></strong>: a mirrored overlay on a water sprite, along a horizontal waterline.</li>
+<li><strong><a href="water-reflection.html#planar-z-reflection">Planar Z Reflection</a></strong>: a reflection on a flat plane lying in XZ, with noise distortion and blur.</li>
 </ul>
 
 </article>

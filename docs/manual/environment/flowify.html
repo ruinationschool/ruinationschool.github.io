@@ -137,6 +137,39 @@
 <li>Assign one of the sample materials, or a material using a <code>RuinationSchool/Flow/Flowify2D</code> shader.</li>
 <li>Adjust the material and check it at your real camera size.</li>
 </ol>
+<h2 id="flowify-bounce-wobble-when-the-object-moves">Flowify Bounce: wobble when the object moves</h2>
+<p>Add <strong>SideScape → Flowify Bounce</strong> to a Sprite Renderer that uses a <code>Flowify2D</code> material. When the Transform moves, the picture leans behind and springs back. It previews in Edit Mode and Play Mode.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anchor</td>
+<td>Drag the orange dot in the Scene View. The picture swings around it; moving along the arm stretches instead. An anchor in the middle of the picture cancels the effect.</td>
+</tr>
+<tr>
+<td>Orbit</td>
+<td>1 swings around the anchor, 0 trails behind the movement without turning, values between mix the two</td>
+</tr>
+<tr>
+<td>Affect Flow Direction, Flow Amount</td>
+<td>Movement also pushes the flow backwards, then it returns to <strong>Flow Direction</strong></td>
+</tr>
+<tr>
+<td>Bounce Mask</td>
+<td>Black stays still, white bounces fully (red channel)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Press <strong>Subdivide Sprite Mesh</strong> in the Inspector so a plain quad can bend, and so the mask works in the middle of the picture. Subdividing also trims transparent parts from the mesh.</li>
+<li>If the material uses a world position seed, the component switches it off and picks a random seed, so the pattern does not jump while moving.</li>
+<li>Not supported on <code>Flowify2D_PigmentCurl</code>, Canvas UI or Line Renderers.</li>
+</ul>
 <h2 id="on-canvas-ui">On Canvas UI</h2>
 <p>Use the <code>RuinationSchool/Flow/Flowify2D_UI</code> shader on an <strong>Image</strong> or <strong>RawImage</strong>. It runs the same flow as Flowify2D with the same setting names, and works with Rect Mask 2D.</p>
 <ol>

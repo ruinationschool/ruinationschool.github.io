@@ -126,6 +126,195 @@ shaded. No colour is written. Game view only. Needs the stacked camera set-up an
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaEmitter.html">BlurDistortAreaEmitter</a></dt>
+      <dd><p>Concept: animate one effective Blur Amount with distortion/scale envelopes without modifying shared materials; optional world-radius sizing maps impact range to sheet bounds.
+Prior issue: separate Blur Radius and Strength controls made the amount of blur hard to tune together; amount is now screen pixels and 0 disables it.
+Flow: Play captures baseline -&gt; apply starts -&gt; Update/EditorApplication.update eases to ends over duration.
+Stop/reset/disable restores owned values; retrigger restarts configured starts and phase.
+Prior traps: MPBs must be created lazily on the main thread, and animated speed must
+integrate phase rather than multiply total shader time. Preserve unrelated MPB values.
+Edit Mode previews restore their baseline on completion so test triggers do not dirty authored scale/material values.
+This component owns local scale, distortion enable state, and envelope values, never gameplay timing. During world-radius playback,
+its envelope scale is applied on top of the radius-derived size so End Scale remains an independent visual size control.
+Blur Amount and Flow Speed have independent normalized completion points; the Inspector offers both a timed Edit Mode preview
+and a deterministic paused timeline sample. Scrubbing never advances a clock.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaFadeExample.html">BlurDistortAreaFadeExample</a></dt>
+      <dd><p>Concept: demonstrate a one-shot distortion intensity envelope without changing a shared material.
+Flow: enable keeps the effect idle -&gt; Test Fade / PlayFade raises intensity to Max Intensity,
+holds briefly, then fades out -&gt; the sheet stays disabled until the next trigger.
+Disable restores the target's original property-block values. This is a sample controller,
+not a gameplay event source; connect PlayFade() to the desired impact/callback.
+Previous issue to avoid: a nonzero distortion material can look like a continuous loop even
+when no impact was emitted. This example explicitly disables the effect while idle.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaFeature.html">BlurDistortAreaFeature</a></dt>
+      <dd><p>Concept: share one same-camera capture between independently configured blur/distortion sheets.
+Flow: capture scene -&gt; optional half-resolution downsample and shared radius 4/12/24 Gaussian H/V passes -&gt; draw tagged sheets.
+Each sheet uses its own material and mask. Normal 2D rendering must not draw the tagged pass.
+Prior issues: unavailable sorting capture gave gray sheets; URP 2D leaves _ScaleBiasRt unset,
+so sheet UV uses raster pixels to avoid stretching one row. Sheets do not accumulate effects.
+Sparse wide taps caused repeated ghost images; the opt-in dense separable buckets avoid large gaps.
+This prototype cannot preserve sprite interleaving or accumulate blur across sheets.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaLoop.html">BlurDistortAreaLoop</a></dt>
+      <dd><p>Concept: keep a screen-distortion sheet flowing continuously from the shared camera capture.
+Flow: enable loop -&gt; apply selected normal map and controls through this renderer's property block;
+the shader scrolls it with scene time until StopLoop or disable. This is a persistent visual loop,
+separate from BlurDistortAreaEmitter's duration-driven one-shot impact envelope.
+Prior pitfalls: do not instantiate or edit the shared material; preserve unrelated property-block
+values; direction controls map travel, while strength is screen pixels and speed is UV/sec.
+This only distorts the captured scene and never renders smoke or owns gameplay timing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.EnvironmentImpact.html">EnvironmentImpact</a></dt>
+      <dd><p>Concept: one place to set up an impact that reaches Sway sprites, water, distortion, a flipbook and flow layers.
+Flow: SwayImpactEmitter.Emit asks this component which values it takes over, drives its own parts with them,
+then calls back here to push water and pulse the flow layers. A ticked Override wins over the parts' own values; unticked, each part keeps
+its own and the emitter's values feed water. Nothing on the children is rewritten.
+Duration covers a Gradual release, the distortion and one flipbook pass; Sway's Recovery Time stays separate.
+Water uses its own springs (no duration, falloff or layer filter) and measures distance in 3D while Sway ignores Z.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.EnvironmentMovementWind.html">EnvironmentMovementWind</a></dt>
+      <dd><p>Concept: the wind a moving object drags along, reaching Sway sprites, water and a flow layer that rides with it.
+Flow: MovementWindEmitter asks which values this component takes over -&gt; submits its Sway footprint and calls
+back for each one -&gt; this pushes water there and keeps the flow layers up, which fade out once it stops moving.
+Play Mode only, like the emitter. A ticked Override wins over the emitter's value; Duration is how long a
+footprint lingers (the emitter's Recovery Time) and how long the flow takes to fade.
+Only Above Water exists because an object that is in the water already makes ripples through its collider.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.EnvironmentWindArea.html">EnvironmentWindArea</a></dt>
+      <dd><p>Concept: one wind box that reaches Sway sprites, the water surface and flow layers.
+Flow: WindArea asks this component which values it takes over -&gt; it blows Sway as usual and calls back each tick,
+where the flow layers follow its fade and direction -&gt; water bodies sample this component in their own fixed step.
+A ticked Override wins over WindArea's value; unticked keeps it. Duration ends the wind by itself (fade out then
+takes Recovery Time); unticked, it blows until End Wind.
+Water takes gusts from the left/right part of the direction, needs its waterline inside the box, and falls off
+along X only. Water and flow follow the fade, not WindArea's pulse rhythm. Like Sway, the box ignores Z.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.FlipbookOncePlayer.html">FlipbookOncePlayer</a></dt>
+      <dd><p>Concept: play one pass of a Flipbook Distort sheet when asked, without editing the shared material.
+Flow: Play / PlayForWorldRadius -&gt; drive _ManualFrame through a MaterialPropertyBlock from the first cell to the
+last at the material's FPS -&gt; hand the renderer back (hidden, or looping again when Hide When Idle is off).
+The shader's own animation runs on global time and always loops, so it cannot start at frame 0 on demand.
+Needs a SpriteRenderer: the shader reads per-sprite data, so a MeshRenderer draws nothing once it has a block.
+Also previews in Edit Mode. Does not move the object; make it a child of whatever it should follow.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Flow2DBounce.html">Flow2DBounce</a></dt>
+      <dd><p>Flowify Bounce: a Flowify sprite whose Transform moves lags behind and springs back, like Sway Bounce. No physics bodies.
+Flow: measure the movement since the last frame -&gt; spring a bend angle and a vertical stretch toward the lag it
+implies -&gt; write them to the renderer's property block, where the Flowify shader bends the mesh vertices.
+Caution: a sprite that is a plain quad can only slant. Subdivide its mesh to make it curve.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Flow2DRendererOverrides.html">Flow2DRendererOverrides</a></dt>
+      <dd><p>Core concept: keep a shared Flow2D material while supplying per-Renderer direction values
+through MaterialPropertyBlock, so SpriteRenderer and LineRenderer instances can flow differently.
+Flow: capture the renderer's prior effective values on enable, apply authored overrides and
+optionally sample MovementWindEmitter trails against this Renderer bounds each frame, then restore
+captured values on disable while carrying forward every unrelated property-block value.
+Original problem: editing a shared material changed the flow direction for every object using it.
+Wind integration samples the existing world-space trail buffer; it does not change the object
+Transform or Sway filter membership. Direction and strength percentages are blend/gain controls.
+Caution: Unity does not let this component remove one MaterialPropertyBlock key, so restoring a
+material value leaves that value explicitly overridden in the block; other scripts must also
+GetPropertyBlock before writing or they can erase this component's or another tool's values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Flow2DWorldPositionSeed.html">Flow2DWorldPositionSeed</a></dt>
+      <dd><p>Flow: capture the SpriteRenderer object's world pivot once at Awake, combine a stable
+position hash with its manual material/renderer seed, and write it per renderer.
+Core concept: keep a moving sprite's pattern stable without instantiating its material.
+Beware: other scripts must preserve the existing property block when changing it; a
+per-renderer seed override remains after disabling because Unity cannot remove one key.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailDemoMover.html">GhostrailDemoMover</a></dt>
+      <dd><p>Moves the demo object on a smooth world-plane path so Ghostrail history can be inspected in Play Mode.
+Pitfall: motion stays on XY and preserves the configured Z plane; changing depth invalidates the single-plane reprojection assumption.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailDemoPipelineSwitcher.html">GhostrailDemoPipelineSwitcher</a></dt>
+      <dd><p>Applies the isolated demo URP asset only while the demo scene is playing, then restores the prior quality-level pipeline.
+Flow: Awake stores the previous QualitySettings override and installs the demo pipeline; OnDisable restores the stored override.
+Pitfall: the editor Bootstrapper can spawn a persistent CoreSystems camera after the demo scene loads; this demo disables competing cameras on its display before the first render, then restores their prior enabled state.
+Do not put this component in production scenes; switching render pipelines and isolating cameras are global while active even though the assets are isolated.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailOutputProxy.html">GhostrailOutputProxy</a></dt>
+      <dd><p>Owns one hidden full-camera SpriteRenderer so Ghostrail history can participate in normal URP 2D Sorting Layer order.
+Core concept: renderer features can prepare history before URP draws its sorted 2D batches, but cannot insert their own draw between those batches; this camera-child sprite is the sorted draw.
+Flow: call GetOrCreate from the renderer feature's OnCameraPreCull -&gt; fit the sprite to the camera frustum and assign sorting/culling -&gt; bind that camera's accumulated history texture before URP records the 2D layer draw.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailRendererFeature.html">GhostrailRendererFeature</a></dt>
+      <dd><p>Captures renderers tagged by GhostrailSource for eligible Game cameras and optionally the Scene View, accumulates premultiplied RGBA history with time-based decay, then draws that history through a camera-local SpriteRenderer at the selected 2D Sorting Layer and Order.
+Core concept: a private per-camera ping-pong history survives RenderGraph frames; camera-ray/world-plane reprojection keeps stationary world points aligned across perspective or orthographic camera motion.
+Flow: filter Game cameras by scope (or accept Scene View when enabled) -&gt; capture marked renderers visible to that camera -&gt; decay/reproject that camera's history and source-over its capture -&gt; draw the accumulated history through a camera-local renderer at the chosen Sorting Layer and Order.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailShowcaseToggle.html">GhostrailShowcaseToggle</a></dt>
+      <dd><p>Sample-scene helper that flips one source between two looks and names the current one, so a difference can be compared in
+place. It only changes values the renderer feature reads every frame, so other sources keep their trails.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailSource.html">GhostrailSource</a></dt>
+      <dd><p>Marks a world object whose child renderers may enter the Ghostrail temporal capture and optionally opts its root into experimental gap filling.
+Flow: register on enable in Play Mode and Edit Mode -&gt; add the dedicated rendering-layer bit to supported child Renderers -&gt; unregister and restore their original masks on disable; each registry change invalidates accumulated camera history so removed sources cannot leave stale Ghostrails.
+The capture is a second renderer-list draw; it does not copy the camera's final shaded pixels. Custom shaders or 2D-lit sprites may therefore differ from their normal camera appearance.
+Scene View gizmos show the capture plane for every GhostrailSource while Toolkit Gizmos are enabled, whether selected or not.
+Pitfalls: Scene View had no Ghostrail output because the source registry was only populated in Play Mode; all active sources must lie on the same configured world-Z plane for camera reprojection; per-source settings and gap filling apply to the first 20 sources only; filled copies reuse the current pose along the root translation, so child motion, skinning and deformation are only approximated.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRayFeature.html">LayeredSunRayFeature</a></dt>
+      <dd><p>Concept: copy visible source sprite pixels into progressively expanded screen-space layers.
+Flow: capture source, attenuate it with foreground sprites, then apply the profile and blend into camera color.
+Prior pitfalls: camera alpha is not a source mask and shared materials can mix camera settings.
+Sprite texture and tint alpha are supported; custom shader effects and non-sprite occluders are not captured.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRayFeature.FeatureSettings.html">LayeredSunRayFeature.FeatureSettings</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySortingLayerAttribute.html">LayeredSunRaySortingLayerAttribute</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySource.html">LayeredSunRaySource</a></dt>
+      <dd><p>Concept: capture visible source pixels and expand copies using a distance curve and color gradient.
+Flow: register source, validate camera, upload layer and animated noise parameters, then render via LayeredSunRayFeature.
+Prior pitfall: changing radial brightness also whitened the source; this effect does not add a separate core.
+Noise morphs the captured source alpha once in source UV space before radial copies expand it.
+Only SpriteRenderer texture/tint and foreground sprite alpha are captured, not custom material shading.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.LoopVariation.html">LoopVariation</a></dt>
       <dd><p>Part of SideScape – Living Scene Toolkit (coming soon).
 Concept: let objects that share one looping material (Flowify, Flipbook Distort, Blur &amp; Distort Area) run out of step.
@@ -134,6 +323,261 @@ after Mask has applied its stencil; a Renderer gets a MaterialPropertyBlock. The
 Original problem: everything using one material showed the same frame and the same noise at the same moment.
 Beware: each UI element with this component stops batching with the others. On a Renderer, the Seed written here
 replaces one written by Flow2D World Position Seed. A shader without a property ignores that value.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.html">ModifierFade</a></dt>
+      <dd><p>Concept: a modifier's whole effect can appear and disappear over time, driven by game events.
+Flow: FadeIn/FadeOut set a target; the level is worked out from SideScapeClock.Time when the binder reads it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.MovementWindEmitter.html">MovementWindEmitter</a></dt>
+      <dd><p>Concept: leave world-space visual wind footprints as an object moves, independent of physics.
+Flow: sample world XY -&gt; emit at fixed distances -&gt; separate GPU buffer -&gt; spring recovery.
+Impact events follow their emitter and cannot form a stationary trail. The trail has 16 shared
+slots; overflow replaces the oldest immediately. Teleports reset the path. Disabling this
+component stops new footprints but existing ones remain until their recovery ends.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.MovementWindTrailBuffer.html">MovementWindTrailBuffer</a></dt>
+      <dd><p>Fixed trail positions use their own global buffer and never evict the 8 impact events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.PlanarZReflection.html">PlanarZReflection</a></dt>
+      <dd><p>Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
+then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y;
+reflecting across it flips world Y while preserving world X and Z.
+Flow: before each Game/Scene View camera -&gt; reflect that camera and clip at the plane -&gt; render selected Layers
+synchronously with inverted culling -&gt; provide the matching texture and projection through a MaterialPropertyBlock.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ReactionOpacityPulse.html">ReactionOpacityPulse</a></dt>
+      <dd><p>Concept: show a looping effect (for example a Flowify wind sheet) only while a force acts on it.
+Flow: Play / PlayForWorldRadius -&gt; _ReactionOpacity fades in, holds, fades out through a MaterialPropertyBlock -&gt;
+the previous value, scale and visibility come back. The shader multiplies it with the authored alpha and with the
+player occlusion fade, so material, _Color and SpriteRenderer.color are never touched and the flow keeps animating.
+Drive is the sustained form for wind: the caller sets the level every tick and ends it with Stop.
+Also previews in Edit Mode. Does not move the object; make it a child of whatever it should follow.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SceneDepthFog.html">SceneDepthFog</a></dt>
+      <dd><p>Concept: one scene owns fog values while renderers retain their own material settings.
+Flow: the editor assigns scene-owned material copies; this component updates only those copies.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderBoxArea.html">ShaderBoxArea</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderBoxAreaBindings.html">ShaderBoxAreaBindings</a></dt>
+      <dd><p>Concept: one shared updater serves box modifiers for fog-only and sway sprites without a sway manager.
+Flow: cache supported renderers, select same-scene/sorting-layer boxes, preserve each property block
+and upload fixed arrays; disabling the last area clears only our count properties on tracked sprites.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderDissolveArea.html">ShaderDissolveArea</a></dt>
+      <dd><p>Concept: sprites break up with world-space noise inside this area, without touching their materials.
+Flow: the shared binder sends the areas to Fog, Sway and Combined sprites; FadeIn dissolves them
+further and FadeOut restores them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderEmissionArea.html">ShaderEmissionArea</a></dt>
+      <dd><p>Concept: add a local emission-strength offset while retaining the material emission map/color.
+Flow: shared binder uploads matching boxes; shader adds offset times spatial falloff then clamps
+strength to zero. Breathing can synchronize sprites or assign each renderer a stable session phase.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderFogArea.html">ShaderFogArea</a></dt>
+      <dd><p>Concept: local fog modifiers preserve each sprite's depth/height/bottom ranges and original palette.
+Flow: blend strength multiplier and optional color/noise targets by per-fragment box falloff.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SideScapeClock.html">SideScapeClock</a></dt>
+      <dd><p>Concept: one pause switch for every SideScape script. Call SideScapeClock.Pause() and Resume()
+from the game's pause menu; Time.timeScale is not touched.
+Flow: scripts read Time and DeltaTime here instead of from UnityEngine.Time, so while paused they
+receive a frozen clock and a zero step, and carry on from the same point afterwards.
+Not covered: animation computed inside shaders, and Unity's own physics and animators.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SpriteFogDissolve.html">SpriteFogDissolve</a></dt>
+      <dd><p>Per-SpriteRenderer driver for the Screen Depth Fog shader's event dissolve.
+Core concept: keep the material shared, and write only this renderer's enabled/amount/local-UV bounds
+through a merged MaterialPropertyBlock. The game or Animation owns the event and its timing.
+Flow: cache renderer state -&gt; detect Sprite/animated value changes -&gt; merge the current property block -&gt; apply.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SpriteSceneDepthFeature.html">SpriteSceneDepthFeature</a></dt>
+      <dd><p>Core concept: give Depth of Field the distance of the sprite that is actually visible at each pixel.
+Flow: URP copies the camera depth -&gt; this pass redraws sprites in normal 2D sorting order into that copy,
+writing only their depth -&gt; Depth of Field reads it. Color rendering never uses this result.
+Previous problem: depth write in the sway shader itself made overlapping leaves at one Z fight (pixel flicker),
+while turning it off made Depth of Field focus on whatever was behind the leaves.
+Caution: runs only while Depth of Field is active. Only sprites with a Universal2D pass are included; unlit
+sprites, atmosphere, light rays, Spine and particles keep the depth behind them. Alpha Mode decides
+which soft-edge pixels write depth; depth is never blended, because a mixed distance belongs to no object.
+The package includes a prebuilt shader matched to its sway graph; editing the graph requires updating that shader too.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceFeature.html">SunRay2DScreenSpaceFeature</a></dt>
+      <dd><p>Concept: visible source-sprite alpha -&gt; radial screen-space accumulation -&gt; scene-color composite.
+Flow: camera-specific private material; capture actual source geometry; spread before occlusion;
+draw foreground SpriteRenderer alpha as transmittance after softening; use the same visible alpha for core (R) and radial light (G), joined continuously.
+Prior edge bug: clamping softened alpha to raw silhouette erased spread, and inside/outside gating produced a dark rim at partial alpha.
+Prior bugs: procedural spokes did not follow sprite alpha; shared Camera.main projection broke Scene View;
+additive writes into undefined temporary color overwrote the scene. Camera alpha is never used as a mask.
+Generic sprite texture/tint alpha is supported; custom shader deformation/dissolve and non-sprites are not.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceFeature.FeatureSettings.html">SunRay2DScreenSpaceFeature.FeatureSettings</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceSource.html">SunRay2DScreenSpaceSource</a></dt>
+      <dd><p>ตัวกำหนดต้นกำเนิดแสง SunRay แบบ 2D Screen Space อิงตำแหน่ง Transform ของ GameObject และ Alpha ของ Sprite
+ทำหน้าที่ลงทะเบียน Source ที่เปิดใช้งาน ส่งค่าตำแหน่ง ทิศทาง และพารามิเตอร์การกระจายแสงให้ Material ของ Render Pass ในแต่ละกล้อง
+รองรับการเลือกรูปแบบการแตกของลำแสง (Off / Noise / Voronoi / Mixed) ปรับความเร็วการเคลื่อนไหว และเลือกใช้ค่าเริ่มต้นจาก Renderer Feature ได้
+แนวคิด: Sprite alpha เป็นหน้ากากกำเนิดแสง ส่วนตำแหน่ง Transform เป็นจุดกำเนิด; ความเข้มคุมการผสมแสงที่ได้จากหน้ากาก
+Flow: ลงทะเบียน Source -&gt; ตรวจ Sprite/กล้อง -&gt; ส่งพารามิเตอร์ -&gt; วาด alpha และ composite แสงกับฉาก; ระวังการเพิ่มความเข้มมากเกินไปจนต้นกำเนิดล้นเป็นสีขาว
+ปัญหาเดิมที่ควรระวัง: Radial Length ต่ำทำให้ตัวอย่าง alpha ไปไม่ถึงต้นกำเนิด และ Max Screen Radius ต่ำจำกัดระยะบนจอ
+ขอบแสง: เกลี่ยหน้ากากก่อนตรวจการบัง แล้วใช้หน้ากากเดียวกับ core/radial; อย่าตัดกลับด้วย silhouette เดิมหรือแบ่งน้ำหนักใน/นอกจนเกิดขอบเข้ม</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayGlobalColorController.html">SwayGlobalColorController</a></dt>
+      <dd><p>Concept: scene-owned color and optional 3D boxes are bound per SpriteRenderer.
+Flow: standalone pack binder preserves property blocks for Sway, Combined and Fog Only;
+it filters scene and box controllers by each renderer's Sorting Layer, then binds the base color and up to
+eight boxes; fragments blend boxes in priority/hierarchy order with inward falloff.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactEmitter.html">SwayImpactEmitter</a></dt>
+      <dd><p>Concept: reusable visual-force source for skill/explosion prefabs, independent of damage.
+Flow: optional OnEnable (including pool reuse) or explicit Emit -&gt; shared event buffer -&gt; GPU vertex spring.
+Avoid duplicate hits: turn emitOnEnable off when the skill already calls Emit at impact time.
+Each call submits one event; a gradual release expands on the GPU without repeated submissions.
+The shared shader buffer holds 8 impact events, separate from WindArea slots; exceeding it
+fades the event nearest expiry for 0.08 seconds before its slot is reused.
+Active events track the emitter in both modes; previously their submitted world position stayed behind.
+Disabling the emitter stops its looping event. Pivot and Y sway remain unchanged.
+Gradual wave width samples neighboring radial distances in world units; greater strength influences a wider vertex band.
+Previous issue: Gradual reused center-heavy distance falloff, producing a thin wave and weakening its outer edge.
+TestTrigger uses the same Emit path as real events, including distance falloff;
+do not replace this with an equal-strength broadcast to every receiver in the radius.
+Optional particles play once per successful event submission; their own lifetime controls the visual tail.
+Optional BlurDistortAreaEmitter plays on that same successful submission, sizes its final circle to the Impact radius,
+and animates in Scene View preview as well as Play Mode.
+Scale Impact Distortion with Radius scales the radius-derived base size; the child BlurDistortAreaEmitter envelope scale
+remains an independent artistic multiplier and does not change gameplay radius.
+Editor debug: isDebug draws the expanding Gradual wave from the submitted GPU event clock.
+Previously only static selected min/max rings were visible; debug must not restart or resubmit forces.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactGpuEvents.html">SwayImpactGpuEvents</a></dt>
+      <dd><p>Concept: one shared eight-event GPU buffer, not one CPU spring simulation per bush.
+Flow: Submit records an event and layer bits -&gt; one clock update -&gt; shader evaluates
+distance/falloff/analytic spring at every vertex. Expired events free slots.
+Previous pivot-only acceptance missed tips; this buffer has no pivot acceptance filter.
+Overflow replaces the event nearest its expiry and fades its contribution for 0.08s
+before reusing that slot. Extra events during that short transition replace its pending event.
+Source material/normal/rim bindings are never changed by this driver.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactPreset.html">SwayImpactPreset</a></dt>
+      <dd><p>Legacy: impact response now lives in the sway material. The asset type stays so existing presets can be
+migrated (Tools/RuinationSchool/Migrate Sway Presets to Materials) and for SwaySpriteImpactReceiver.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayLayerFilter.html">SwayLayerFilter</a></dt>
+      <dd><p>Concept: stable Sorting Layer IDs are serialized; dense GPU indices are session-local.
+Flow: snapshot emitter selection -&gt; build per-layer event bits -&gt; pack renderer identity into
+the existing float property. Never send raw 32-bit Sorting Layer IDs through a float.
+Index zero is reserved for unknown/overflow layers and always rejects Sorting Layer events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayMaterialResponse.html">SwayMaterialResponse</a></dt>
+      <dd><p>Concept: impact response lives in the sway material (_SwayImpactResponse), so each kind of plant gets its own
+material. The shader reads it directly; CPU code (self motion, lifetime estimate) reads it through here.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayOcclusionSettings.html">SwayOcclusionSettings</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayOcclusionTarget.html">SwayOcclusionTarget</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayPlayerOcclusionFade.html">SwayPlayerOcclusionFade</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySelfMotion.html">SwaySelfMotion</a></dt>
+      <dd><p>Sway Bounce: a sway sprite whose Transform moves lags behind and springs back, like soft jelly. No physics bodies.
+Flow: measure the movement since the last frame -&gt; spring a bend angle and a vertical stretch toward the lag it
+implies -&gt; write both to the renderer's property block for the sway shader. The Sway Mask decides which parts move.
+Keeps the class name SwaySelfMotion so components already in scenes stay connected.
+Caution: the material's Max Angle also limits the bend together with wind and impacts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySortingLayerSelection.html">SwaySortingLayerSelection</a></dt>
+      <dd><p>Concept: each filter stores stable Sorting Layer IDs independently.
+Flow: new selections start at Default; serialized selections remain authoritative.
+Previous issue: newly created filters started at Nothing and silently affected no sprites.
+An intentionally empty serialized list must continue to mean Nothing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySpriteImpactReceiver.html">SwaySpriteImpactReceiver</a></dt>
+      <dd><p>Concept: receiver tuning only; GPU evaluates each vertex's distance, falloff and spring.
+Flow: Emit submits one shared event -&gt; GPU event buffer -&gt; material receiver parameters -&gt;
+shader localized angle through Sway Mask. No per-bush CPU spring or per-vertex CPU loop.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySpriteManager.html">SwaySpriteManager</a></dt>
+      <dd><p>Concept: renderers retain their authored material asset; the manager supplies only what a material cannot hold
+(layer identity, standalone mask UV) through property blocks without replacing other owners' data.
+Impact response is read from the material itself. Flow: discover scene sprites -&gt; update renderer properties.
+Previous failures: transient draw materials were lost on cross-scene copy/save; shared-material
+sway has previously jumped at camera edges, so visual regression testing remains necessary.
+Read property blocks before writing: sprite secondary normal/mask and area bindings coexist here.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySpriteManager.RendererPreset.html">SwaySpriteManager.RendererPreset</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySpriteManager.SceneFogPreset.html">SwaySpriteManager.SceneFogPreset</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwaySpriteMaterialIsolation.html">SwaySpriteMaterialIsolation</a></dt>
+      <dd><p>Concept: keep the authored sway material as the source, but draw each sprite with
+its own transient copy so object-space pivot deformation cannot share a sprite batch.
+Flow: enable -&gt; clone source -&gt; synchronize properties -&gt; restore source on disable.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -147,11 +591,325 @@ which is then stretched over the screen as the background; the overlay cameras s
 Nothing on this camera is changed in the scene: its culling mask is cleared only while it renders.</p>
 </dd>
     </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterCharacterRipple.html">WaterCharacterRipple</a></dt>
+      <dd><p>Optional per-actor tuning. WaterSurfaceBody already reacts to every Collider2D with a Rigidbody2D;
+add this to make one actor disturb the water more or less (0 = no waves).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterCurrentZone.html">WaterCurrentZone</a></dt>
+      <dd><p>A box of flowing water: things floating in it are carried along, and the wave pattern on the top surface drifts the
+same way. Use it for a river, a drain or a stream across part of a water.
+Add it from Water Tools (Sources). The box decides where the current is, Edge Falloff how softly it starts and ends,
+and Velocity the direction and speed in the water plane (X to the right, Z away from the camera). Zones that overlap add up.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterEvents.html">WaterEvents</a></dt>
+      <dd><p>Reacts when things enter, leave or move through this water (Play Mode): runs UnityEvents and, if set, spawns a
+splash prefab and plays a sound. The prefab is any effect (a particle system, or a metaball splash later); this
+component only places it, scales it by how hard the object hit, and reuses it from a small pool.
+Needs nothing else: drop it on the water and assign a prefab and/or sounds.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterEvents.ContactEvent.html">WaterEvents.ContactEvent</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterExcludeArea.html">WaterExcludeArea</a></dt>
+      <dd><p>A space where water does not exist: the inside of a boat, an air pocket, the space around a pillar. Inside it the
+water is not drawn (top surface, side face and reflection), and floating things get no buoyancy and make no waves. Move or rotate it with a boat and it follows.
+Add it from Water Tools (Sources). Shape picks a plain box (sized with the BoxCollider) or a free outline drawn with points in
+the Scene View. The outline is pushed through the box: a side outline keeps the box's Z size, a top outline its Y size. The box
+must reach the water's front edge (Z) to open a window in the side face, and the top surface strip to clear the top.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterFloatingBody.html">WaterFloatingBody</a></dt>
+      <dd><p>Makes an object float on a WaterSurfaceBody, in Play Mode.
+With a dynamic Rigidbody2D: buoyancy is applied at a left and a right probe, so the object bobs, tilts with the
+waves, can be pushed or thrown, and splashes through the normal water contacts.
+Without a Rigidbody2D: a cheap decorative float that follows the surface height and slope (lily pads, leaves).
+The object's Z must lie inside the water's Surface Depth Z strip, otherwise it is not over that water.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterFoamSource.html">WaterFoamSource</a></dt>
+      <dd><p>Makes foam appear on the water where this object meets the surface: a pole, a rock, a crate, a boat.
+Sprites write no depth, so the foam comes from the object's bounds instead of a depth test: wherever the waterline
+crosses the object's Collider2D (or its SpriteRenderer when there is no collider), the water draws a foam strip across the
+object's width at its Z. A moving object leaves foam trailing behind it. Water Floating Body adds this by itself.
+Foam size, softness and noise are set on the Water Surface Body (Foam).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterIgnoreUnder.html">WaterIgnoreUnder</a></dt>
+      <dd><p>Hides the part of these renderers that is under the water; the reflection still shows the whole thing.
+For effects that belong above the water, such as fire, smoke, waterfalls and particles.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLevelController.html">WaterLevelController</a></dt>
+      <dd><p>Raises and lowers a Water Surface Body between named levels (Play Mode): puzzles, floods, drains, events.
+Levels are heights above or below the water's own Surface Local Y. The surface, trigger, reflection, depth fog and
+everything floating on it follow; the bottom of the water stays where it is.
+Call GoTo(&quot;High&quot;) from a UnityEvent, Timeline signal, animation event or code. Starting a new move mid-way continues
+from the current height, so it can be reversed or redirected at any time.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLevelController.LevelEvent.html">WaterLevelController.LevelEvent</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLoopEmitter.html">WaterLoopEmitter</a></dt>
+      <dd><p>The one wave emitter for Water Surface Body. It can</p>
+<ul>
+<li>loop on a timer: single steady pulses (waterfall foot, drips) or uneven bursts (air from a sunken object),</li>
+<li>emit by distance: one pulse every time it has moved a set distance (swimmer, boat, anything animated),</li>
+<li>splash when it crosses the surface from above (something falling in).
+Every pulse goes through WaterSurfaceBody.AddBlast in 3D, so depth and distance to each water's surface strip
+set how strongly that water moves. Call Emit from gameplay or animation events for one-shot shocks.
+Runs in Play Mode, and in Edit Mode while Simulate Water in Scene View is on.</li>
+</ul>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterReflection.html">WaterReflection</a></dt>
+      <dd><p>Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture;
+a water-shaped sprite samples that image below its horizontal surface line.
+Flow: follow the selected source camera -&gt; mirror its view across water Y -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html">WaterSurfaceBody</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceFeature.html">WaterSurfaceFeature</a></dt>
+      <dd><p>Adds the water of Water Surface Body to a 2D Renderer: WaterSurfacePass runs before the 2D layers of every Game and Scene View
+camera while a water is enabled. Install it from Water Tools &gt; Setup; without it no water is drawn.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterZone.html">WaterZone</a></dt>
+      <dd><p>Base for box areas that change how a water behaves inside them (Exclude Area, Current Zone). It reuses the
+toolkit's box area (BoxCollider, edge falloff, priority, gizmo) so these feel like the Fog Modifier Area.
+Each water packs the zones that overlap it into shader arrays every frame (see WaterSurfaceBody) and physics
+code reads <a class="xref" href="RuinationSchool.SideScape.WaterZone.html#RuinationSchool_SideScape_WaterZone_WeightAt_UnityEngine_Vector3_">WeightAt(Vector3)</a>. A zone does not touch sprites, so it stays out of the sprite fog binding.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WindArea.html">WindArea</a></dt>
+      <dd><p>Concept: a continuous, GPU-evaluated rectangular visual wind field, independent of gameplay physics.
+Flow: enable or Emit registers the area -&gt; upload world-space rectangle, direction and layer mask -&gt;
+the sway shader evaluates its influence once per renderer; End Wind fades it out, while StopRelease or disable removes it. The rectangle uses
+the configured size continuously.
+Wind strength pulses smoothly, choosing a random frequency at each completed cycle; a zero range keeps steady force.
+Each pivot receives a stable strength and phase offset; delay follows the wind direction.
+Wind response smooths gusts over time; direct cosine pulses previously returned grass too quickly.
+Delayed phase smoothly blends the old and new frequency after each cycle, avoiding boundary jumps.
+The shader evaluates at most 8 active wind areas; additional areas wait for a free slot.
+Impact events use separate slots. Influence comes from the renderer bounds point nearest the area centre: per vertex folded sprites on the edge,
+and pivot-only filtering missed leaf tips.
+Material isolation, normal/rim and the black sway mask remain owned by the existing sway pipeline.
+Optional particles start with wind and stop emitting after its fade; already-playing external particles are not stopped.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WindRangeAttribute.html">WindRangeAttribute</a></dt>
+      <dd><p>Marks a Vector2 range for clear Min and Max labels in the Inspector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ZDistanceBlur.html">ZDistanceBlur</a></dt>
+      <dd><p>Core concept: squeeze each selected camera to the sharp play slice while URP culls it, then restore the original planes.
+Flow: resolve one smoothed world-Z focus, derive camera-space slice edges, expose the original frame to the renderer feature,
+and draw the same cross-sections as gizmos. Caution: camera-plane changes can affect other renderer features; custom projection
+matrices are skipped. Previous failure to avoid: changing planes without restoring them can make objects disappear on later frames.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ZDistanceBlurFeature.html">ZDistanceBlurFeature</a></dt>
+      <dd><p>Core concept: render opaque 3D once per near/far side for per-pixel depth-of-field, while transparent sprites keep discrete depth bands.
+Flow: independently cull a side; draw solids with color and depth; prepare depth-derived coverage/distance; blur and resolve three CoC
+levels; then composite all solid bands far-to-near, then the sprite bands over them, depth-tested against the side's solid depth.
+Known limits: only the front-most solid per pixel survives; a see-through 3D mesh that spans several bands is drawn in each of them;
+water is drawn as a solid layer, and what is seen through it gets the blur of the water's surface.
+Previous issue: original-camera culling omitted objects beyond the sharp slice, and overlapping solid bands duplicated coverage.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ZDistanceBlurSurface.html">ZDistanceBlurSurface</a></dt>
+      <dd><p>Core concept: mark a see-through mesh that runs into depth (a floor or a plane drawn by a transparent material), so ZDistance Blur
+blurs it per pixel like solid 3D instead of cutting it into sprite slices.
+Flow: move the renderer to its own rendering layer; the sprite slices leave that layer out and the solid stage draws it with depth.
+Previous problem: a sliced plane showed a line at every cut, because each blurred piece fades at its edge.
+Caution: it hides what is behind it in the blurred ranges, also through clear parts of its texture. Not for leaves or smoke.</p>
+</dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterContact.html">WaterContact</a></dt>
+      <dd><p>One thing entering or leaving a water, as reported by <a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html#RuinationSchool_SideScape_WaterSurfaceBody_ContactEntered">ContactEntered</a> and
+<a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html#RuinationSchool_SideScape_WaterSurfaceBody_ContactExited">ContactExited</a>. Splash effects, sounds and gameplay read this instead of
+detecting the surface themselves.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLevelController.Level.html">WaterLevelController.Level</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ZDistanceBlur.Frame.html">ZDistanceBlur.Frame</a></dt>
+      <dd></dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.IMovementWindListener.html">IMovementWindListener</a></dt>
+      <dd><p>Another component on the same GameObject that reacts to every footprint.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.IMovementWindOverride.html">IMovementWindOverride</a></dt>
+      <dd><p>Another component on the same GameObject that takes over some footprint values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ISwayImpactListener.html">ISwayImpactListener</a></dt>
+      <dd><p>Another system on the same GameObject that reacts to each impact using the emitter's own settings.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ISwayImpactOverride.html">ISwayImpactOverride</a></dt>
+      <dd><p>Another component on the same GameObject that takes over some of the emitter's values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.IWindAreaListener.html">IWindAreaListener</a></dt>
+      <dd><p>Another component on the same GameObject that follows the wind while it blows and when it stops.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.IWindAreaOverride.html">IWindAreaOverride</a></dt>
+      <dd><p>Another component on the same GameObject that takes over some of the wind's values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.IWindSource.html">WaterSurfaceBody.IWindSource</a></dt>
+      <dd><p>Wind from outside the water, limited to a place. travel sets gust direction and speed and should stay
+steady while it blows; amplitude sets how hard it pushes at that point.</p>
+</dd>
+    </dl>
     <h3 id="enums">
 Enums
 </h3>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.BlockoutDecor.Align.html">BlockoutDecor.Align</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaFeature.BlurAlgorithm.html">BlurDistortAreaFeature.BlurAlgorithm</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.BlurDistortAreaLoop.NoisePattern.html">BlurDistortAreaLoop.NoisePattern</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailCameraScope.html">GhostrailCameraScope</a></dt>
+      <dd><p>Selects Game cameras by their render stack role or a chosen GameObject Layer in the camera Culling Mask.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailCompositeBlendMode.html">GhostrailCompositeBlendMode</a></dt>
+      <dd><p>Final scene-composite operation for accumulated premultiplied Ghostrail history.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailShowcaseToggle.Compare.html">GhostrailShowcaseToggle.Compare</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailSourceBlend.html">GhostrailSourceBlend</a></dt>
+      <dd><p>Per-source output blend; RendererDefault follows the Renderer Feature.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.LayeredSunRaySource.BlendMode.html">LayeredSunRaySource.BlendMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.Easing.html">ModifierFade.Easing</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.StartState.html">ModifierFade.StartState</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ModifierShape.html">ModifierShape</a></dt>
+      <dd><p>Concept: an oriented 3D collider describes a scene-owned visual modifier, not physics events.
+Flow: register while enabled; shared binder filters scene/sorting layer and supplies fragments
+with the inverse box transform and inward world-unit falloff. Source materials stay untouched.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ShaderEmissionArea.BreathingPhase.html">ShaderEmissionArea.BreathingPhase</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SpriteSceneDepthFeature.AlphaMode.html">SpriteSceneDepthFeature.AlphaMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SunRay2DScreenSpaceSource.ShaftBreakupMode.html">SunRay2DScreenSpaceSource.ShaftBreakupMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayGlobalColorController.ColorScope.html">SwayGlobalColorController.ColorScope</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactEmitter.ForceMode.html">SwayImpactEmitter.ForceMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayImpactEmitter.ReleaseMode.html">SwayImpactEmitter.ReleaseMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.SwayLayerFilterMode.html">SwayLayerFilterMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterExcludeArea.AreaShape.html">WaterExcludeArea.AreaShape</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLevelController.MoveMode.html">WaterLevelController.MoveMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterLoopEmitter.LoopMode.html">WaterLoopEmitter.LoopMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.EmptyReflection.html">WaterSurfaceBody.EmptyReflection</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.WindArea.ForceMode.html">WindArea.ForceMode</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.ZDistanceBlur.FocusMode.html">ZDistanceBlur.FocusMode</a></dt>
       <dd></dd>
     </dl>
 
