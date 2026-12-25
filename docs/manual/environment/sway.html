@@ -105,9 +105,22 @@
 <li>Import the sprite with <strong>Mesh Type = Tight</strong>, and put its <strong>pivot</strong> where it is held (the base of a branch or bush).</li>
 <li>Paint a grayscale <strong>Sway Mask</strong> that matches the sprite: black stays still, white moves most.</li>
 <li><a href="prepare-sprite.html#subdivide-mesh">Subdivide the sprite's mesh</a> so it has enough vertices to bend: in the Sprite Editor choose <strong>RuinationSchool / Subdivide Mesh</strong>. The default <strong>Cell Size %</strong> is 10; raise it if the sprite needs fewer vertices.</li>
-<li>Select the sprite or scene object, open <strong>Tools → RuinationSchool → Sway Tools → Sway</strong> and click <strong>Add Sway</strong>. It creates one material per sprite, or reuses the one made before, and gives it to the selected SpriteRenderers. Undo restores the old material. Selecting only a Sprite asset creates the material without changing the scene.</li>
-<li>Assign the Sway Mask on the material, open the <strong>Sway</strong> preview in the Scene view and adjust the movement, in the same window or in the material's Inspector.</li>
+<li>Open <strong>Tools → RuinationSchool → Sway Tools → Sway</strong> and follow the three steps below.</li>
 </ol>
+<h3 id="the-sway-tab">The Sway tab</h3>
+<ol>
+<li><strong>Select</strong> a plant in the scene, or a Sprite in the Project.</li>
+<li><strong>Apply</strong> with <strong>Use Sway Material</strong>. It creates one sway material per sprite, or reuses the one made before, and gives it to the selected SpriteRenderers. Undo restores the old material. Selecting only a Sprite asset creates the material without changing the scene.</li>
+<li><strong>Adjust</strong> the material of what is selected: <strong>Sway Amount</strong>, <strong>Speed</strong>, <strong>Up/Down Stretch</strong> and <strong>Sway Mask</strong>. Hit response, emission and the other settings are under <strong>More settings</strong>. <strong>See All</strong> lists every sway material, so you can edit one without selecting its plant.</li>
+</ol>
+<h2 id="sway-sprite-manager">Sway Sprite Manager</h2>
+<p>One <strong>Sway Sprite Manager</strong> per scene tells each sprite's shader which GameObject layer and Sorting Layer it is on. Plants sway without it, but <strong>forces cannot be filtered by layer without it</strong>: a Sorting Layer filter reaches nothing.</p>
+<ul>
+<li>It is added for you when you use <strong>Use Sway Material</strong> on scene objects, or create an Impact Emitter, Wind Area or Movement Wind Emitter from the tool.</li>
+<li>Check, add or enable it in <strong>Sway Tools → Setup</strong>. Click its icon in the Scene view to select it.</li>
+<li>If a force runs while the manager is missing, disabled or its GameObject is inactive, the Scene view shows a notice and the Console logs a warning. The Inspectors of the force components warn too, with a button to fix it.</li>
+<li>A GameObject that holds only the manager stays at the origin.</li>
+</ul>
 <h2 id="materials-hold-the-settings">Materials hold the settings</h2>
 <p>All sway and hit response settings are stored in the material. Plants that should move differently use different materials.</p>
 <table>
@@ -143,8 +156,8 @@
 </table>
 <p><strong>Set Default</strong> restores these values.</p>
 <ul>
-<li><strong>One sprite, two behaviours:</strong> duplicate the material (<strong>Ctrl+D</strong>), change the copy, select the SpriteRenderers, choose the copy in Sway Tools and click <strong>Apply to Selection</strong>.</li>
-<li><strong>Copy settings:</strong> use <strong>Copy Settings From → Copy Material Settings</strong>. The destination keeps its own textures.</li>
+<li><strong>One sprite, two behaviours:</strong> duplicate the material (<strong>Ctrl+D</strong>), change the copy, select the SpriteRenderers, drop the copy into the <strong>Material</strong> field of step 3 and click <strong>Use … on selected renderer(s)</strong>.</li>
+<li><strong>Copy settings:</strong> under <strong>More settings</strong>, use <strong>Copy Settings From → Copy Material Settings</strong>. The destination keeps its own textures.</li>
 <li>Editing a material changes every sprite that uses it. The window shows how many there are in the loaded scenes. Different materials cannot be batched together, so split them only when they really need different values.</li>
 </ul>
 <h2 id="upgrading-from-presets">Upgrading from presets</h2>
@@ -177,6 +190,35 @@
 </tbody>
 </table>
 <p>Each one can affect chosen Sorting Layers, GameObject layers, or every swaying sprite. Add them from <strong>Sway Tools → Add-ons</strong>.</p>
+<p>On your own components, <strong>Affect By</strong> starts at <strong>GameObject Layer</strong>, which reaches every Sorting Layer. To hit only some Sorting Layers, set <strong>Affect By</strong> to <strong>Sorting Layer</strong> and pick them.</p>
+<h2 id="try-it-the-impact-sample">Try it: the impact sample</h2>
+<p>Open <code>Sway/Samples/ImpactDemo/SwayImpactDemo.unity</code> in the package and press <strong>Play</strong>. It needs Sorting Layers named <strong>Far</strong> and <strong>Front</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse</td>
+<td>A rim light follows the pointer</td>
+</tr>
+<tr>
+<td>Left click / Space</td>
+<td>An impact at the pointer / at the walker</td>
+</tr>
+<tr>
+<td>A, D or arrows</td>
+<td>Walk, leaving movement wind</td>
+</tr>
+<tr>
+<td>1 / 2 / 3</td>
+<td>Forces reach both layers / Front only / Far only</td>
+</tr>
+</tbody>
+</table>
 <h2 id="also-included">Also included</h2>
 <ul>
 <li>Shaders with and without depth fog.</li>
