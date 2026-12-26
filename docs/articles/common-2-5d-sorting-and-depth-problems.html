@@ -91,10 +91,10 @@
 
 <p><em>Stop numbering sprites one by one.</em></p>
 <p>The most tedious part of a 2.5D scene is often deciding what draws in front of what. Set it by hand and every new rock or bush needs a number, and every change can upset its neighbours. Letting depth decide the order removes much of that work: place an object nearer or farther, and the order follows.</p>
-<p><img src="../manual/images/depth-3d.gif" alt="A 2.5D test scene seen through a perspective camera that moves in and out, then up and down">
-<em>Perspective camera: near and far objects shift at different rates. Placeholder art in a test scene.</em></p>
-<p><img src="../manual/images/depth-2d.gif" alt="The same scene seen through an orthographic camera that zooms in and out, then moves up and down">
-<em>Orthographic camera: the scene reads as flat 2D, so depth cannot be judged by eye.</em></p>
+<p><img src="../manual/images/depth-3d.gif" alt="A crate moving back behind a post, then up and down, seen through a perspective camera">
+<em>Perspective camera, held still. The crate moves back in Z, shrinks and passes behind the post with no sorting number changed, then moves up and down. Placeholder art in a test scene.</em></p>
+<p><img src="../manual/images/depth-2d.gif" alt="The same crate movement seen through an orthographic camera">
+<em>Orthographic camera, the same movement. The crate keeps its size, and depth alone puts it behind the post.</em></p>
 <h2 id="why-does-hand-sorting-sprites-take-so-long">Why does hand-sorting sprites take so long?</h2>
 <p>Sorting numbers describe one object in relation to others. Insert a new object between two neighbours with consecutive numbers and you have to renumber. Move a character behind a crate on one side of the level and in front of it on another, and a single fixed number is not enough. The cost grows with every sprite added.</p>
 <h2 id="how-does-25d-placement-reduce-the-work">How does 2.5D Placement reduce the work?</h2>
