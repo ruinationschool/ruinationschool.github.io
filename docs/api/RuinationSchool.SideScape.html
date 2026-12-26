@@ -333,7 +333,17 @@ component stops new footprints but existing ones remain until their recovery end
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.PlanarZReflection.html">PlanarZReflection</a></dt>
+      <dt><a class="xref" href="RuinationSchool.SideScape.ReactionOpacityPulse.html">ReactionOpacityPulse</a></dt>
+      <dd><p>Concept: show a looping effect (for example a Flowify wind sheet) only while a force acts on it.
+Flow: Play / PlayForWorldRadius -&gt; _ReactionOpacity fades in, holds, fades out through a MaterialPropertyBlock -&gt;
+the previous value, scale and visibility come back. The shader multiplies it with the authored alpha and with the
+player occlusion fade, so material, _Color and SpriteRenderer.color are never touched and the flow keeps animating.
+Drive is the sustained form for wind: the caller sets the level every tick and ends it with Stop.
+Also previews in Edit Mode. Does not move the object; make it a child of whatever it should follow.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Reflection2D.html">Reflection2D</a></dt>
       <dd><p>Two surface layouts: a flat plane in XZ (normal +Y, mirrored across itself), or an upright surface such as a
 SpriteRenderer facing a side-view camera, which mirrors across its top edge and draws its own sprite underneath.
 Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture,
@@ -344,13 +354,18 @@ synchronously with inverted culling -&gt; provide the matching texture and proje
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.ReactionOpacityPulse.html">ReactionOpacityPulse</a></dt>
-      <dd><p>Concept: show a looping effect (for example a Flowify wind sheet) only while a force acts on it.
-Flow: Play / PlayForWorldRadius -&gt; _ReactionOpacity fades in, holds, fades out through a MaterialPropertyBlock -&gt;
-the previous value, scale and visibility come back. The shader multiplies it with the authored alpha and with the
-player occlusion fade, so material, _Color and SpriteRenderer.color are never touched and the flow keeps animating.
-Drive is the sustained form for wind: the caller sets the level every tick and ends it with Stop.
-Also previews in Edit Mode. Does not move the object; make it a child of whatever it should follow.</p>
+      <dt><a class="xref" href="RuinationSchool.SideScape.Reflection2DMirror.html">Reflection2DMirror</a></dt>
+      <dd><p>Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture;
+a water-shaped sprite samples that image below its horizontal surface line.
+Flow: before the source camera or the Scene View renders, if the water is in view -&gt; mirror that camera across water Y -&gt;
+clip what is below the line -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay. Works in Edit Mode.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Reflection2DRippleSource.html">Reflection2DRippleSource</a></dt>
+      <dd><p>Concept: ripples from any object, in 2D Reflection, 2D Reflection Mirror and Water 2.5D.
+Flow: put it on a character or prop -&gt; it leaves a ripple every Step Distance moved (and every Interval, if set)
+-&gt; only water and reflections within Reach of it show it. In Edit Mode reflections preview it; Water 2.5D moves in Play Mode only, like a body with a collider. Emit() makes one on demand, for UnityEvents and animation events.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -689,16 +704,16 @@ Runs in Play Mode, and in Edit Mode while Simulate Water in Scene View is on.</l
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.WaterReflection.html">WaterReflection</a></dt>
-      <dd><p>Concept: a mirrored auxiliary camera renders only chosen GameObject Layers into a low-resolution texture;
-a water-shaped sprite samples that image below its horizontal surface line.
-Flow: before the source camera or the Scene View renders, if the water is in view -&gt; mirror that camera across water Y -&gt;
-clip what is below the line -&gt; render selected GameObject Layers to a RT -&gt; draw a child overlay. Works in Edit Mode.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceBody.html">WaterSurfaceBody</a></dt>
-      <dd></dd>
+      <dd><p>Core concept: side-view water. The surface is a row of damped springs; the mesh top edge follows them,
+and an auxiliary camera mirrored across the waterline supplies the reflection sampled by the water shader.
+Flow: Collider2D bodies crossing the surface and external AddForce/AddBlast/wind push fixed-step springs -&gt;
+rebuild vertex heights each frame -&gt; at the start of each render context, render the mirrored view of every viewing
+camera into its own RenderTexture -&gt; each camera binds its texture as it begins rendering. Drawing itself is done by
+WaterSurfaceFeature: the water goes in before the sprites with its depth, so every sprite is cut at the waves.
+Only Collider2D with a Rigidbody2D raise trigger events. Keep the object unrotated and unit-scaled.
+This is visual only: no buoyancy, damage or gameplay water state.</p>
+</dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.WaterSurfaceFeature.html">WaterSurfaceFeature</a></dt>
@@ -873,6 +888,11 @@ Enums
       <dd><p>Concept: an oriented 3D collider describes a scene-owned visual modifier, not physics events.
 Flow: register while enabled; shared binder filters scene/sorting layer and supplies fragments
 with the inverse box transform and inward world-unit falloff. Source materials stay untouched.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.Reflection2DMirror.Side.html">Reflection2DMirror.Side</a></dt>
+      <dd><p>The side of the mirror line whose picture is reflected onto the other side.</p>
 </dd>
     </dl>
     <dl class="jumplist">

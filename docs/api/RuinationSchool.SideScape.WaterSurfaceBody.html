@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class WaterSurfaceBody | Ruination School Docs ">
       
-      
+      <meta name="description" content="Core concept: side-view water. The surface is a row of damped springs; the mesh top edge follows them, and an auxiliary camera mirrored across the waterline supplies the reflection sampled by the water shader. Flow: Collider2D bodies crossing the surface and external AddForce/AddBlast/wind push fixed-step springs -&amp;gt; rebuild vertex heights each frame -&amp;gt; at the start of each render context, render the mirrored view of every viewing camera into its own RenderTexture -&amp;gt; each camera binds its texture as it begins rendering. Drawing itself is done by WaterSurfaceFeature: the water goes in before the sprites with its depth, so every sprite is cut at the waves. Only Collider2D with a Rigidbody2D raise trigger events. Keep the object unrotated and unit-scaled. This is visual only: no buoyancy, damage or gameplay water state.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -97,7 +97,15 @@ Class WaterSurfaceBody
   
   </div>
 
-  <div class="markdown summary"></div>
+  <div class="markdown summary"><p>Core concept: side-view water. The surface is a row of damped springs; the mesh top edge follows them,
+and an auxiliary camera mirrored across the waterline supplies the reflection sampled by the water shader.
+Flow: Collider2D bodies crossing the surface and external AddForce/AddBlast/wind push fixed-step springs -&gt;
+rebuild vertex heights each frame -&gt; at the start of each render context, render the mirrored view of every viewing
+camera into its own RenderTexture -&gt; each camera binds its texture as it begins rendering. Drawing itself is done by
+WaterSurfaceFeature: the water goes in before the sprites with its depth, so every sprite is cut at the waves.
+Only Collider2D with a Rigidbody2D raise trigger events. Keep the object unrotated and unit-scaled.
+This is visual only: no buoyancy, damage or gameplay water state.</p>
+</div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">

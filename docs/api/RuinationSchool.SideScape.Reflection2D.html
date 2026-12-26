@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class PlanarZReflection | Ruination School Docs </title>
+      <title>Class Reflection2D | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class PlanarZReflection | Ruination School Docs ">
+      <meta name="title" content="Class Reflection2D | Ruination School Docs ">
       
       <meta name="description" content="Two surface layouts: a flat plane in XZ (normal +Y, mirrored across itself), or an upright surface such as a SpriteRenderer facing a side-view camera, which mirrors across its top edge and draws its own sprite underneath. Core concept: reflect the source camera across this surface plane, render the mirrored view to a reduced RenderTexture, then project that texture onto the surface in world space. The water surface is horizontal in XZ with its normal facing +Y; reflecting across it flips world Y while preserving world X and Z. Flow: before each Game/Scene View camera -&amp;gt; reflect that camera and clip at the plane -&amp;gt; render selected Layers synchronously with inverted culling -&amp;gt; provide the matching texture and projection through a MaterialPropertyBlock.">
       <link rel="icon" href="../logo.png">
@@ -84,12 +84,12 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="RuinationSchool.SideScape.PlanarZReflection">
+        <article data-uid="RuinationSchool.SideScape.Reflection2D">
 
 
 
-  <h1 id="RuinationSchool_SideScape_PlanarZReflection" data-uid="RuinationSchool.SideScape.PlanarZReflection" class="text-break">
-Class PlanarZReflection  
+  <h1 id="RuinationSchool_SideScape_Reflection2D" data-uid="RuinationSchool.SideScape.Reflection2D" class="text-break">
+Class Reflection2D  
   </h1>
 
   <div class="facts text-secondary">
@@ -110,8 +110,8 @@ synchronously with inverted culling -&gt; provide the matching texture and proje
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[ExecuteAlways]
 [DisallowMultipleComponent]
-[AddComponentMenu(&quot;RuinationSchool/SideScape/Planar Z Reflection&quot;)]
-public sealed class PlanarZReflection : MonoBehaviour</code></pre>
+[AddComponentMenu(&quot;RuinationSchool/SideScape/2D Reflection&quot;)]
+public sealed class Reflection2D : MonoBehaviour</code></pre>
   </div>
 
 
@@ -125,7 +125,7 @@ public sealed class PlanarZReflection : MonoBehaviour</code></pre>
       <div><span class="xref">Component</span></div>
       <div><span class="xref">Behaviour</span></div>
       <div><span class="xref">MonoBehaviour</span></div>
-      <div><span class="xref">PlanarZReflection</span></div>
+      <div><span class="xref">Reflection2D</span></div>
     </dd>
   </dl>
 

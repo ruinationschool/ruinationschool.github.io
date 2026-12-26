@@ -93,8 +93,8 @@
 <thead>
 <tr>
 <th></th>
-<th>2DReflection</th>
-<th>Planar Z Reflection</th>
+<th>2D Reflection Mirror</th>
+<th>2D Reflection</th>
 </tr>
 </thead>
 <tbody>
@@ -120,12 +120,12 @@
 </tr>
 </tbody>
 </table>
-<h2 id="2dreflection">2DReflection</h2>
+<h2 id="2d-reflection-mirror">2D Reflection Mirror</h2>
 <ol>
-<li>Select your water sprite and press <strong>Add 2DReflection to Selected Sprite</strong> in the SideScape window, or use <strong>Add Component → RuinationSchool → SideScape → 2DReflection</strong>. The sprite needs a material.</li>
+<li>Select your water sprite and press <strong>Add Mirror Reflection to Selected Sprite</strong> in the SideScape window, or use <strong>Add Component → RuinationSchool → SideScape → 2D Reflection Mirror</strong>. The sprite needs a material.</li>
 <li>Make sure the scene has a camera tagged Main Camera, or assign <strong>Source Camera</strong>.</li>
 <li>Choose the GameObject Layers to reflect in <strong>Reflection Culling Mask</strong>.</li>
-<li>Adjust <strong>Surface Local Y</strong> until the waterline matches the water you see. The Scene View shows the result without pressing Play.</li>
+<li>Adjust <strong>Surface Offset</strong> until the waterline matches the water you see. The Scene View shows the result without pressing Play.</li>
 </ol>
 <table>
 <thead>
@@ -162,9 +162,9 @@
 </tbody>
 </table>
 <p>It supports a horizontal waterline only, with no refraction.</p>
-<h2 id="planar-z-reflection">Planar Z Reflection</h2>
+<h2 id="2d-reflection">2D Reflection</h2>
 <ol>
-<li>Press <strong>Add Planar Z Reflection to Scene</strong> in the SideScape window, or drag <code>PlanarZReflection_Prototype.prefab</code> from <code>WaterReflection/PlanarZ/Samples</code> into the scene.</li>
+<li>Press <strong>Add Blur Reflection to Scene</strong> in the SideScape window, or drag <code>Reflection2D_Blur.prefab</code> from <code>2D Reflection/Samples</code> into the scene.</li>
 <li>Move and scale it to cover the water. For a <strong>side-view camera</strong> keep it standing as it is: it mirrors what is above its top edge and shows its own water sprite. For a <strong>tilted camera</strong> looking down, set Rotation X to -90 to lay it flat.</li>
 <li>Choose the layers to reflect in <strong>Reflection Culling Mask</strong>. Leave the water's own layer out.</li>
 </ol>
@@ -211,6 +211,37 @@
 <li><strong>Avoid:</strong> Many reflections on screen. Each visible one renders the scene again; off-screen ones are skipped.</li>
 <li>Layers are GameObject Layers, not Sorting Layers.</li>
 </ul>
+<h2 id="ripple-source">Ripple Source</h2>
+<p>Add <strong>2D Reflection Ripple Source</strong> (<strong>Add Component → RuinationSchool → SideScape</strong>) to a character or prop. It makes ripples in nearby reflections and Water Surfaces as the object moves. With <strong>Preview In Scene View</strong> on, drag it in Edit Mode to see them. Water Surfaces react in Play Mode only, the same way they do to a moving body with a collider; a character that already has one does not need this for them.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offset</td>
+<td>Moves the ripple center, for example down to the feet</td>
+</tr>
+<tr>
+<td>Reach, Strength</td>
+<td>How far from the water it still shows, and how strong it is</td>
+</tr>
+<tr>
+<td>Step Distance</td>
+<td>Distance moved between ripples; 0 switches this off</td>
+</tr>
+<tr>
+<td>Interval</td>
+<td>Seconds between ripples while standing still; 0 is off</td>
+</tr>
+</tbody>
+</table>
+<p>Call <code>Emit()</code> from a UnityEvent or animation event for a single ripple. <strong>Ripple Strength</strong> on the reflection must be above 0.</p>
+<h2 id="mirror-side">Mirror side</h2>
+<p><strong>Reflect Side</strong> on 2D Reflection Mirror picks which side of the mirror line is reflected: <strong>Top</strong> (default, like water), <strong>Bottom</strong>, <strong>Left</strong> or <strong>Right</strong>. The reflection shows on the other side of the line, so the sprite has to cover it. Changing the side moves <strong>Surface Offset</strong> to that edge of the sprite; adjust it afterwards if needed.</p>
 
 </article>
 

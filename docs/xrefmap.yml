@@ -2861,12 +2861,6 @@ references:
   commentId: F:RuinationSchool.SideScape.MovementWindTrailBuffer.isDebug
   fullName: RuinationSchool.SideScape.MovementWindTrailBuffer.isDebug
   nameWithType: MovementWindTrailBuffer.isDebug
-- uid: RuinationSchool.SideScape.PlanarZReflection
-  name: PlanarZReflection
-  href: api/RuinationSchool.SideScape.PlanarZReflection.html
-  commentId: T:RuinationSchool.SideScape.PlanarZReflection
-  fullName: RuinationSchool.SideScape.PlanarZReflection
-  nameWithType: PlanarZReflection
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse
   name: ReactionOpacityPulse
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html
@@ -3071,6 +3065,67 @@ references:
   commentId: F:RuinationSchool.SideScape.ReactionOpacityPulse.widthPerRadius
   fullName: RuinationSchool.SideScape.ReactionOpacityPulse.widthPerRadius
   nameWithType: ReactionOpacityPulse.widthPerRadius
+- uid: RuinationSchool.SideScape.Reflection2D
+  name: Reflection2D
+  href: api/RuinationSchool.SideScape.Reflection2D.html
+  commentId: T:RuinationSchool.SideScape.Reflection2D
+  fullName: RuinationSchool.SideScape.Reflection2D
+  nameWithType: Reflection2D
+- uid: RuinationSchool.SideScape.Reflection2DMirror
+  name: Reflection2DMirror
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.html
+  commentId: T:RuinationSchool.SideScape.Reflection2DMirror
+  fullName: RuinationSchool.SideScape.Reflection2DMirror
+  nameWithType: Reflection2DMirror
+- uid: RuinationSchool.SideScape.Reflection2DMirror.Side
+  name: Reflection2DMirror.Side
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.Side.html
+  commentId: T:RuinationSchool.SideScape.Reflection2DMirror.Side
+  fullName: RuinationSchool.SideScape.Reflection2DMirror.Side
+  nameWithType: Reflection2DMirror.Side
+- uid: RuinationSchool.SideScape.Reflection2DMirror.Side.Bottom
+  name: Bottom
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.Side.html#RuinationSchool_SideScape_Reflection2DMirror_Side_Bottom
+  commentId: F:RuinationSchool.SideScape.Reflection2DMirror.Side.Bottom
+  fullName: RuinationSchool.SideScape.Reflection2DMirror.Side.Bottom
+  nameWithType: Reflection2DMirror.Side.Bottom
+- uid: RuinationSchool.SideScape.Reflection2DMirror.Side.Left
+  name: Left
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.Side.html#RuinationSchool_SideScape_Reflection2DMirror_Side_Left
+  commentId: F:RuinationSchool.SideScape.Reflection2DMirror.Side.Left
+  fullName: RuinationSchool.SideScape.Reflection2DMirror.Side.Left
+  nameWithType: Reflection2DMirror.Side.Left
+- uid: RuinationSchool.SideScape.Reflection2DMirror.Side.Right
+  name: Right
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.Side.html#RuinationSchool_SideScape_Reflection2DMirror_Side_Right
+  commentId: F:RuinationSchool.SideScape.Reflection2DMirror.Side.Right
+  fullName: RuinationSchool.SideScape.Reflection2DMirror.Side.Right
+  nameWithType: Reflection2DMirror.Side.Right
+- uid: RuinationSchool.SideScape.Reflection2DMirror.Side.Top
+  name: Top
+  href: api/RuinationSchool.SideScape.Reflection2DMirror.Side.html#RuinationSchool_SideScape_Reflection2DMirror_Side_Top
+  commentId: F:RuinationSchool.SideScape.Reflection2DMirror.Side.Top
+  fullName: RuinationSchool.SideScape.Reflection2DMirror.Side.Top
+  nameWithType: Reflection2DMirror.Side.Top
+- uid: RuinationSchool.SideScape.Reflection2DRippleSource
+  name: Reflection2DRippleSource
+  href: api/RuinationSchool.SideScape.Reflection2DRippleSource.html
+  commentId: T:RuinationSchool.SideScape.Reflection2DRippleSource
+  fullName: RuinationSchool.SideScape.Reflection2DRippleSource
+  nameWithType: Reflection2DRippleSource
+- uid: RuinationSchool.SideScape.Reflection2DRippleSource.Emit
+  name: Emit()
+  href: api/RuinationSchool.SideScape.Reflection2DRippleSource.html#RuinationSchool_SideScape_Reflection2DRippleSource_Emit
+  commentId: M:RuinationSchool.SideScape.Reflection2DRippleSource.Emit
+  fullName: RuinationSchool.SideScape.Reflection2DRippleSource.Emit()
+  nameWithType: Reflection2DRippleSource.Emit()
+- uid: RuinationSchool.SideScape.Reflection2DRippleSource.Emit*
+  name: Emit
+  href: api/RuinationSchool.SideScape.Reflection2DRippleSource.html#RuinationSchool_SideScape_Reflection2DRippleSource_Emit_
+  commentId: Overload:RuinationSchool.SideScape.Reflection2DRippleSource.Emit
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.Reflection2DRippleSource.Emit
+  nameWithType: Reflection2DRippleSource.Emit
 - uid: RuinationSchool.SideScape.SceneDepthFog
   name: SceneDepthFog
   href: api/RuinationSchool.SideScape.SceneDepthFog.html
@@ -6882,12 +6937,6 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.WaterLoopEmitter.Splash
   nameWithType: WaterLoopEmitter.Splash
-- uid: RuinationSchool.SideScape.WaterReflection
-  name: WaterReflection
-  href: api/RuinationSchool.SideScape.WaterReflection.html
-  commentId: T:RuinationSchool.SideScape.WaterReflection
-  fullName: RuinationSchool.SideScape.WaterReflection
-  nameWithType: WaterReflection
 - uid: RuinationSchool.SideScape.WaterSurfaceBody
   name: WaterSurfaceBody
   href: api/RuinationSchool.SideScape.WaterSurfaceBody.html

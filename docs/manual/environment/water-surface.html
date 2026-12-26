@@ -193,7 +193,7 @@
 </tr>
 <tr>
 <td><img src="../images/icon-reflection.png" width="28" height="28" alt=""></td>
-<td>Water Reflection, Planar Z Reflection</td>
+<td>Water Reflection, 2D Reflection</td>
 <td>Separate reflection prototypes</td>
 </tr>
 </tbody>
@@ -274,7 +274,7 @@
 </table>
 <p><strong>Ripple rings</strong> spread across the surface when something falls in or moves through the water, and bend the reflection. You can add one from code with <code>WaterSurfaceBody.AddRipple(position, strength)</code>. Up to 16 rings are shared by all water. Turn on <strong>Directional Wake</strong> for moving objects to leave rings behind them.</p>
 <h2 id="things-under-the-water">Things under the water</h2>
-<p>Sprites, Flowify sprites, particles, 3D TextMeshPro and meshes are cut at the wavy waterline without special materials. The sunken part is shown bent and tinted.</p>
+<p>Sprites, Flowify sprites, particles, 3D TextMeshPro and meshes are cut at the wavy waterline without special materials. The sunken part is shown bent and tinted. A Mesh Renderer that shows both sides of its faces should use the <code>RuinationSchool/Environment/Mesh Transparent Lit</code> shader.</p>
 <table>
 <thead>
 <tr>
@@ -307,6 +307,135 @@
 </table>
 <p>To keep fire, smoke or other effects from showing below the surface, use <strong>Add-ons → Hide under water</strong>. Their reflection is still complete.</p>
 <p>Sunken things receive Global, Point, Spot, Freeform and Sprite Lights from the first blend style. Shadows, normal map detail and Point Light cookies are not included. Shaders with <code>ZTest Always</code> are not hidden by the water.</p>
+<h3 id="what-works-in-the-water">What works in the water</h3>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Works with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprites and particles</td>
+<td>Shaders that keep their picture in <code>_MainTex</code> or <code>_BaseMap</code>. Particles are reflected with any Render Face</td>
+</tr>
+<tr>
+<td>Flowify and Flipbook Distort</td>
+<td>Sprite Renderer and Mesh Renderer. On a Mesh Renderer, set the texture and color in the material</td>
+</tr>
+<tr>
+<td>Solid meshes</td>
+<td>URP Lit, Unlit and 2D Mesh Lit</td>
+</tr>
+<tr>
+<td>Meshes with holes in the texture</td>
+<td>URP 2D Mesh Lit, or <code>Mesh Transparent Lit</code></td>
+</tr>
+<tr>
+<td>Meshes that show both sides</td>
+<td>URP Unlit with <strong>Render Face</strong> set to Both, or <code>Mesh Transparent Lit</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Wide, soft edges of fire and smoke can show a straight line at the water level when another sprite is behind them.</p>
+</div>
+<p>In the sample scene <code>WaterInteraction_Showcase</code>, press Play and use <strong>Back</strong> and <strong>Next</strong> (or B and N) to compare these side by side.</p>
+<h3 id="your-own-shaders">Your own shaders</h3>
+<p>The water needs two things that agree at every pixel: the picture of an object, drawn with your shader, and how far under the water it is. If your shader does not report that distance, the water measures it with a general shader that reads the alpha of <code>_MainTex</code> or <code>_BaseMap</code> and takes a mesh to show only its front faces.</p>
+<p>That is right for sprites and for meshes with the usual <code>Cull Back</code>. It is wrong for:</p>
+<ul>
+<li><strong>A mesh shader with <code>Cull Off</code> or <code>Cull Front</code>.</strong> The water does not measure the back faces you draw. Where the picture and the distance disagree, a bright line or a missing water color can show.</li>
+<li><strong>A shader that moves or draws its own shape.</strong> The water measures the texture before it moved, which leaves a pale rim.</li>
+</ul>
+<p><code>Mesh Transparent Lit</code> avoids this by reporting its own shape. Your shader can do the same:</p>
+<ol>
+<li>Add the property <code>[HideInInspector] _WaterCustomDistance (&quot;Water Custom Distance&quot;, Float) = 1</code>.</li>
+<li>Add a second pass with the same vertex code, the same <code>Cull</code> and the same <code>clip</code> as the visible one:</li>
+</ol>
+<pre><code class="lang-hlsl">Pass
+{
+    Tags { &quot;LightMode&quot; = &quot;WaterUnderDistance&quot; }
+    HLSLPROGRAM
+    #pragma vertex Vert
+    #pragma fragment Frag
+    #include &quot;Packages/com.ruinationschool.sidescape/WaterSurface/Shaders/WaterUnderDistance.hlsl&quot;
+    float4 Frag(Varyings input) : SV_Target
+    {
+        return WaterUnderDistance(input.positionCS, Shape(input).a); // Shape: the function your visible pass uses
+    }
+    ENDHLSL
+}
+</code></pre>
+<p>Do not set <code>Blend</code>, <code>ZWrite</code> or <code>ZTest</code> in that pass; the water sets them. Shader Graph cannot add a pass, so write such a shader in HLSL.</p>
+<p>This is a complete unlit shader you can copy. Both passes share <code>Cull</code>, <code>Vert</code> and <code>Shape</code>, so they cannot disagree:</p>
+<pre><code class="lang-hlsl">Shader &quot;MyGame/Water Ready Mesh&quot;
+{
+    Properties
+    {
+        _MainTex (&quot;Texture&quot;, 2D) = &quot;white&quot; {}
+        [Enum(Both, 0, Front, 2)] _Cull (&quot;Render Face&quot;, Float) = 2
+        [HideInInspector] _WaterCustomDistance (&quot;Water Custom Distance&quot;, Float) = 1
+    }
+    SubShader
+    {
+        Tags { &quot;Queue&quot;=&quot;Transparent&quot; &quot;RenderType&quot;=&quot;Transparent&quot; &quot;RenderPipeline&quot;=&quot;UniversalPipeline&quot; }
+        Cull [_Cull] // for every pass below, the water's too
+
+        HLSLINCLUDE
+        #include &quot;Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl&quot;
+        TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+        CBUFFER_START(UnityPerMaterial)
+            float4 _MainTex_ST;
+            float _Cull, _WaterCustomDistance;
+        CBUFFER_END
+        struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; };
+        struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+
+        // Move vertices here: both passes use it.
+        Varyings Vert(Attributes input)
+        {
+            Varyings output;
+            output.positionCS = TransformObjectToHClip(input.positionOS);
+            output.uv = TRANSFORM_TEX(input.uv, _MainTex);
+            return output;
+        }
+        // Decide the shape here: both passes use it.
+        half4 Shape(Varyings input)
+        {
+            half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+            clip(color.a - 0.1);
+            return color;
+        }
+        ENDHLSL
+
+        Pass // what the player sees
+        {
+            Tags { &quot;LightMode&quot;=&quot;Universal2D&quot; }
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+            ZWrite On
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            half4 Frag(Varyings input) : SV_Target { return Shape(input); }
+            ENDHLSL
+        }
+
+        Pass // what the water measures
+        {
+            Tags { &quot;LightMode&quot;=&quot;WaterUnderDistance&quot; }
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include &quot;Packages/com.ruinationschool.sidescape/WaterSurface/Shaders/WaterUnderDistance.hlsl&quot;
+            float4 Frag(Varyings input) : SV_Target { return WaterUnderDistance(input.positionCS, Shape(input).a); }
+            ENDHLSL
+        }
+    }
+}
+</code></pre>
 <h2 id="make-waves"><img src="../images/icon-loop.png" width="28" height="28" alt="" style="margin-right:10px">Make waves</h2>
 <p>Any non-trigger <code>Collider2D</code> with a <code>Rigidbody2D</code> disturbs the water by itself. <strong>Water Character Ripple</strong> changes how strong one object's effect is (0 means none).</p>
 <p><strong>Water Loop Emitter</strong> (<strong>Sources → Create Water Loop Emitter</strong>) makes waves for waterfalls, drips, boats and sinking objects:</p>
@@ -439,8 +568,8 @@ bool frozen = water.IsFrozen;
 <h2 id="other-reflection-components"><img src="../images/icon-reflection.png" width="28" height="28" alt="" style="margin-right:10px">Other reflection components</h2>
 <p>The toolkit also has two early prototypes that are separate from Water Surface Body. Test them in your own scene before relying on them.</p>
 <ul>
-<li><strong><a href="water-reflection.html#2dreflection">2DReflection</a></strong>: a mirrored overlay on a water sprite, along a horizontal waterline.</li>
-<li><strong><a href="water-reflection.html#planar-z-reflection">Planar Z Reflection</a></strong>: a reflection on a flat plane lying in XZ, with noise distortion and blur.</li>
+<li><strong><a href="water-reflection.html#2d-reflection-mirror">2D Reflection Mirror</a></strong>: a mirrored overlay on a water sprite, along a horizontal waterline.</li>
+<li><strong><a href="water-reflection.html#2d-reflection">2D Reflection</a></strong>: a reflection on a flat plane lying in XZ, with noise distortion and blur.</li>
 </ul>
 
 </article>

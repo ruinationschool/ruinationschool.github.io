@@ -123,6 +123,41 @@
 </table>
 <h2 id="color-settings">Color settings</h2>
 <p>Hue, saturation and lightness, plus <strong>Snow Amount</strong> and <strong>Snow Color</strong> to whiten a season or a zone. Areas blend inward from their faces, and higher priority is applied last.</p>
+<h2 id="dissolve-area">Dissolve Area</h2>
+<p>Breaks Sway and Depth Fog sprites up with noise inside a box or sphere. The Inspector is split into groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Area</td>
+<td><strong>Area Shape</strong> (Box or Sphere), its collider and <strong>Edge Falloff</strong></td>
+</tr>
+<tr>
+<td>Dissolve</td>
+<td><strong>Amount</strong> (how much is removed at full strength), <strong>Noise Size</strong>, <strong>Edge Softness</strong> of the holes</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Fade in, hold and fade out times</td>
+</tr>
+<tr>
+<td>Which Sprites</td>
+<td>Sorting Layer filter and <strong>Priority</strong></td>
+</tr>
+<tr>
+<td>Debug</td>
+<td><strong>Is Debug</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edge Falloff</strong> is a distance in world units, measured inward from the surface of the area. The effect is zero at the surface and reaches full strength that far inside; 0 gives a hard edge. A box also fades from its front and back faces, so give it enough depth on Z, or it never reaches full strength.</p>
+<p>In the Scene view the area has an eraser icon. Click it to select the area.</p>
+<p>The noise is fixed in world space, so a swaying or moving sprite slides through the pattern. A sprite uses at most eight dissolve areas.</p>
 <h2 id="fading-from-game-code">Fading from game code</h2>
 <p>Every area has <code>FadeIn()</code> and <code>FadeOut()</code>. Call them from a script or a UnityEvent; the fade takes the area's duration. You can preview it from the Inspector without entering Play Mode.</p>
 <h2 id="good-to-know">Good to know</h2>
