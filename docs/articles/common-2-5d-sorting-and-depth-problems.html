@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Common 2.5D Problems, Starting With Sprite Sorting | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Common 2.5D Problems, Starting With Sprite Sorting | Ruination School Docs ">
+      
+      <meta name="description" content="Why hand-sorting sprites eats time in 2.5D games, how depth-based sorting and 2.5D Placement reduce the work, and which other 2.5D problems a toolkit can and cannot solve.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/common-2-5d-sorting-and-depth-problems.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/common-2-5d-sorting-and-depth-problems.html", "headline": "Common 2.5D Problems, Starting With Sprite Sorting", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Why hand-sorting sprites eats time in 2.5D games, how depth-based sorting and 2.5D Placement reduce the work, and which other 2.5D problems a toolkit can and cannot solve.", "datePublished": "2026-12-26"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="common-25d-problems-starting-with-sprite-sorting">Common 2.5D Problems, Starting With Sprite Sorting</h1>
+
+<p><em>Stop numbering sprites one by one.</em></p>
+<p>The most tedious part of a 2.5D scene is often deciding what draws in front of what. Set it by hand and every new rock or bush needs a number, and every change can upset its neighbours. Letting depth decide the order removes much of that work: place an object nearer or farther, and the order follows.</p>
+<p><img src="../manual/images/depth-3d.gif" alt="A 2.5D test scene seen through a perspective camera that moves in and out, then up and down">
+<em>Perspective camera: near and far objects shift at different rates. Placeholder art in a test scene.</em></p>
+<p><img src="../manual/images/depth-2d.gif" alt="The same scene seen through an orthographic camera that zooms in and out, then moves up and down">
+<em>Orthographic camera: the scene reads as flat 2D, so depth cannot be judged by eye.</em></p>
+<h2 id="why-does-hand-sorting-sprites-take-so-long">Why does hand-sorting sprites take so long?</h2>
+<p>Sorting numbers describe one object in relation to others. Insert a new object between two neighbours with consecutive numbers and you have to renumber. Move a character behind a crate on one side of the level and in front of it on another, and a single fixed number is not enough. The cost grows with every sprite added.</p>
+<h2 id="how-does-25d-placement-reduce-the-work">How does 2.5D Placement reduce the work?</h2>
+<ul>
+<li><strong>Depth groups.</strong> Scenes are organised into Far, Default Decoration, Default Gameplay and Front, each drawn in a known order.</li>
+<li><strong>Sort Selection by Z and Auto Group.</strong> Select objects, or just move them, and they are filed into the right group by their depth. With <strong>Auto Sort Layer</strong> ticked, their Sorting Layer is set to match the group, so you do not assign it object by object.</li>
+<li><strong>Depth editing in the Scene View.</strong> Push a selection nearer or farther with a key and the mouse wheel, or spread a whole group apart by dragging one arrow.</li>
+<li><strong>Depth-based draw order.</strong> The full SideScape toolkit can also set the 2D Renderer so depth decides the order among sprites that share a Sorting Layer and Order in Layer. Height breaks ties.</li>
+</ul>
+<p>You still make decisions by hand in some cases. Sprites on different Sorting Layers or with different order numbers ignore depth, and large or oddly shaped sprites can need splitting. Test by walking the character past them.</p>
+<h2 id="which-other-25d-problems-does-it-help-with">Which other 2.5D problems does it help with?</h2>
+<p>These are problems developers describe in public discussions. They are individual experiences, not a survey of how common each one is.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What helps</th>
+<th>What is still yours to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.reddit.com/r/SoloDevelopment/comments/1vb73p4">Wrong front and back order</a></td>
+<td>Depth groups and depth-based order</td>
+<td>Sorting of special cases</td>
+</tr>
+<tr>
+<td><a href="https://www.reddit.com/r/SoloDevelopment/comments/1vb73p4">Camera angle and perspective</a></td>
+<td>A layered camera setup, depth tools and a camera drift preview</td>
+<td>Art drawn for one angle still needs redrawing for another</td>
+</tr>
+<tr>
+<td><a href="https://www.reddit.com/r/SoloDevelopment/comments/1vb73p4">Flat-looking light</a></td>
+<td>2D light presets, rim light maps and lit sway materials</td>
+<td>Sprite shadows</td>
+</tr>
+<tr>
+<td><a href="https://www.reddit.com/r/godot/comments/1tep6qr">Art that does not blend</a></td>
+<td>Depth fog, color areas and atmosphere to unify a scene</td>
+<td>Matching the drawing style itself</td>
+</tr>
+<tr>
+<td><a href="https://www.reddit.com/r/godot/comments/1quh1kl">Visual scope growing too large</a></td>
+<td>Blockout first, then decorate</td>
+<td>Deciding when to stop</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-does-it-not-solve">What does it not solve?</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/gamedev/comments/1i3hasn">Sorting across different heights</a>, such as jumping between floors, needs game logic of your own.</li>
+<li><a href="https://www.reddit.com/r/IndieDev/comments/1rlvof2">Characters that seem to float</a> need ground contact art, shadows and matching colliders.</li>
+<li><a href="https://www.reddit.com/r/Unity2D/comments/1x06xhh/am_i_setting_myself_up_for_pain_and_horror_by/">Uneven pixel art</a> under a perspective camera is not corrected. Test with a pixel grid early.</li>
+</ul>
+<h2 id="where-to-get-it">Where to get it</h2>
+<p>2.5D Placement and SideScape are both coming soon to the Unity Asset Store. The <a href="../manual/placement-guide.html">Placement Guide</a> shows the placement workflow today.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

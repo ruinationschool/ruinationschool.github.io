@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How to Add 2D Sun Rays in Unity URP | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How to Add 2D Sun Rays in Unity URP | Ruination School Docs ">
+      
+      <meta name="description" content="Fix common 2D god ray problems in Unity URP, from invisible shafts and light passing through sprites to banding, washed-out colour and cost.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/add-2d-sun-rays-in-unity.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/add-2d-sun-rays-in-unity.html", "headline": "How to Add 2D Sun Rays in Unity URP", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Fix common 2D god ray problems in Unity URP, from invisible shafts and light passing through sprites to banding, washed-out colour and cost.", "datePublished": "2026-12-26"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-to-add-2d-sun-rays-in-unity-urp">How to Add 2D Sun Rays in Unity URP</h1>
+
+<p><em>Choose the right kind of ray first, then fix what looks wrong.</em></p>
+<p>2D sun rays in Unity are usually made one of three ways: painted shaft sprites, the volumetric option on a Light 2D, or a screen-space effect that stretches light outward from a source. Most trouble comes from expecting one of them to behave like another. None of the three is a physical simulation of light in air.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Good for</th>
+<th>Weak at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Painted shaft sprites</td>
+<td>Full art control, very predictable</td>
+<td>Does not react when something moves in front</td>
+</tr>
+<tr>
+<td>Volumetric Light 2D</td>
+<td>Soft cones that belong to your lighting, with 2D shadows</td>
+<td>Shaped by the light, not by leaves in a picture</td>
+</tr>
+<tr>
+<td>Screen-space sun rays</td>
+<td>Shafts shaped by a sprite, such as a window or a gap in leaves</td>
+<td>Only knows what the effect can capture on screen; costs GPU time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-cant-i-see-any-rays-in-my-2d-scene">Why can't I see any rays in my 2D scene?</h2>
+<p>A normal Light 2D brightens sprites. It does not automatically draw light in the empty space between them. Turn on the light's volumetric setting and raise its intensity above zero. Unity's own naming for it has changed between versions, so check the manual for yours. <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/urp/2d-light-properties-explained.html">Unity Manual: Light 2D component reference</a></p>
+<p>With a screen-space effect, check the basics in this order: the renderer feature is installed on the Renderer Data your camera really uses, the camera draws the source's layer, the source sprite is not fully transparent, and brightness and length are above zero.</p>
+<h2 id="why-do-the-rays-go-straight-through-walls-and-trees">Why do the rays go straight through walls and trees?</h2>
+<p>Each method has its own idea of what blocks light. A painted shaft blocks nothing. A Light 2D is blocked by shadow casters, not by the look of a sprite. A screen-space effect is blocked only by the things it captures.</p>
+<p><strong>What to do:</strong> Find out what your method counts as a blocker, then set up exactly those objects. Test with one large, solid sprite in front of the source before trying fine leaves. If a custom material bends or dissolves a sprite, the blocker may still use the original shape.</p>
+<h2 id="why-do-the-rays-disappear-or-jump-when-the-camera-moves">Why do the rays disappear or jump when the camera moves?</h2>
+<p>Screen-space rays are rebuilt from what the camera has to work with. When the source or a blocker leaves the view, an effect may lose the information it needs, and the shafts can fade or change suddenly.</p>
+<p><strong>What to do:</strong> Move the camera across the whole play area with the rays on. Keep important sources in or near the frame, or fade them out before the player gets far enough to notice. For rays that must stay exactly the same, painted shafts are the safer choice.</p>
+<h2 id="why-are-there-stripes-or-steps-in-the-rays">Why are there stripes or steps in the rays?</h2>
+<p>A screen-space ray is made by sampling along a line toward the source. Too few samples for a long ray shows the steps.</p>
+<p><strong>What to do:</strong> Shorten the ray, soften the source shape, or raise the sample count. A little uneven pattern in the shafts can also hide repetition. More samples cost more, so raise them only until the stripes are no longer visible at the game's real resolution.</p>
+<h2 id="why-does-the-whole-screen-turn-white">Why does the whole screen turn white?</h2>
+<p>Additive light adds to what is already there. A bright background plus strong rays quickly loses all detail, especially with bloom on top.</p>
+<p><strong>What to do:</strong> Lower brightness first, then narrow the fan or shorten the rays. Judge the result with post-processing on, against the brightest and darkest parts of the level. Keep rays away from places where players must read hazards.</p>
+<h2 id="do-sun-rays-light-my-characters">Do sun rays light my characters?</h2>
+<p>Often not. A ray effect can draw a bright shaft over the picture without lighting anything. If a character should brighten when stepping into the shaft, add a Light 2D that matches the shaft's position and colour.</p>
+<h2 id="how-do-i-keep-sun-rays-from-hurting-performance">How do I keep sun rays from hurting performance?</h2>
+<ul>
+<li>Use a few sources at chosen spots: a window, a cave mouth, a gap in the canopy.</li>
+<li>Start with a low sample count and short rays.</li>
+<li>Limit which layers can block the light.</li>
+<li>Turn off sources that are far from the camera.</li>
+<li>Measure on the device you are shipping to, not only in the Editor.</li>
+</ul>
+<h2 id="how-sidescape-does-it">How SideScape does it</h2>
+<p>SideScape, our upcoming toolkit, includes SunRay, a screen-space effect shaped by the alpha of a sprite. Swap the sprite and the shape of the light changes. Rays can take one colour, the colours of the sprite like stained glass, or the colours of the scene around the source. You choose which GameObject layers block the source.</p>
+<p>It has limits: only Sprite Renderers block it, sprites in front cut the source but cast no shadow behind them, and it does not light other objects. <a href="../manual/environment/sunray.html">SunRay</a> lists the settings. It is coming soon.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
