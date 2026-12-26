@@ -61,6 +61,9 @@ h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--s
 .note{color:var(--sky);margin:16px 0 0}
 .video{aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:16px;background:#000}
 .shots img{width:100%;border-radius:16px;border:1px solid var(--line);margin-bottom:20px}
+.window{margin:28px 0 0;max-width:549px}
+.window img{border-radius:12px;border:1px solid var(--line)}
+.window figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
 .doc{padding-top:32px;max-width:900px}
 .doc h2{margin-top:48px}
 .doc code,.doc pre{font-family:Consolas,"Cascadia Mono",monospace;font-size:.9em}
