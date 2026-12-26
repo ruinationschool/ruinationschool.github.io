@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How to Make a Light Mask Map for 2D Games in Krita | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How to Make a Light Mask Map for 2D Games in Krita | Ruination School Docs ">
+      
+      <meta name="description" content="Create a rim light mask from your sprite in Krita, preview it, and use it with Unity URP 2D lighting.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/krita-light-mask-map-for-2d-games.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/krita-light-mask-map-for-2d-games.html", "headline": "How to Make a Light Mask Map for 2D Games in Krita", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Create a rim light mask from your sprite in Krita, preview it, and use it with Unity URP 2D lighting.", "datePublished": "2026-12-26"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-to-make-a-light-mask-map-for-2d-games-in-krita">How to Make a Light Mask Map for 2D Games in Krita</h1>
+
+<p><em>Turn the shape and highlights you already painted into a reusable light mask.</em></p>
+<p>SideScape Rim Light Map is a free Krita plugin that creates a greyscale rim light mask from your artwork. It uses the sprite's outline, any selected colour channels, and painted highlights to calculate where light can appear. Preview the result in Krita, save a separate PNG, and use it with a masked Light 2D in Unity URP. Your painting stays unchanged.</p>
+<p><img src="../manual/images/krita-rimlight-demo.gif" alt="A rock being painted in Krita while its rim light preview appears in the docker">
+<em>The docker updates its preview as the rock painting changes.</em></p>
+<h2 id="what-is-a-light-mask-map-and-why-make-one">What is a light mask map, and why make one?</h2>
+<p>A light mask map is an image that tells a lighting setup where and how strongly to apply an effect. In this workflow, white allows the masked light through, black blocks it, and grey gives an in-between response. The map lines up with the sprite; it is data for the lighting system, not a coloured glow painted into the art.</p>
+<p>A rim light is the bright edge that can help a sprite stand apart from its background. You could paint a matching mask by hand for each rock, bush, or character. When a silhouette or an interior shape changes, though, the mask needs attention too. Repeating that work across sprites can take time and makes it easy for the artwork and mask to drift apart.</p>
+<p>The plugin gives you a calculated starting point based on the art you already have. It is not AI: it measures shapes and uses the selected settings. You can still edit the exported map afterward when a particular edge needs an artist's judgment.</p>
+<h2 id="how-does-the-plugin-build-the-map">How does the plugin build the map?</h2>
+<p>By default, <strong>Source Channel</strong> uses <strong>A</strong>, the alpha or transparency channel, to find the outside shape. The plugin builds a rim inside that outline and fades it according to <strong>Rim Width (px)</strong> and <strong>Softness</strong>. You can also select <strong>R</strong>, <strong>G</strong>, or <strong>B</strong> to outline areas where a colour channel passes <strong>Colour Threshold</strong>. This can reveal an interior shape, such as a brighter leaf within a bush, when its colour separates it from its surroundings. Selected channels are combined; the brighter result wins at each pixel.</p>
+<p><strong>Rim Direction</strong> can restrict the effect to edges facing a chosen side. Under <strong>Soft Light</strong>, <strong>From Paint</strong> adds a contribution from bright areas in your painting, and <strong>Bright From</strong> controls which areas qualify. These are calculated from the source image; they do not create new painted highlights in the original.</p>
+<p>The base is kept dark with <strong>Dark Up To</strong> and <strong>Full From</strong>. A grounded object usually receives less rim light where it meets the ground. A bright line underneath can make it look detached, so the map fades upward from a dark base instead. This is an adjustable artistic assumption, not a simulation of the ground in your scene.</p>
+<p><img src="../manual/images/krita-rimlight-map.png" alt="A greyscale bush rim mask, bright along the upper outline and dark at the base">
+<em>The bright rim fades toward the base; black areas receive no masked light.</em></p>
+<h2 id="how-do-i-make-a-mask-for-a-bush">How do I make a mask for a bush?</h2>
+<p>This example starts with a painted bush on transparency and keeps the default settings as a starting point. The plugin works in Krita 5.x, was developed on 5.3.4, and needs no extra libraries.</p>
+<ol>
+<li><strong>Install the plugin.</strong> In Krita, choose <strong>Tools → Scripts → Import Python Plugin from Web...</strong> and enter the <a href="https://github.com/soulrealmart-git/sidescape-krita-rimlight">repository URL</a>. Enable the plugin when prompted and restart Krita. The repository README also describes ZIP and manual installation.</li>
+<li><strong>Prepare and save the painting.</strong> Hide an opaque background if you want <strong>A</strong> to follow the bush silhouette. Alternatively, select the bush layer and choose <strong>Active Layer</strong> as the source; that layer must be 8-bit RGBA. Save the painting first so the plugin knows where to put the map.</li>
+<li><strong>Open the docker.</strong> Choose <strong>Tools → Scripts → Rim Light Map</strong>, or <strong>Settings → Dockers → Rim Light Map</strong>. The slider icon opens rim settings; the eye icon opens preview settings. The docker follows changes to the active painting.</li>
+<li><strong>Inspect the shape.</strong> Set <strong>Source</strong> to <strong>Whole Image</strong> for the visible composite, or <strong>Active Layer</strong> for the selected layer. Keep <strong>A</strong> checked. In the preview settings, switch <strong>View</strong> to <strong>Map Only</strong> to see the greyscale mask directly. If the whole canvas is opaque, hide the background or use an appropriate active layer.</li>
+<li><strong>Adjust the rim.</strong> The defaults are <strong>Rim Width (px)</strong> 7, <strong>Softness</strong> 0.8, <strong>Dark Up To</strong> 0.10, and <strong>Full From</strong> 0.30. Change the width and softness to suit the sprite, then check that the bottom fades naturally. The default <strong>From Paint</strong> is 0.44 and <strong>Bright From</strong> is 0.92. Try a <strong>Rim Direction</strong> if the mask should favour one side, or add a colour channel if it separates an inner shape you want to include.</li>
+<li><strong>Test and save.</strong> Switch <strong>View</strong> back to <strong>Light 2D Preview</strong>. Drag the light around the picture or enable <strong>Rotate clockwise</strong>. Adjust the preview light and inspect the result, then press <strong>Save</strong>. The plugin writes a full-size greyscale <code>&lt;file&gt;_RimLight.png</code> beside the painting, regardless of preview size. If that file exists, it asks before overwriting it, including any manual edits.</li>
+</ol>
+<p>The <a href="https://github.com/soulrealmart-git/sidescape-krita-rimlight/blob/main/TUTORIAL.md">full settings tutorial</a> explains the controls in more detail. For example, <strong>Colour Threshold</strong> determines which parts of a selected colour channel count as a shape; it cannot identify every overlapping leaf automatically.</p>
+<p><img src="../manual/images/krita-rimlight-preview.png" alt="Krita's Light 2D Preview showing a bush with a blue rim and preview light controls">
+<em>Move the preview light to see how the mask responds before exporting it.</em></p>
+<h2 id="how-do-i-use-the-map-in-unity-urp-2d">How do I use the map in Unity URP 2D?</h2>
+<ol>
+<li>Import the sprite and its exported map into your Unity project. Select the map and turn off <strong>sRGB (Color Texture)</strong> in its import settings.</li>
+<li>Select the sprite and open <strong>Sprite Editor → Secondary Textures</strong>. Add the map as a secondary texture named exactly <code>_MaskTex</code>, then apply the change. Keep the map aligned with the sprite.</li>
+<li>In the project's 2D Renderer, use a Light Blend Style whose <strong>Mask Texture Channel</strong> is <strong>R</strong>.</li>
+<li>Give a <strong>Light 2D</strong> that blend style and let it reach the sprite. Use a compatible lit sprite material so the sprite responds to 2D lights.</li>
+</ol>
+<p>The map limits that masked light; it does not itself emit light or control other lights that use an unmasked blend style. Check the result in your actual scene, including its lighting and material setup. Krita's preview imitates URP lighting and should be close, but it is not identical. Moving or changing the preview light does not change the saved map; change the rim settings if you want a different mask.</p>
+<h2 id="can-i-use-it-commercially">Can I use it commercially?</h2>
+<p>Yes. You may use, modify, and share the plugin, including for commercial artwork, but you may not sell the plugin itself. Read the <a href="https://github.com/soulrealmart-git/sidescape-krita-rimlight/blob/main/LICENSE">licence</a> for its terms.</p>
+<p><a href="https://github.com/soulrealmart-git/sidescape-krita-rimlight">Download SideScape Rim Light Map</a></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
