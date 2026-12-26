@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Fix Unity URP 2D Water Rendering Artifacts | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Fix Unity URP 2D Water Rendering Artifacts | Ruination School Docs ">
+      
+      <meta name="description" content="Diagnose transparent sprite boxes, soft edges, missing particle reflections, and bright lines in side-view water in Unity 6 URP.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/fix-unity-urp-2d-water-artifacts.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/fix-unity-urp-2d-water-artifacts.html", "headline": "Fix Unity URP 2D Water Rendering Artifacts", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Diagnose transparent sprite boxes, soft edges, missing particle reflections, and bright lines in side-view water in Unity 6 URP.", "datePublished": "2026-12-26"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="fix-unity-urp-2d-water-rendering-artifacts">Fix Unity URP 2D Water Rendering Artifacts</h1>
+
+<p><em>Practical fixes for sprites, particles, and meshes in side-view water.</em></p>
+<p>For 2D and 2.5D water in Unity 6 URP, compare the image you distort with the depth or shape data used to distort it. A transparent rectangle, a pale soft edge, a missing particle reflection, or a bright line at the waterline often means those passes disagree about a pixel's texture, alpha, faces, or clipping. Isolate each pass, confirm the mismatch, then make them agree.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pale rectangle around a transparent sprite under water</td>
+<td>The depth override pass reads a different sprite texture after batching</td>
+<td>Add <code>DisableBatching</code> to the override shader's SubShader</td>
+</tr>
+<tr>
+<td>Jagged or pale rims around smoke, fire, or soft sprites</td>
+<td>Hard-cut, point-sampled depth data disagrees with soft image alpha</td>
+<td>Store and sample depth with alpha, then divide by alpha</td>
+</tr>
+<tr>
+<td>Particles missing from the water reflection</td>
+<td>Inverted culling removes camera-facing particle billboards</td>
+<td>Keep both faces visible, or flip the view and projection instead</td>
+</tr>
+<tr>
+<td>Bright lines in holes or beside a mesh at the waterline</td>
+<td>The depth pass includes faces or shapes the visible pass discards</td>
+<td>Match culling and clipping in both passes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-is-there-a-pale-rectangle-around-a-transparent-sprite-under-water">Why is there a pale rectangle around a transparent sprite under water?</h2>
+<p>If a sprite's transparent corners appear solid only in the water effect, test the depth pass for a texture mismatch. In our water, sprites sharing a material but using different textures were merged during a depth draw that used one override shader.</p>
+<p><img src="../manual/images/water-artifact-rectangle.png" alt="A lily pad under water with a pale rectangle around it, and the same lily pad without it">
+<em>Left: the lily pad shares its material with other sprites. Right: the same sprite with its own copy of the material.</em></p>
+<p><strong>Why it happens:</strong> The sprite's visible pass can sample its own texture while the override pass ends up reading another sprite's texture. That other texture may be opaque in the corners, so the depth texture records the sprite's full rectangle. In our setup, turning off the SRP Batcher also removed the artifact. See <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/SRPBatcher.html">Unity's SRP Batcher documentation</a> for what it does.</p>
+<p><strong>How to confirm it:</strong> Give the affected sprite a copy of its material, or hide the other sprites that share the material. If the rectangle disappears, the shared-material depth draw is implicated. Turning off the SRP Batcher is another diagnostic check.</p>
+<p><strong>How to fix it:</strong> Add the tag to the <code>SubShader</code> of the override shader:</p>
+<pre><code class="lang-shaderlab">Tags { &quot;DisableBatching&quot; = &quot;True&quot; }
+</code></pre>
+<p>Unity documents <code>DisableBatching</code> as a supported SubShader tag. This fix costs more draw calls in that pass; we did not measure how many. Turning off instancing alone did not fix our case. <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/SL-SubShaderTags.html">Unity's SubShader tags reference</a></p>
+<h2 id="why-do-smoke-and-fire-have-jagged-or-pale-rims-under-water">Why do smoke and fire have jagged or pale rims under water?</h2>
+<p>If soft particles develop a hard rim only when another sprite is behind them, check how the depth-like texture handles alpha. A binary depth cutoff and point sampling cannot represent the same soft edge as the color image.</p>
+<p><strong>Why it happens:</strong> A depth-like texture stores one value per pixel. Our first pass cut that value at an alpha limit and used point sampling, while the picture kept its soft edge. Where alpha crossed the limit, the object behind suddenly inherited the wrong distance. Changing the cutoff from 0.3 to 0.9 only moved the edge; it did not remove the mismatch.</p>
+<p><strong>How to confirm it:</strong> Temporarily make the depth texture visible as a grayscale image, or raise and lower the alpha cutoff. If the rim moves with the cutoff, the depth edge is driving the artifact. Check a case where another sprite sits behind smoke or fire, because that is where the wrong distance becomes visible.</p>
+<p><strong>How to fix it:</strong> Write solid pixels first with depth testing and depth writing. Then blend the see-through pixels over them by alpha. Store <code>value * alpha</code> and alpha, and use <code>One OneMinusSrcAlpha</code> blending for that pass. Read the result with bilinear sampling and divide the stored value by alpha.</p>
+<p>One value per pixel remains an approximation. Wide, soft edges can still show a straight line at the water level when another sprite is behind them. Treat that as a limit of this representation, not necessarily a broken texture.</p>
+<h2 id="why-are-particles-missing-from-my-unity-water-reflection">Why are particles missing from my Unity water reflection?</h2>
+<p>If meshes and sprites reflect but billboard particles vanish, check whether the reflection camera uses inverted culling. Setting the particle material's Render Face to Both is a quick confirmation and workaround.</p>
+<p><strong>Why it happens:</strong> Mirroring a view matrix reverses triangle winding, so reflection setups often invert culling to keep meshes visible. Billboard particles are built facing the camera already. In our setup, the same culling inversion discarded them.</p>
+<p><strong>How to confirm it:</strong> Set Render Face to Both on the particle material. If the particles appear in the reflection, the culling path is the cause.</p>
+<p><strong>How to fix it:</strong> The quick fix is to keep Render Face on Both. The better fix in our setup was to avoid inverted culling. Flip the view and projection vertically so the reflected picture is drawn upside down, then flip the reflection texture's vertical UV coordinate when reading it:</p>
+<pre><code class="lang-text">F = scale(1, -1, 1)
+view = F * V * M
+projection = F * P * F
+reflectionUV.y = 1 - reflectionUV.y
+</code></pre>
+<p>Here, <code>M</code> mirrors across the water line, <code>V</code> is the view matrix, and <code>P</code> is the projection matrix. If you clip at the water line with an oblique projection, use that oblique projection as <code>P</code> before applying the flip.</p>
+<h2 id="why-are-there-bright-lines-in-holes-or-beside-my-mesh-at-the-waterline">Why are there bright lines in holes or beside my mesh at the waterline?</h2>
+<p>A bright line at a hole or mesh edge can mean the depth pass records a surface that the visible pass discards. Make the depth pass use the same face culling and clipping rules as the visible pass.</p>
+<p><img src="../manual/images/water-artifact-lines.png" alt="Boxes with holes in their texture, with bright green lines in the holes, and the same boxes without the lines">
+<em>Left: the depth pass draws both sides of the mesh. Right: it uses the same culling as the visible pass. The background is bright green to make leaks easy to see.</em></p>
+<p><strong>Why it happens:</strong> In our water, the visible shader used <code>Cull Back</code>, while the depth pass drew both sides. Through a hole, the visible image showed the background, but the depth pass had recorded the nearer hidden inner wall. The background then received too little water tint and appeared as a bright line. Solid boxes showed a related line beside the edge when the front was above water and the back wall was below it. Unity's <code>Cull</code> command controls which polygons are discarded based on their facing direction. <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/SL-Cull.html">Unity's Cull reference</a></p>
+<p><strong>How to confirm it:</strong> Temporarily show the depth texture, or compare the visible and depth passes with back-face culling enabled in both. Look at a hole and a solid box crossing the waterline. If the bright line follows a recorded inner wall or mismatched edge, the passes disagree.</p>
+<p><strong>How to fix it:</strong> Match the depth pass's culling mode and <code>clip()</code> behavior to the visible pass. For a custom shader, share one vertex function and one shape function between the passes so they cannot quietly describe different geometry.</p>
+<h2 id="how-to-debug-water-artifacts">How to debug water artifacts</h2>
+<ul>
+<li>Make the color capture and depth-like texture visible as separate debug views.</li>
+<li>Put a bright green sprite behind everything. In our test scene, leaks stood out immediately.</li>
+<li>Hide objects one at a time, then separate shared materials to test batching.</li>
+<li>Compare alpha, culling, and clipping at the exact pixel where the artifact appears.</li>
+<li>Change one pass at a time, and check both the waterline and overlapping transparent sprites.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-this-advice-apply-to-every-unity-water-shader">Does this advice apply to every Unity water shader?</h3>
+<p>No. These fixes address a side-view setup that captures an image and depth-like data, then distorts and tints that image. A shader using a different rendering path may have a different cause.</p>
+<h3 id="should-i-disable-the-srp-batcher-for-transparent-sprites">Should I disable the SRP Batcher for transparent sprites?</h3>
+<p>Use that as a diagnostic test for the pale rectangle case. In our water, disabling it removed the artifact, but the lasting fix was to disable batching for the override shader pass.</p>
+<h3 id="why-does-changing-the-alpha-cutoff-not-remove-the-soft-rim">Why does changing the alpha cutoff not remove the soft rim?</h3>
+<p>The cutoff only moves the boundary where depth changes abruptly. Soft color edges need depth data that preserves alpha too, then sampling and reconstruction that respect that alpha.</p>
+<h3 id="why-do-the-particles-appear-when-i-set-render-face-to-both">Why do the particles appear when I set Render Face to Both?</h3>
+<p>That allows both triangle orientations to render, including billboards whose facing is affected by the reflected camera and culling setup. It is a useful confirmation; avoiding culling inversion can be a cleaner fix for the reflection as a whole.</p>
+<p>SideScape, our upcoming toolkit, is coming soon. Its water, with these fixes built in, is described in the <a href="../manual/environment/water-surface.html">manual</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

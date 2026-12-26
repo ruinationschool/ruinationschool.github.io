@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How to Make 2D Plants Bend and React in Unity | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How to Make 2D Plants Bend and React in Unity | Ruination School Docs ">
+      
+      <meta name="description" content="Fix common Unity sprite sway problems with mesh density, anchored masks, atlas-safe coordinates, varied wind, and character-driven spring motion.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/make-2d-plants-sway-and-react-in-unity.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/make-2d-plants-sway-and-react-in-unity.html", "headline": "How to Make 2D Plants Bend and React in Unity", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Fix common Unity sprite sway problems with mesh density, anchored masks, atlas-safe coordinates, varied wind, and character-driven spring motion.", "datePublished": "2026-12-26"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-to-make-2d-plants-bend-and-react-in-unity">How to Make 2D Plants Bend and React in Unity</h1>
+
+<p><em>Make the mesh, mask, motion, and interaction work together.</em></p>
+<p>A Unity sprite sway shader moves mesh vertices, so the sprite needs enough vertices to bend and a mask that keeps its base planted. Atlas UVs can make a mask sample the wrong place. For character reactions, add a separate, damped push on top of idle wind. Shader motion changes pixels on screen, but it does not move colliders or transforms.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The whole plant tilts or slides as one piece</td>
+<td>The sprite has too few mesh vertices, or the base is included in the sway</td>
+<td>Subdivide the mesh and use a mask that holds the base still</td>
+</tr>
+<tr>
+<td>A plant moves when it should be anchored</td>
+<td>The mask uses atlas UVs as if they ran from zero to one over the sprite</td>
+<td>Derive height from position relative to the pivot, or use an aligned secondary texture</td>
+</tr>
+<tr>
+<td>Every plant sways together</td>
+<td>Each instance uses the same time and phase</td>
+<td>Offset phase using world position</td>
+</tr>
+<tr>
+<td>A character passes through without a visible reaction</td>
+<td>Vertex displacement is visual only, or the shader has no character input</td>
+<td>Pass a push into the visual effect; use separate collision logic if gameplay needs it</td>
+</tr>
+<tr>
+<td>Sway breaks after batching or camera movement</td>
+<td>The shader's position input no longer means what the effect expects</td>
+<td>Check the coordinate space and batching; inspect the result with batching changed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-does-my-unity-sprite-sway-as-one-flat-piece">Why does my Unity sprite sway as one flat piece?</h2>
+<p>A sprite with four corner vertices has no intermediate points to bend. Vertex sway can tilt or slide that quad, but it cannot create a curve from geometry that is not there. Add mesh points where the plant needs to flex, then choose the amount of detail from the camera distance and the visible size of the plant.</p>
+<p><img src="../manual/images/prep-mesh-before-after.png" alt="A sprite mesh before with 4 points, after with 94">
+<em>The mesh has four points before subdivision and 94 afterward.</em></p>
+<p><strong>Why it happens:</strong> Vertex displacement changes vertex positions. It does not bend the sprite's pixels independently. With just the four corners, the entire sprite is one flat shape.</p>
+<p><img src="../manual/images/sway-mesh-nomask.gif" alt="No mask: left the sprite's own 4-vertex mesh, right a subdivided mesh; everything moves, the base included">
+<em>Without a mask, the base moves too. More vertices allow the sprite to bend.</em></p>
+<p><strong>How to confirm it:</strong> View the sprite mesh in the editor. If it has only four vertices, there are no extra points along its height to create a bend.</p>
+<p><strong>How to fix it:</strong> Subdivide the sprite mesh and inspect the result at the camera distance used in the game. More vertices give the sway more places to bend, but they also mean more vertices to process. A very detailed mesh may add little when the plant occupies only a small part of the screen. Put the pivot at the point where the plant is held, often its base.</p>
+<h2 id="why-does-my-grass-slide-over-the-ground-when-it-sways">Why does my grass slide over the ground when it sways?</h2>
+<p>The base is moving because it has the same sway weight as the rest of the plant. Give the shader a mask that stays near zero at the base and increases toward the top. A grayscale mask can use black for still areas and white for areas that move most.</p>
+<p><img src="../manual/images/sway-mesh-mask.gif" alt="With a mask: the base stays put and the top moves; left 4 vertices tilts as a flat piece, right subdivided bends">
+<em>The mask holds the base still. A subdivided mesh bends; a four-vertex mesh still tilts as one piece.</em></p>
+<p><strong>Why it happens:</strong> A displacement is applied wherever its weight is nonzero. If the base has sway weight, it moves too. The pivot also affects the apparent rotation or offset, so placing it away from the point where the plant is held can make the motion look detached.</p>
+<p><strong>How to confirm it:</strong> Temporarily display the mask as a color or inspect the calculated sway weight. The base should have little or no movement weight, while the upper part should have more.</p>
+<p><strong>How to fix it:</strong> Use a height gradient or grayscale mask. In a sprite atlas, the sprite's UVs address its region of the atlas. They are not automatically a zero-to-one coordinate system for that sprite alone. A simple UV.y gradient or separate mask sample can therefore read the wrong part of the texture. In our setup, deriving height from vertex position relative to the pivot avoids that problem. Another option is a secondary texture packed and aligned with the sprite. Unity documents secondary textures for sprites and the requirement that their contents line up with the sprite texture. <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/SpriteEditor-SecondaryTextures.html">Unity Manual: Add a normal map or a mask map to a sprite in URP</a></p>
+<h2 id="why-do-all-my-plants-sway-at-the-same-time">Why do all my plants sway at the same time?</h2>
+<p>Give each plant a phase offset based on its world position. That keeps neighbouring plants from repeating the same motion together, while a spatial scale controls how quickly the phase changes across the scene.</p>
+<p><strong>Why it happens:</strong> If every sprite uses the same time value and phase, the shader evaluates the same motion for every plant. A whole row can appear to move as one object.</p>
+<p><strong>How to confirm it:</strong> Place two copies of the same plant a few units apart. If they lean the same way at every moment, the effect has no per-plant variation.</p>
+<p><strong>How to fix it:</strong> Add a phase offset derived from world position. A small spatial scale creates different timing between nearby plants. A larger scale makes the phase change more gradually, so wind appears to travel through a row in clumps. Keep the idle sway even on both sides. If wind strength fades in or out, the transition looks smoother than a sudden change in strength.</p>
+<h2 id="how-do-i-make-grass-react-when-a-character-walks-through-it">How do I make grass react when a character walks through it?</h2>
+<p>Treat character contact as an extra push layered over the idle sway. Push the plant away from the contact source, then let the response spring past its resting position and settle. A vertex shader can draw that response, but it does not move a collider, hitbox, or Transform.</p>
+<p><strong>Why there is no reaction by default:</strong> Shader vertex motion affects the rendered mesh on the GPU. The rest of the GameObject and its physics components keep their existing positions. Nothing in the shader knows that a character arrived, either. A script has to tell it.</p>
+<p><strong>How to fix it:</strong> Keep visual bending in the shader and use explicit collision or gameplay logic for anything that must change in the physics world. For the visual response, add a damped spring to the idle sway. Higher damping settles sooner; lower damping keeps the wobble going longer. Limit the largest push so the plant does not fold.</p>
+<p>This script is a small working version. Put it on the plant with a trigger collider. It sends one number, <code>_Push</code>, to the shader:</p>
+<pre><code class="lang-csharp">using UnityEngine;
+
+[RequireComponent(typeof(SpriteRenderer))]
+public sealed class PlantPush : MonoBehaviour
+{
+    private static readonly int PushId = Shader.PropertyToID(&quot;_Push&quot;);
+
+    [SerializeField] private float strength = 3f;    // speed added by a hit
+    [SerializeField] private float frequency = 2f;   // wobbles per second
+    [SerializeField] private float damping = 0.4f;   // below 1 it swings past rest
+    [SerializeField] private float maxPush = 0.5f;   // keeps the sprite from folding
+
+    private SpriteRenderer sprite;
+    private MaterialPropertyBlock block;
+    private float push, velocity;
+
+    private void Awake()
+    {
+        sprite = GetComponent&lt;SpriteRenderer&gt;();
+        block = new MaterialPropertyBlock();
+    }
+
+    // Needs a trigger Collider2D here and a Rigidbody2D on the character.
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        velocity += Mathf.Sign(transform.position.x - other.bounds.center.x) * strength;
+    }
+
+    private void Update()
+    {
+        float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
+        float omega = 2f * Mathf.PI * frequency;
+        velocity += (-omega * omega * push - 2f * damping * omega * velocity) * dt;
+        push = Mathf.Clamp(push + velocity * dt, -maxPush, maxPush);
+
+        sprite.GetPropertyBlock(block);
+        block.SetFloat(PushId, push);
+        sprite.SetPropertyBlock(block);
+    }
+}
+</code></pre>
+<p>In the shader, add <code>_Push</code> to the sway before the mask is applied, as in the recipe below. The script uses a <code>MaterialPropertyBlock</code> so plants can share a material. In URP that takes the sprite out of the SRP Batcher, so add it only to plants that can be touched.</p>
+<p>A walking character can leave a trail of pushes, with plants behind recovering after the player has passed.</p>
+<p>Split a long grass strip into shorter sprites if each part should react at a different time. One long sprite responds as one unit. For overlapping plants at different depths, filter reactions by layer so a character does not push background foliage through a foreground contact.</p>
+<h2 id="why-does-my-sway-shader-break-when-batching-is-enabled">Why does my sway shader break when batching is enabled?</h2>
+<p>The shader may depend on position in a space that changes when Unity batches the object. Check the coordinate space used by the sway calculation and compare the result with batching enabled and disabled. Unity's batching guidance notes that a shader with <code>DisableBatching</code> set to <code>true</code> is excluded from batching; treat that tag as a specific tool to test, not a general performance fix. <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/DrawCallBatching-SetUp.html">Unity Manual: Set up GameObjects for batching</a></p>
+<p><strong>Why it happens:</strong> In our setup, static or dynamic batching can turn object-space vertices into world-space vertices. A shader that assumes the original object-space position can then calculate a wrong mask or sway offset.</p>
+<p><strong>How to confirm it:</strong> Compare the same plant with batching changed and inspect the positions entering the vertex calculation. Check the Frame Debugger to see whether Unity batches the objects.</p>
+<p><strong>How to fix it:</strong> Make the sway calculation use a coordinate space that matches the data it receives, or test the <code>DisableBatching</code> tag when the shader truly relies on object-space positions. Measure the effect on the project rather than assuming disabling batching is free. Unity also documents that a <code>MaterialPropertyBlock</code> removes SRP Batcher compatibility, so count the cost of per-object values. <a href="https://docs.unity.com/en-us/engine/6000.3/manual/analysis/graphics-performance-profiling/reduce-draw-calls/draw-call-batching/properties">Unity Manual: Access properties in combined meshes</a></p>
+<h2 id="a-small-masked-vertex-sway-recipe">A small masked vertex sway recipe</h2>
+<p>This fragment shows the core vertex calculation. Use it in the vertex stage of a sprite shader, before transforming the vertex to clip space. Supply object-space vertex position, a base height relative to the pivot, a plant-specific phase, and the push from the script (0 if you do not use it). It changes geometry only; the sprite shader still needs its normal texture sampling and rendering setup.</p>
+<pre><code class="lang-hlsl">float2 SwayPosition(float2 positionOS, float time, float phase,
+                    float pivotY, float plantHeight,
+                    float speed, float strength, float push)
+{
+    float mask = saturate((positionOS.y - pivotY) / plantHeight);
+    float sway = (sin(time * speed + phase) * strength + push) * mask;
+    positionOS.x += sway;
+    return positionOS;
+}
+</code></pre>
+<p>Keep <code>plantHeight</code> above zero. This simple gradient works when the plant's local vertical axis is its height axis. If the sprite's orientation or shape needs a custom bend weight, use a mask that is aligned to the sprite instead.</p>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Does the sprite mesh have enough vertices to bend at the camera distance?</li>
+<li>Is the pivot at the plant's held point?</li>
+<li>Does the base have little or no sway weight?</li>
+<li>Does the mask use sprite-relative coordinates rather than raw atlas UVs?</li>
+<li>Do neighbouring plants have different phase offsets?</li>
+<li>Is character response separate from idle wind?</li>
+<li>Are colliders and hitboxes handled separately from shader motion?</li>
+<li>Does the effect still work with the project's batching settings?</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-get-vertex-bending-with-a-four-vertex-sprite">Can I get vertex bending with a four-vertex sprite?</h3>
+<p>No. Four corner vertices can tilt or slide as a flat piece. Add vertices where the shape needs to bend.</p>
+<h3 id="can-the-sway-shader-move-my-collider-too">Can the sway shader move my collider too?</h3>
+<p>No. Vertex displacement changes the rendered mesh. Update or design collision separately if gameplay needs a changing collider.</p>
+<h3 id="should-every-plant-react-to-the-player">Should every plant react to the player?</h3>
+<p>No. Keep rigid props still and filter by layer or interaction rules. If everything moves, it becomes harder to see the character and important events.</p>
+<h3 id="can-i-set-sway-strength-to-zero-for-plants-that-should-stay-still">Can I set sway strength to zero for plants that should stay still?</h3>
+<p>You can, but the shader's work still runs. Assign a plain shader to objects that do not need sway.</p>
+<h2 id="how-sidescape-does-it">How SideScape does it</h2>
+<p>SideScape, our upcoming toolkit, uses the same parts: a subdivided mesh, a painted sway mask and a damped spring on top of the idle sway. Hits, a walking character and wind areas push the plants, and layer filters decide which ones react. <a href="../manual/environment/sway.html">Sway &amp; Wind</a> shows how it is set up. It is coming soon.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
