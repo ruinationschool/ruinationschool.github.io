@@ -156,6 +156,15 @@
 <ul>
 <li><strong>Opaque meshes</strong> blur per pixel, continuously with depth.</li>
 <li><strong>Sprites and transparent meshes</strong> are placed by their pivot (or their Sorting Group's pivot), so each one blurs evenly.</li>
+<li><strong>Spine skeletons</strong> are supported and need no extra setup. See below.</li>
+</ul>
+<h2 id="spine-2d-characters">Spine 2D characters</h2>
+<p>Spine characters in the scene (<strong>SkeletonAnimation</strong> or <strong>SkeletonMecanim</strong>) blur with the rest of the layers. They keep their own Spine material, and you do not add any component to them.</p>
+<ul>
+<li>The whole skeleton gets one blur amount, taken from the Z position of its GameObject. Arms, hair and weapons never blur differently from the body.</li>
+<li>If the character is inside a <strong>Sorting Group</strong>, the group's position is used, so a character built from several skeletons blurs as one.</li>
+<li>To keep the player sharp, set the focus to <strong>Follow Target</strong> and pick the Spine object.</li>
+<li><strong>SkeletonGraphic</strong>, the UI version, is drawn by the Canvas and is not blurred by this feature.</li>
 </ul>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
