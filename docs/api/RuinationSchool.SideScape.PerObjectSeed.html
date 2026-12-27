@@ -2,11 +2,11 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Class Flow2DWorldPositionSeed | Ruination School Docs </title>
+      <title>Class PerObjectSeed | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Flow2DWorldPositionSeed | Ruination School Docs ">
+      <meta name="title" content="Class PerObjectSeed | Ruination School Docs ">
       
-      <meta name="description" content="Flow: capture the SpriteRenderer object&#39;s world pivot once at Awake, combine a stable position hash with its manual material/renderer seed, and write it per renderer. Core concept: keep a moving sprite&#39;s pattern stable without instantiating its material. Beware: other scripts must preserve the existing property block when changing it; a per-renderer seed override remains after disabling because Unity cannot remove one key.">
+      <meta name="description" content="Part of SideScape – Living Scene Toolkit (coming soon). Concept: let objects that share one material (Flowify, Flipbook Distort, Blur &amp;amp; Distort Area) look and run differently. Flow: replace the material&#39;s _Seed with this object&#39;s own, and add its Time Offset to _TimeOffset. The seed is typed, random or taken from the start position or the Instance ID. A UI Graphic gets a private material copy, after Mask has applied its stencil; a Renderer gets a MaterialPropertyBlock. The shared material is never edited. Original problem: everything using one material showed the same frame and the same noise at the same moment. Beware: each UI element with this component stops batching with the others. A shader without a property ignores that value.">
       <link rel="icon" href="../logo.png">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -84,12 +84,12 @@
           <nav id="breadcrumb"></nav>
         </div>
 
-        <article data-uid="RuinationSchool.SideScape.Flow2DWorldPositionSeed">
+        <article data-uid="RuinationSchool.SideScape.PerObjectSeed">
 
 
 
-  <h1 id="RuinationSchool_SideScape_Flow2DWorldPositionSeed" data-uid="RuinationSchool.SideScape.Flow2DWorldPositionSeed" class="text-break">
-Class Flow2DWorldPositionSeed  
+  <h1 id="RuinationSchool_SideScape_PerObjectSeed" data-uid="RuinationSchool.SideScape.PerObjectSeed" class="text-break">
+Class PerObjectSeed  
   </h1>
 
   <div class="facts text-secondary">
@@ -97,18 +97,22 @@ Class Flow2DWorldPositionSeed
   
   </div>
 
-  <div class="markdown summary"><p>Flow: capture the SpriteRenderer object's world pivot once at Awake, combine a stable
-position hash with its manual material/renderer seed, and write it per renderer.
-Core concept: keep a moving sprite's pattern stable without instantiating its material.
-Beware: other scripts must preserve the existing property block when changing it; a
-per-renderer seed override remains after disabling because Unity cannot remove one key.</p>
+  <div class="markdown summary"><p>Part of SideScape – Living Scene Toolkit (coming soon).
+Concept: let objects that share one material (Flowify, Flipbook Distort, Blur &amp; Distort Area) look and run differently.
+Flow: replace the material's _Seed with this object's own, and add its Time Offset to _TimeOffset. The seed is typed, random or
+taken from the start position or the Instance ID. A UI Graphic gets a private material copy, after Mask has applied its stencil;
+a Renderer gets a MaterialPropertyBlock. The shared material is never edited.
+Original problem: everything using one material showed the same frame and the same noise at the same moment.
+Beware: each UI element with this component stops batching with the others. A shader without a property ignores
+that value.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[DisallowMultipleComponent]
-[RequireComponent(typeof(SpriteRenderer))]
-public sealed class Flow2DWorldPositionSeed : MonoBehaviour</code></pre>
+    <pre><code class="lang-csharp hljs">[ExecuteAlways]
+[DisallowMultipleComponent]
+[AddComponentMenu(&quot;RuinationSchool/SideScape/Per Object Seed&quot;)]
+public sealed class PerObjectSeed : MonoBehaviour, IMaterialModifier, ISerializationCallbackReceiver</code></pre>
   </div>
 
 
@@ -122,10 +126,17 @@ public sealed class Flow2DWorldPositionSeed : MonoBehaviour</code></pre>
       <div><span class="xref">Component</span></div>
       <div><span class="xref">Behaviour</span></div>
       <div><span class="xref">MonoBehaviour</span></div>
-      <div><span class="xref">Flow2DWorldPositionSeed</span></div>
+      <div><span class="xref">PerObjectSeed</span></div>
     </dd>
   </dl>
 
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><span class="xref">IMaterialModifier</span></div>
+      <div><span class="xref">ISerializationCallbackReceiver</span></div>
+    </dd>
+  </dl>
 
 
   <dl class="typelist inheritedMembers">
@@ -549,6 +560,201 @@ public sealed class Flow2DWorldPositionSeed : MonoBehaviour</code></pre>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
     </div>
   </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_Seed_" data-uid="RuinationSchool.SideScape.PerObjectSeed.Seed*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_Seed" data-uid="RuinationSchool.SideScape.PerObjectSeed.Seed">
+  Seed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>This object's <code>_Seed</code> when the source is Manual.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Seed { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_SeedSource_" data-uid="RuinationSchool.SideScape.PerObjectSeed.SeedSource*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_SeedSource" data-uid="RuinationSchool.SideScape.PerObjectSeed.SeedSource">
+  SeedSource
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where the seed comes from.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PerObjectSeed.Source SeedSource { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="RuinationSchool.SideScape.PerObjectSeed.html">PerObjectSeed</a>.<a class="xref" href="RuinationSchool.SideScape.PerObjectSeed.Source.html">Source</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_TimeOffset_" data-uid="RuinationSchool.SideScape.PerObjectSeed.TimeOffset*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_TimeOffset" data-uid="RuinationSchool.SideScape.PerObjectSeed.TimeOffset">
+  TimeOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds added to the material's <code>_TimeOffset</code> for this object only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float TimeOffset { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_GetModifiedMaterial_" data-uid="RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_GetModifiedMaterial_UnityEngine_Material_" data-uid="RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial(UnityEngine.Material)">
+  GetModifiedMaterial(Material)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called by Unity UI. Returns a private copy of the material with this object's values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Material GetModifiedMaterial(Material baseMaterial)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>baseMaterial</code> <span class="xref">Material</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Material</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_OnAfterDeserialize_" data-uid="RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_OnAfterDeserialize" data-uid="RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize">
+  OnAfterDeserialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data back into runtime data types after an object is deserialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnAfterDeserialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="RuinationSchool_SideScape_PerObjectSeed_OnBeforeSerialize_" data-uid="RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize*"></a>
+
+  <h3 id="RuinationSchool_SideScape_PerObjectSeed_OnBeforeSerialize" data-uid="RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize">
+  OnBeforeSerialize()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Implement this callback to transform data into serializable data types immediately before an object is serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnBeforeSerialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
 
 
 

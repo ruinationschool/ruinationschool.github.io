@@ -24,7 +24,6 @@
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.FlipbookOncePlayer.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.Flow2DBounce.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.Flow2DRendererOverrides.html</loc></url>
-<url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.Flow2DWorldPositionSeed.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.GhostrailCameraScope.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.GhostrailCompositeBlendMode.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.GhostrailDemoMover.html</loc></url>
@@ -42,13 +41,14 @@
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ITimedFade.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.IWindAreaListener.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.IWindAreaOverride.html</loc></url>
-<url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.LoopVariation.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ModifierFade.Easing.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ModifierFade.StartState.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ModifierFade.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ModifierShape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.MovementWindEmitter.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.MovementWindTrailBuffer.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.PerObjectSeed.Source.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.PerObjectSeed.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.ReactionOpacityPulse.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.Reflection2D.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/api/RuinationSchool.SideScape.Reflection2DMirror.Side.html</loc></url>
@@ -145,9 +145,9 @@
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/flipbook-distort.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/flowify.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/ghostrail.html</loc></url>
-<url><loc>https://ruinationschool.github.io/docs/manual/environment/loop-variation.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/occlusion-fade.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/pause.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/environment/per-object-seed.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/prepare-sprite.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/sunray.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/sway.html</loc></url>

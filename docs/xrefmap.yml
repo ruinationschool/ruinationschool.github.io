@@ -1604,12 +1604,6 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.Flow2DRendererOverrides.WindSampleBounds
   nameWithType: Flow2DRendererOverrides.WindSampleBounds
-- uid: RuinationSchool.SideScape.Flow2DWorldPositionSeed
-  name: Flow2DWorldPositionSeed
-  href: api/RuinationSchool.SideScape.Flow2DWorldPositionSeed.html
-  commentId: T:RuinationSchool.SideScape.Flow2DWorldPositionSeed
-  fullName: RuinationSchool.SideScape.Flow2DWorldPositionSeed
-  nameWithType: Flow2DWorldPositionSeed
 - uid: RuinationSchool.SideScape.GhostrailCameraScope
   name: GhostrailCameraScope
   href: api/RuinationSchool.SideScape.GhostrailCameraScope.html
@@ -2433,51 +2427,6 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.IWindAreaOverride.OverrideWind
   nameWithType: IWindAreaOverride.OverrideWind
-- uid: RuinationSchool.SideScape.LoopVariation
-  name: LoopVariation
-  href: api/RuinationSchool.SideScape.LoopVariation.html
-  commentId: T:RuinationSchool.SideScape.LoopVariation
-  fullName: RuinationSchool.SideScape.LoopVariation
-  nameWithType: LoopVariation
-- uid: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
-  name: GetModifiedMaterial(Material)
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_GetModifiedMaterial_UnityEngine_Material_
-  commentId: M:RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
-  fullName: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial(UnityEngine.Material)
-  nameWithType: LoopVariation.GetModifiedMaterial(Material)
-- uid: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial*
-  name: GetModifiedMaterial
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_GetModifiedMaterial_
-  commentId: Overload:RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LoopVariation.GetModifiedMaterial
-  nameWithType: LoopVariation.GetModifiedMaterial
-- uid: RuinationSchool.SideScape.LoopVariation.Seed
-  name: Seed
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_Seed
-  commentId: P:RuinationSchool.SideScape.LoopVariation.Seed
-  fullName: RuinationSchool.SideScape.LoopVariation.Seed
-  nameWithType: LoopVariation.Seed
-- uid: RuinationSchool.SideScape.LoopVariation.Seed*
-  name: Seed
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_Seed_
-  commentId: Overload:RuinationSchool.SideScape.LoopVariation.Seed
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LoopVariation.Seed
-  nameWithType: LoopVariation.Seed
-- uid: RuinationSchool.SideScape.LoopVariation.TimeOffset
-  name: TimeOffset
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_TimeOffset
-  commentId: P:RuinationSchool.SideScape.LoopVariation.TimeOffset
-  fullName: RuinationSchool.SideScape.LoopVariation.TimeOffset
-  nameWithType: LoopVariation.TimeOffset
-- uid: RuinationSchool.SideScape.LoopVariation.TimeOffset*
-  name: TimeOffset
-  href: api/RuinationSchool.SideScape.LoopVariation.html#RuinationSchool_SideScape_LoopVariation_TimeOffset_
-  commentId: Overload:RuinationSchool.SideScape.LoopVariation.TimeOffset
-  isSpec: "True"
-  fullName: RuinationSchool.SideScape.LoopVariation.TimeOffset
-  nameWithType: LoopVariation.TimeOffset
 - uid: RuinationSchool.SideScape.ModifierFade
   name: ModifierFade
   href: api/RuinationSchool.SideScape.ModifierFade.html
@@ -2861,6 +2810,120 @@ references:
   commentId: F:RuinationSchool.SideScape.MovementWindTrailBuffer.isDebug
   fullName: RuinationSchool.SideScape.MovementWindTrailBuffer.isDebug
   nameWithType: MovementWindTrailBuffer.isDebug
+- uid: RuinationSchool.SideScape.PerObjectSeed
+  name: PerObjectSeed
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html
+  commentId: T:RuinationSchool.SideScape.PerObjectSeed
+  fullName: RuinationSchool.SideScape.PerObjectSeed
+  nameWithType: PerObjectSeed
+- uid: RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial(UnityEngine.Material)
+  name: GetModifiedMaterial(Material)
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_GetModifiedMaterial_UnityEngine_Material_
+  commentId: M:RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial(UnityEngine.Material)
+  fullName: RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial(UnityEngine.Material)
+  nameWithType: PerObjectSeed.GetModifiedMaterial(Material)
+- uid: RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial*
+  name: GetModifiedMaterial
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_GetModifiedMaterial_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.GetModifiedMaterial
+  nameWithType: PerObjectSeed.GetModifiedMaterial
+- uid: RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize
+  name: OnAfterDeserialize()
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_OnAfterDeserialize
+  commentId: M:RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize
+  fullName: RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize()
+  nameWithType: PerObjectSeed.OnAfterDeserialize()
+- uid: RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize*
+  name: OnAfterDeserialize
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_OnAfterDeserialize_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.OnAfterDeserialize
+  nameWithType: PerObjectSeed.OnAfterDeserialize
+- uid: RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize
+  name: OnBeforeSerialize()
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_OnBeforeSerialize
+  commentId: M:RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize
+  fullName: RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize()
+  nameWithType: PerObjectSeed.OnBeforeSerialize()
+- uid: RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize*
+  name: OnBeforeSerialize
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_OnBeforeSerialize_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.OnBeforeSerialize
+  nameWithType: PerObjectSeed.OnBeforeSerialize
+- uid: RuinationSchool.SideScape.PerObjectSeed.Seed
+  name: Seed
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_Seed
+  commentId: P:RuinationSchool.SideScape.PerObjectSeed.Seed
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Seed
+  nameWithType: PerObjectSeed.Seed
+- uid: RuinationSchool.SideScape.PerObjectSeed.Seed*
+  name: Seed
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_Seed_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.Seed
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Seed
+  nameWithType: PerObjectSeed.Seed
+- uid: RuinationSchool.SideScape.PerObjectSeed.SeedSource
+  name: SeedSource
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_SeedSource
+  commentId: P:RuinationSchool.SideScape.PerObjectSeed.SeedSource
+  fullName: RuinationSchool.SideScape.PerObjectSeed.SeedSource
+  nameWithType: PerObjectSeed.SeedSource
+- uid: RuinationSchool.SideScape.PerObjectSeed.SeedSource*
+  name: SeedSource
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_SeedSource_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.SeedSource
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.SeedSource
+  nameWithType: PerObjectSeed.SeedSource
+- uid: RuinationSchool.SideScape.PerObjectSeed.Source
+  name: PerObjectSeed.Source
+  href: api/RuinationSchool.SideScape.PerObjectSeed.Source.html
+  commentId: T:RuinationSchool.SideScape.PerObjectSeed.Source
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Source
+  nameWithType: PerObjectSeed.Source
+- uid: RuinationSchool.SideScape.PerObjectSeed.Source.InstanceID
+  name: InstanceID
+  href: api/RuinationSchool.SideScape.PerObjectSeed.Source.html#RuinationSchool_SideScape_PerObjectSeed_Source_InstanceID
+  commentId: F:RuinationSchool.SideScape.PerObjectSeed.Source.InstanceID
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Source.InstanceID
+  nameWithType: PerObjectSeed.Source.InstanceID
+- uid: RuinationSchool.SideScape.PerObjectSeed.Source.Manual
+  name: Manual
+  href: api/RuinationSchool.SideScape.PerObjectSeed.Source.html#RuinationSchool_SideScape_PerObjectSeed_Source_Manual
+  commentId: F:RuinationSchool.SideScape.PerObjectSeed.Source.Manual
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Source.Manual
+  nameWithType: PerObjectSeed.Source.Manual
+- uid: RuinationSchool.SideScape.PerObjectSeed.Source.Random
+  name: Random
+  href: api/RuinationSchool.SideScape.PerObjectSeed.Source.html#RuinationSchool_SideScape_PerObjectSeed_Source_Random
+  commentId: F:RuinationSchool.SideScape.PerObjectSeed.Source.Random
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Source.Random
+  nameWithType: PerObjectSeed.Source.Random
+- uid: RuinationSchool.SideScape.PerObjectSeed.Source.WorldPosition
+  name: WorldPosition
+  href: api/RuinationSchool.SideScape.PerObjectSeed.Source.html#RuinationSchool_SideScape_PerObjectSeed_Source_WorldPosition
+  commentId: F:RuinationSchool.SideScape.PerObjectSeed.Source.WorldPosition
+  fullName: RuinationSchool.SideScape.PerObjectSeed.Source.WorldPosition
+  nameWithType: PerObjectSeed.Source.WorldPosition
+- uid: RuinationSchool.SideScape.PerObjectSeed.TimeOffset
+  name: TimeOffset
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_TimeOffset
+  commentId: P:RuinationSchool.SideScape.PerObjectSeed.TimeOffset
+  fullName: RuinationSchool.SideScape.PerObjectSeed.TimeOffset
+  nameWithType: PerObjectSeed.TimeOffset
+- uid: RuinationSchool.SideScape.PerObjectSeed.TimeOffset*
+  name: TimeOffset
+  href: api/RuinationSchool.SideScape.PerObjectSeed.html#RuinationSchool_SideScape_PerObjectSeed_TimeOffset_
+  commentId: Overload:RuinationSchool.SideScape.PerObjectSeed.TimeOffset
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.PerObjectSeed.TimeOffset
+  nameWithType: PerObjectSeed.TimeOffset
 - uid: RuinationSchool.SideScape.ReactionOpacityPulse
   name: ReactionOpacityPulse
   href: api/RuinationSchool.SideScape.ReactionOpacityPulse.html

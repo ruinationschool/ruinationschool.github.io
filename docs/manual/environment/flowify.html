@@ -126,7 +126,7 @@
 <ul>
 <li>Flow speed, direction, curl and distortion</li>
 <li><strong>Main Sprite Scroll</strong> for a steady slide, for example a waterfall</li>
-<li><strong>Seed</strong>, or a world position seed, so objects sharing a material look different</li>
+<li><strong>Seed</strong>, or a world position seed, so objects sharing a material look different. For a seed per object, add <a href="per-object-seed.html">Per Object Seed</a></li>
 <li><strong>Mask Map</strong> to choose which part moves</li>
 <li>HDR emission for glow with Bloom</li>
 <li>A different direction per object with <strong>Flow2D Renderer Overrides</strong>, on Sprite Renderers and Line Renderers, without extra materials</li>
@@ -167,7 +167,7 @@
 </table>
 <ul>
 <li>Press <strong>Subdivide Sprite Mesh</strong> in the Inspector so a plain quad can bend, and so the mask works in the middle of the picture. Subdividing also trims transparent parts from the mesh.</li>
-<li>If the material uses a world position seed, the component switches it off and picks a random seed, so the pattern does not jump while moving.</li>
+<li>If the material uses a world position seed, the component switches it off so the pattern does not jump while moving. It uses the seed from <a href="per-object-seed.html">Per Object Seed</a> if there is one, and picks a random seed if not.</li>
 <li>Not supported on <code>Flowify2D_PigmentCurl</code>, Canvas UI or Line Renderers.</li>
 </ul>
 <h2 id="on-canvas-ui">On Canvas UI</h2>
@@ -177,7 +177,7 @@
 <li>Put a material with the shader in the graphic's <strong>Material</strong> slot. <code>Flow2D_UI_Example</code> is a starting point.</li>
 <li>Choose <strong>Alpha</strong> or <strong>Additive</strong> under Blend Mode.</li>
 </ol>
-<p>The UI version is unlit, and has no world position seed or per-renderer overrides. Give an element its own material when it needs different settings.</p>
+<p>The UI version is unlit, and has no world position seed or per-renderer overrides. For a different pattern on each element, add <a href="per-object-seed.html">Per Object Seed</a>. Give an element its own material when other settings must differ.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li><strong>Use it when:</strong> A still image should look like it is flowing and frame-by-frame animation would be too much work: waterfalls, smoke, flames, magic.</li>

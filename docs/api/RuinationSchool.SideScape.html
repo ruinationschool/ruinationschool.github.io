@@ -250,15 +250,6 @@ GetPropertyBlock before writing or they can erase this component's or another to
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.Flow2DWorldPositionSeed.html">Flow2DWorldPositionSeed</a></dt>
-      <dd><p>Flow: capture the SpriteRenderer object's world pivot once at Awake, combine a stable
-position hash with its manual material/renderer seed, and write it per renderer.
-Core concept: keep a moving sprite's pattern stable without instantiating its material.
-Beware: other scripts must preserve the existing property block when changing it; a
-per-renderer seed override remains after disabling because Unity cannot remove one key.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.GhostrailDemoMover.html">GhostrailDemoMover</a></dt>
       <dd><p>Moves the demo object on a smooth world-plane path so Ghostrail history can be inspected in Play Mode.
 Pitfall: motion stays on XY and preserves the configured Z plane; changing depth invalidates the single-plane reprojection assumption.</p>
@@ -302,17 +293,6 @@ Pitfalls: Scene View had no Ghostrail output because the source registry was onl
 </dd>
     </dl>
     <dl class="jumplist">
-      <dt><a class="xref" href="RuinationSchool.SideScape.LoopVariation.html">LoopVariation</a></dt>
-      <dd><p>Part of SideScape – Living Scene Toolkit (coming soon).
-Concept: let objects that share one looping material (Flowify, Flipbook Distort, Blur &amp; Distort Area) run out of step.
-Flow: add Time Offset and Seed to the material's own _TimeOffset / _Seed. A UI Graphic gets a private material copy,
-after Mask has applied its stencil; a Renderer gets a MaterialPropertyBlock. The shared material is never edited.
-Original problem: everything using one material showed the same frame and the same noise at the same moment.
-Beware: each UI element with this component stops batching with the others. On a Renderer, the Seed written here
-replaces one written by Flow2D World Position Seed. A shader without a property ignores that value.</p>
-</dd>
-    </dl>
-    <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.ModifierFade.html">ModifierFade</a></dt>
       <dd><p>Concept: a modifier's whole effect can appear and disappear over time, driven by game events.
 Flow: FadeIn/FadeOut set a target; the level is worked out from SideScapeClock.Time when the binder reads it.</p>
@@ -330,6 +310,18 @@ component stops new footprints but existing ones remain until their recovery end
     <dl class="jumplist">
       <dt><a class="xref" href="RuinationSchool.SideScape.MovementWindTrailBuffer.html">MovementWindTrailBuffer</a></dt>
       <dd><p>Fixed trail positions use their own global buffer and never evict the 8 impact events.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.PerObjectSeed.html">PerObjectSeed</a></dt>
+      <dd><p>Part of SideScape – Living Scene Toolkit (coming soon).
+Concept: let objects that share one material (Flowify, Flipbook Distort, Blur &amp; Distort Area) look and run differently.
+Flow: replace the material's _Seed with this object's own, and add its Time Offset to _TimeOffset. The seed is typed, random or
+taken from the start position or the Instance ID. A UI Graphic gets a private material copy, after Mask has applied its stencil;
+a Renderer gets a MaterialPropertyBlock. The shared material is never edited.
+Original problem: everything using one material showed the same frame and the same noise at the same moment.
+Beware: each UI element with this component stops batching with the others. A shader without a property ignores
+that value.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -888,6 +880,11 @@ Enums
       <dd><p>Concept: an oriented 3D collider describes a scene-owned visual modifier, not physics events.
 Flow: register while enabled; shared binder filters scene/sorting layer and supplies fragments
 with the inverse box transform and inward world-unit falloff. Source materials stay untouched.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="RuinationSchool.SideScape.PerObjectSeed.Source.html">PerObjectSeed.Source</a></dt>
+      <dd><p>Where this object's seed comes from. It replaces the material's <code>_Seed</code>.</p>
 </dd>
     </dl>
     <dl class="jumplist">

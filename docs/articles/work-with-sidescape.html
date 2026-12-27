@@ -208,7 +208,7 @@ color.a *= saturate(_SwayOcclusionFade);
 <h2 id="looping-shaders">Looping shaders</h2>
 <ul>
 <li>Use <code>_Time.y + _TimeOffset</code> as the time.</li>
-<li>Declare <code>_Seed</code> and <code>_TimeOffset</code> in <code>Properties</code> <strong>and</strong> in the per-material CBUFFER. The <strong>Loop Variation</strong> component skips a property the material doesn't have.</li>
+<li>Declare <code>_Seed</code> and <code>_TimeOffset</code> in <code>Properties</code> <strong>and</strong> in the per-material CBUFFER. The <strong>Per Object Seed</strong> component skips a property the material doesn't have.</li>
 <li><code>_Seed = 0</code> should look the same as having no seed.</li>
 </ul>
 <h2 id="ui-canvas-shaders">UI (Canvas) shaders</h2>

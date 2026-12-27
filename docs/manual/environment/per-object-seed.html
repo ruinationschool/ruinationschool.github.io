@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Loop Variation | Ruination School Docs </title>
+      <title>Per Object Seed | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Loop Variation | Ruination School Docs ">
+      <meta name="title" content="Per Object Seed | Ruination School Docs ">
       
       
       <link rel="icon" href="../../logo.png">
@@ -85,10 +85,10 @@
         </div>
 
         <article data-uid="">
-<h1 id="loop-variation">Loop Variation</h1>
+<h1 id="per-object-seed">Per Object Seed</h1>
 
 <p><em>Part of SideScape – Living Scene Toolkit (coming soon).</em></p>
-<p>Objects that share one looping material show the same frame at the same moment. Add <strong>Loop Variation</strong> (<strong>Component → RuinationSchool → SideScape</strong>) to give each one its own timing and noise, without editing the shared material. It works on a UI Image or RawImage and on a Sprite Renderer.</p>
+<p>Objects that share one looping material show the same frame at the same moment. Add <strong>Per Object Seed</strong> (<strong>Component → RuinationSchool → SideScape</strong>) to give each one its own timing and noise, without editing the shared material. It works on a UI Image or RawImage and on a Sprite Renderer.</p>
 <h2 id="settings">Settings</h2>
 <table>
 <thead>
@@ -99,16 +99,20 @@
 </thead>
 <tbody>
 <tr>
+<td>Seed Source</td>
+<td><strong>Instance ID</strong> (default): different for every object, even at the same position, but may change between runs. <strong>World Position</strong>: from where the object is, and kept while it moves in Play Mode. <strong>Random</strong>: a new seed every time the object is enabled. <strong>Manual</strong>: the Seed you type</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>Manual only. The noise pattern of this object</td>
+</tr>
+<tr>
 <td>Time Offset</td>
 <td>Seconds this object is ahead of the others</td>
 </tr>
 <tr>
-<td>Seed</td>
-<td>A different noise pattern. 0 leaves the look unchanged</td>
-</tr>
-<tr>
-<td>Randomize On Enable</td>
-<td>Picks a random offset and seed in Play Mode</td>
+<td>Random Time Offset</td>
+<td>Picks a random time offset</td>
 </tr>
 <tr>
 <td>Random Time Range</td>
@@ -116,7 +120,9 @@
 </tr>
 </tbody>
 </table>
-<p>The <strong>Randomize</strong> command in the component menu fills in fixed values while you edit.</p>
+<p>The <strong>Randomize</strong> command in the component menu fills in a fixed Seed and Time Offset and switches to Manual, so they stay.</p>
+<p>The result shows in the Scene view without entering Play Mode. The Inspector lists only the settings that the chosen mode and material use.</p>
+<p>The seed <strong>replaces</strong> the material's Seed for that object, so changing Seed on the material has no effect on it. <strong>Use World Position Seed</strong> on the material is turned off for that object too; choose the World Position source to get a seed from the position. Time Offset is added to the material's own.</p>
 <h2 id="shader-property-names">Shader property names</h2>
 <p>Every looping shader below uses the same two names, so your own scripts can set them too.</p>
 <table>
@@ -150,17 +156,19 @@
 </tr>
 </tbody>
 </table>
+<h2 id="prefabs">Prefabs</h2>
+<p>The looping effect prefabs in SideScape already have this component. The UI prefabs have <strong>Random Time Offset</strong> off, so they start on time.</p>
 <h2 id="script">Script</h2>
-<pre><code class="lang-csharp">var variation = GetComponent&lt;LoopVariation&gt;();
+<pre><code class="lang-csharp">var variation = GetComponent&lt;PerObjectSeed&gt;();
 variation.TimeOffset = 2.5f;
 variation.Seed = 31f;
+variation.SeedSource = PerObjectSeed.Source.Manual;
 </code></pre>
-<p>See the <a class="xref" href="../../api/RuinationSchool.SideScape.LoopVariation.html">API reference</a>.</p>
+<p>See the <a class="xref" href="../../api/RuinationSchool.SideScape.PerObjectSeed.html">API reference</a>.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li><strong>Use it when:</strong> several copies of one effect are on screen together, such as a row of buttons, torches or waterfalls.</li>
 <li><strong>Avoid:</strong> adding it to a single effect, which changes nothing you can see. On UI, each element with it stops batching with the others.</li>
-<li>On a Sprite Renderer, its seed replaces one written by Flow2D World Position Seed.</li>
 </ul>
 
 </article>
