@@ -6,7 +6,7 @@
 <title>RPGScape API draft - Ruination School</title>
 <meta name="description" content="Draft API of RPGScape, a Unity asset in development.">
 <link rel="icon" href="../img/logo.png">
-<link rel="stylesheet" href="../style.css?v=3799879398">
+<link rel="stylesheet" href="../style.css?v=2999529135">
 </head>
 <body>
 <header><div class="wrap">
@@ -14,10 +14,10 @@
 <nav><a href="../index.html" class="on">Assets</a><a href="../docs/articles/how-to-level-design.html">Articles</a><a href="../docs/index.html">Docs</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap docs">
-<aside class="side"><strong>RPGScape</strong><a href="#game-database">Game Database</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><a href="#audio">Audio</a><a href="#actionflow">ActionFlow</a><a href="#dialogue">Dialogue</a><a href="#quest">Quest</a><a href="#combat">Combat</a><a href="#rpg-camera">RPG Camera</a><a href="#game-tags">Game Tags</a><a href="#unlock">Unlock</a><a href="#character-abilities">Character Abilities</a><a href="#character-input">Character Input</a><a href="#character-motion-events">Character Motion Events</a><a href="#gameplay-status">Gameplay Status</a><a href="#chapter-and-level">Chapter and Level</a><a href="#random-and-rewards">Random and Rewards</a><a href="#achievements-and-skill-trees">Achievements and Skill Trees</a><a href="#bot-perception">Bot Perception</a></aside>
+<aside class="side"><strong>Game Data</strong><a href="#game-database">Game Database</a><a href="#game-tags">Game Tags</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><strong>Progression</strong><a href="#unlock">Unlock</a><a href="#achievements-and-skill-trees">Achievements and Skill Trees</a><a href="#random-and-rewards">Random and Rewards</a><strong>Combat</strong><a href="#combat">Combat</a><a href="#skill-use">Skill Use</a><a href="#attack-cast">Attack Cast</a><a href="#gameplay-status">Gameplay Status</a><strong>Story and Levels</strong><a href="#quest">Quest</a><a href="#dialogue">Dialogue</a><a href="#actionflow">ActionFlow</a><a href="#chapter-and-level">Chapter and Level</a><strong>Character</strong><a href="#character-input">Character Input</a><a href="#character-abilities">Character Abilities</a><a href="#character-motion-events">Character Motion Events</a><a href="#bot-perception">Bot Perception</a><strong>Camera and Audio</strong><a href="#rpg-camera">RPG Camera</a><a href="#audio">Audio</a></aside>
 <div class="doc"><h1>RPGScape API <span class="tag">Draft</span></h1>
 <p class="lead" style="margin-left:0">A design draft, not a released API. Names and signatures may change. Sections marked as design sketches have no callable API yet.</p>
-<p><a href="rpgscape.html">Back to RPGScape</a></p><h2 id="game-database">Game Database</h2><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">GameDatabase</span> : <span class="cs-t">ScriptableObject</span>
+<p><a href="rpgscape.html">Back to RPGScape</a></p><h2 class="api-group">Game Data</h2><h3 id="game-database">Game Database</h3><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">GameDatabase</span> : <span class="cs-t">ScriptableObject</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">GameEntry</span>&gt; Entries { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryGet</span>(<span class="cs-k">ulong</span> id, <span class="cs-k">out</span> <span class="cs-t">GameEntry</span> entry);
@@ -29,20 +29,62 @@
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">SkillRef</span> skill);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">ClassRef</span> characterClass);
-    <span class="cs-k">public</span> <span class="cs-t">StatRef</span> <span class="cs-m">Stat</span>(<span class="cs-t">StatId</span> stat);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">GameCondition</span> condition);
+    <span class="cs-k">public</span> <span class="cs-t">ActorStat</span> <span class="cs-m">Stat</span>(<span class="cs-t">StatRef</span> stat);
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Learn</span>(<span class="cs-t">SkillRef</span> skill);
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatRef</span>&gt; StatChanged;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatChange</span>&gt; StatChanged;
 }
 
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">ActorStat</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">StatRef</span> Id { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Value { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Base { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Max { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Normalized { <span class="cs-k">get</span>; }
+}
+
+<span class="cs-k">public</span> <span class="cs-k">readonly</span> <span class="cs-k">struct</span> <span class="cs-t">StatChange</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">GameActor</span> Actor { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">ActorStat</span> Stat { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Previous { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">StatChangeReason</span> Reason { <span class="cs-k">get</span>; }   <span class="cs-c">// Changed, MaxChanged, Restored</span>
+}
+
+<span class="cs-c">// Combine with &amp;, | and !, such as When.Has(item) &amp; stat &gt;= 5</span>
 <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">GameCondition</span>
 {
     <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">bool</span> <span class="cs-m">Evaluate</span>(<span class="cs-t">GameActor</span> actor);
-}</code></pre><h2 id="inventory">Inventory</h2><p>Stores item stacks, equipment, and item-specific values on an actor.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">Inventory</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">IItemSource</span>
+}</code></pre><h3 id="game-tags">Game Tags</h3><p>A proposed shared tagging API for classifying game objects with hierarchical tags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">TagHolder</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">HasExact</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-t">IDisposable</span> <span class="cs-m">Add</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagAdded;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagRemoved;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">TagRegistry</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">FindAll</span>(<span class="cs-t">GameTag</span> tag, <span class="cs-t">List</span>&lt;<span class="cs-t">TagHolder</span>&gt; results);
+}
+
+<span class="cs-c">// An empty list always passes</span>
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">TagQuery</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">List</span>&lt;<span class="cs-t">GameTag</span>&gt; All;
+    <span class="cs-k">public</span> <span class="cs-t">List</span>&lt;<span class="cs-t">GameTag</span>&gt; Any;
+    <span class="cs-k">public</span> <span class="cs-t">List</span>&lt;<span class="cs-t">GameTag</span>&gt; None;
+}</code></pre><h3 id="inventory">Inventory</h3><p>Stores item stacks, equipment, and item-specific values on an actor.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">Inventory</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">IItemSource</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">Container</span>&gt; Containers { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-t">Equipment</span> Equipment { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">InventoryChange</span>&gt; Changed;
-    <span class="cs-k">public</span> <span class="cs-t">AddResult</span> <span class="cs-m">Add</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">ItemRef</span>, <span class="cs-k">int</span>&gt; Overflowed;   <span class="cs-c">// how many did not fit</span>
+    <span class="cs-k">public</span> <span class="cs-t">AddResult</span> <span class="cs-m">Add</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>, <span class="cs-k">bool</span> silent = <span class="cs-k">false</span>);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryRemove</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
     <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">Count</span>(<span class="cs-t">ItemRef</span> item);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryEquip</span>(<span class="cs-t">ItemRef</span> item);
@@ -50,7 +92,21 @@
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryUse</span>(<span class="cs-t">ItemRef</span> item);
     <span class="cs-k">public</span> <span class="cs-t">InventorySnapshot</span> <span class="cs-m">Capture</span>();
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Restore</span>(<span class="cs-t">InventorySnapshot</span> snapshot);
-}</code></pre><h2 id="save-system">Save System</h2><p>Saves and restores game state in named slots and exposes game-wide flags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameSave</span>
+}
+
+<span class="cs-k">public</span> <span class="cs-k">readonly</span> <span class="cs-k">struct</span> <span class="cs-t">InventoryChange</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">ItemRef</span> Item { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> Delta { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> Total { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Silent { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">InventoryChangeReason</span> Reason { <span class="cs-k">get</span>; }
+}
+
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">InventoryChangeReason</span>
+{
+    Added, Removed, Used, Equipped, Unequipped, Moved, Restored
+}</code></pre><h3 id="save-system">Save System</h3><p>Saves and restores game state in named slots and exposes game-wide flags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameSave</span>
 {
     <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">int</span>&gt; Saving;
     <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SaveResult</span>&gt; Saved;
@@ -70,48 +126,154 @@
     <span class="cs-k">int</span> Version { <span class="cs-k">get</span>; }
     object <span class="cs-m">Capture</span>();
     <span class="cs-k">void</span> <span class="cs-m">Restore</span>(<span class="cs-t">SaveData</span> data);
-}</code></pre><h2 id="audio">Audio</h2><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameAudio</span>
+}</code></pre><h2 class="api-group">Progression</h2><h3 id="unlock">Unlock</h3><p>Proposed progression checks and claims; conditions, costs, and persistence use separate integrations.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Unlocks</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> MusicVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> EffectsVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> UIVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Played;
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key, <span class="cs-t">Vector3</span> position);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>(<span class="cs-t">AudioHandle</span> handle);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">StopAll</span>();
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">IsUnlocked</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">CanUnlock</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">TryUnlock</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">UnlockProgress</span> <span class="cs-m">Progress</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Unlocked;
 }
 
-<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">AudioHandle</span>
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCondition</span> { }
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCost</span> { }
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockStore</span> { }</code></pre><h3 id="achievements-and-skill-trees">Achievements and Skill Trees</h3><p>Design direction: optional achievements and list or tree views of skill progression. Integration and persistence contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Define an achievement and its conditions.</span>
+<span class="cs-c">// Observe confirmed game events.</span>
+<span class="cs-c">// Track completion and optional rewards.</span>
+<span class="cs-c">// View a character's skills as a list or tree.</span>
+<span class="cs-c">// Check prerequisites and claim costs.</span>
+<span class="cs-c">// Read progression from the unlock system.</span>
+<span class="cs-c">// Save and module integration is pending.</span></code></pre><h3 id="random-and-rewards">Random and Rewards</h3><p>Design direction: a shared random service may support rewards, gacha, enemy drops, and shops. Selection and granting are separate operations.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Read entries from the game database.</span>
+<span class="cs-c">// Validate selection rules and weights.</span>
+<span class="cs-c">// Select results using a random context.</span>
+<span class="cs-c">// Validate eligibility and costs.</span>
+<span class="cs-c">// Commit rewards through the owning system.</span>
+<span class="cs-c">// Report success or rejection.</span>
+<span class="cs-c">// Retry and persistence rules remain open.</span></code></pre><h2 class="api-group">Combat</h2><h3 id="combat">Combat</h3><p>Applies a combat formula and reports the confirmed result, with where the hit came from.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Combat</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>();
-}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">FlowRunner</span>
-{
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">FlowChannel</span> <span class="cs-m">Channel</span>(<span class="cs-k">string</span> name);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">RequestSkip</span>(<span class="cs-k">string</span> channel);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">CombatResult</span>&gt; Applied;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">SkillRef</span> skill, <span class="cs-t">Vector3</span>? origin = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">CombatFormula</span> formula, <span class="cs-t">Vector3</span>? origin = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Publish</span>(<span class="cs-t">CombatResult</span> result);   <span class="cs-c">// for networking: raises Applied, changes nothing</span>
 }
 
-<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowChannel</span>
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CombatResult</span>
 {
-    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAction</span> action);
-    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">FlowAction</span>&gt; actions);
-    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAsset</span> asset);
+    <span class="cs-k">public</span> <span class="cs-k">ulong</span> Id { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">CombatKind</span> Kind { <span class="cs-k">get</span>; }        <span class="cs-c">// Damage, Healing</span>
+    <span class="cs-k">public</span> <span class="cs-t">GameActor</span> Attacker { <span class="cs-k">get</span>; }     <span class="cs-c">// can be null, such as a trap</span>
+    <span class="cs-k">public</span> <span class="cs-t">GameActor</span> Target { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span>? Origin { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> HitPosition { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Value { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Absorbed { <span class="cs-k">get</span>; }         <span class="cs-c">// taken by the shield</span>
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Stagger { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Critical { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Missed { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Killed { <span class="cs-k">get</span>; }
+}</code></pre><h3 id="skill-use">Skill Use</h3><p>Checks and tracks cooldowns, charges and costs. What the skill does stays in your code.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">SkillUser</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">SkillUseState</span> <span class="cs-m">State</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-t">SkillRejectReason</span> <span class="cs-m">Check</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Request</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryBeginHold</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">EndHold</span>(<span class="cs-k">bool</span> release);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ReduceCooldown</span>(<span class="cs-t">SkillRef</span> skill, <span class="cs-k">float</span> seconds);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ResetCooldown</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SkillUse</span>&gt; Used;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SkillUseState</span>&gt; Changed;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SkillUseState</span>&gt; BecameReady;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SkillRef</span>, <span class="cs-t">SkillRejectReason</span>&gt; Rejected;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> Restored;
 }
 
-<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowAction</span>
+<span class="cs-k">public</span> <span class="cs-k">readonly</span> <span class="cs-k">struct</span> <span class="cs-t">SkillUseState</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> enabled;
-    <span class="cs-k">public</span> <span class="cs-k">string</span> label;
-    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-t">Awaitable</span>&lt;<span class="cs-t">FlowResult</span>&gt; <span class="cs-m">Run</span>(<span class="cs-t">FlowContext</span> context, <span class="cs-t">CancellationToken</span> cancel);
-    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">void</span> <span class="cs-m">Skip</span>(<span class="cs-t">FlowContext</span> context);
-    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">bool</span> CanSkip { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">SkillRef</span> Skill { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Remaining { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Duration { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> Charges { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> MaxCharges { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> HoldProgress { <span class="cs-k">get</span>; }
 }
 
-<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowCondition</span>
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">SkillRejectReason</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">bool</span> <span class="cs-m">Evaluate</span>(<span class="cs-t">FlowContext</span> context);
-}</code></pre><h2 id="dialogue">Dialogue</h2><p>Plays dialogue lines and presents choices that can jump to labeled lines.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DialoguePlayer</span> : <span class="cs-t">MonoBehaviour</span>
+    None, NotLearned, Locked, OnCooldown, CannotPay, Restricted
+}</code></pre><h3 id="attack-cast">Attack Cast</h3><p>Telegraphs an attack before it lands. One area is used for both the warning and the hit check.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">AttackCaster</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">AttackCast</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryBegin</span>(<span class="cs-t">SkillRef</span> skill, <span class="cs-t">Transform</span> target, <span class="cs-k">out</span> <span class="cs-t">AttackCast</span> cast);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryBeginAt</span>(<span class="cs-t">SkillRef</span> skill, <span class="cs-t">Vector3</span> point, <span class="cs-t">Vector3</span> direction, <span class="cs-k">out</span> <span class="cs-t">AttackCast</span> cast);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-t">AttackCancelReason</span> reason);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">AttackCast</span>&gt; Active { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">AttackCast</span>&gt; Began;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">AttackCast</span>&gt; Locked;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">AttackCast</span>, <span class="cs-k">int</span>&gt; Impacted;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">AttackCast</span>&gt; Ended;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">AttackCast</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">GameActor</span> Attacker { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">SkillRef</span> Skill { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">AttackArea</span> Area { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">AttackCastPhase</span> Phase { <span class="cs-k">get</span>; }   <span class="cs-c">// Windup, Locked, Impact, Recovery, Ended</span>
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> TimeToImpact { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> CanParry { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">AttackCancelReason</span> CancelReason { <span class="cs-k">get</span>; }
+}
+
+<span class="cs-k">public</span> <span class="cs-k">readonly</span> <span class="cs-k">struct</span> <span class="cs-t">AttackArea</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">AreaShape</span> Shape { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> Center { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> Direction { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Contains</span>(<span class="cs-t">Vector3</span> point, <span class="cs-k">float</span> targetRadius = <span class="cs-n">0f</span>);
+}</code></pre><h3 id="gameplay-status">Gameplay Status</h3><p>Proposed timed statuses on an actor, which can restrict single actions or change stats. Stacking and save rules remain open.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">ActorStatuses</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">StatusInstance</span>&gt; Active { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">StatusRef</span> status);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryApply</span>(<span class="cs-t">StatusRef</span> status, <span class="cs-t">GameActor</span> source, <span class="cs-k">out</span> <span class="cs-t">StatusInstance</span> instance);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Remove</span>(<span class="cs-k">ulong</span> instanceId);
+    <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">RemoveAll</span>(<span class="cs-t">StatusRef</span> status);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatusInstance</span>&gt; Added;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatusInstance</span>&gt; Updated;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatusInstance</span>, <span class="cs-t">StatusRemoveReason</span>&gt; Removed;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatusInstance</span>&gt; Ticked;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> Restored;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">StatusInstance</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">ulong</span> InstanceId { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">StatusRef</span> Status { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">GameActor</span> Source { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> Stacks { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Remaining { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Duration { <span class="cs-k">get</span>; }   <span class="cs-c">// 0 = no time limit</span>
+}
+
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">StatusRemoveReason</span> { Expired, Removed, ActorGone }</code></pre><h2 class="api-group">Story and Levels</h2><h3 id="quest">Quest</h3><p>Tracks quest goals, requirements, progress, and rewards.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">QuestAsset</span> : <span class="cs-t">ScriptableObject</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">string</span> displayName;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> description;
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">QuestGoal</span>&gt; Goals { <span class="cs-k">get</span>; }
+}
+
+<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Quests</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Progressed;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Completed;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Accept</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Report</span>(<span class="cs-k">string</span> tag, <span class="cs-k">int</span> amount);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">QuestState</span> <span class="cs-m">State</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">ClaimReward</span>(<span class="cs-t">QuestAsset</span> quest);
+}</code></pre><h3 id="dialogue">Dialogue</h3><p>Plays dialogue lines and presents choices that can jump to labeled lines.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DialoguePlayer</span> : <span class="cs-t">MonoBehaviour</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">DialogueAsset</span> Current { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-k">int</span> CurrentLine { <span class="cs-k">get</span>; }
@@ -128,86 +290,62 @@
 <span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DialogueAsset</span> : <span class="cs-t">ScriptableObject</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">DialogueLine</span>&gt; Lines { <span class="cs-k">get</span>; }
-}</code></pre><h2 id="quest">Quest</h2><p>Tracks quest goals, requirements, progress, and rewards.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">QuestAsset</span> : <span class="cs-t">ScriptableObject</span>
+}</code></pre><h3 id="actionflow">ActionFlow</h3><p>Runs queued sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">FlowRunner</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">string</span> displayName;
-    <span class="cs-k">public</span> <span class="cs-k">string</span> description;
-    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">QuestGoal</span>&gt; Goals { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">FlowChannel</span> <span class="cs-m">Channel</span>(<span class="cs-k">string</span> name);
 }
 
-<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Quests</span>
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowChannel</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Progressed;
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Completed;
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Accept</span>(<span class="cs-t">QuestAsset</span> quest);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Report</span>(<span class="cs-k">string</span> tag, <span class="cs-k">int</span> amount);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">QuestAsset</span> quest);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">QuestState</span> <span class="cs-m">State</span>(<span class="cs-t">QuestAsset</span> quest);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">ClaimReward</span>(<span class="cs-t">QuestAsset</span> quest);
-}</code></pre><h2 id="combat">Combat</h2><p>Applies a combat formula and returns a breakdown of the result.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CombatFormula</span> : <span class="cs-t">ScriptableObject</span>
-{
-    <span class="cs-k">public</span> <span class="cs-k">float</span> damageScale;
-    <span class="cs-k">public</span> <span class="cs-k">float</span> healingScale;
-    <span class="cs-k">public</span> <span class="cs-k">float</span> criticalChance;
-    <span class="cs-k">public</span> <span class="cs-k">float</span> criticalMultiplier;
-    <span class="cs-k">public</span> <span class="cs-k">float</span> defenseScale;
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAction</span> action, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">FlowAction</span>&gt; actions, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAsset</span> asset, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">EnqueueNext</span>(<span class="cs-t">FlowAction</span> action, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Replace</span>(<span class="cs-t">FlowAction</span> action, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">RunParallel</span>(<span class="cs-t">FlowAction</span> action, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryRun</span>(<span class="cs-t">FlowAction</span> action, <span class="cs-t">Object</span> owner = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Pause</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Clear</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">RequestSkip</span>();
 }
 
-<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Combat</span>
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowHandle</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">CombatResult</span>&gt; Applied;
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">SkillRef</span> skill);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">CombatFormula</span> formula);
+    <span class="cs-k">public</span> <span class="cs-t">FlowState</span> State { <span class="cs-k">get</span>; }   <span class="cs-c">// Queued, Running, Done, Cancelled, Failed</span>
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> Finished;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>();
+    <span class="cs-k">public</span> <span class="cs-t">Awaitable</span> <span class="cs-m">WaitAsync</span>(<span class="cs-t">CancellationToken</span> cancel = <span class="cs-k">default</span>);
 }
 
-<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CombatResult</span>
+<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowAction</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">float</span> Value { <span class="cs-k">get</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> Critical { <span class="cs-k">get</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> Missed { <span class="cs-k">get</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> Killed { <span class="cs-k">get</span>; }
-}</code></pre><h2 id="rpg-camera">RPG Camera</h2><p>Follows targets and plays timed camera shots with optional player pan and zoom.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraDirector</span> : <span class="cs-t">MonoBehaviour</span>
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> enabled;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> label;
+    <span class="cs-k">public</span> <span class="cs-t">FlowCondition</span> skipIf;
+    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-t">Awaitable</span>&lt;<span class="cs-t">FlowResult</span>&gt; <span class="cs-m">Run</span>(<span class="cs-t">FlowContext</span> context, <span class="cs-t">CancellationToken</span> cancel);
+    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">void</span> <span class="cs-m">Skip</span>(<span class="cs-t">FlowContext</span> context);
+    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">bool</span> CanSkip { <span class="cs-k">get</span>; }
+}</code></pre><h3 id="chapter-and-level">Chapter and Level</h3><p>Design direction: configure level access, completion, exits, rewards, and a copied 2.5D scene template. Runtime contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Define a chapter and its levels.</span>
+<span class="cs-c">// Set up or link a level scene.</span>
+<span class="cs-c">// Define level unlock conditions.</span>
+<span class="cs-c">// Configure objectives and exits.</span>
+<span class="cs-c">// Define completion and rewards.</span>
+<span class="cs-c">// Handle success, failure, and retry.</span>
+<span class="cs-c">// Scene and save integration is pending.</span></code></pre><h2 class="api-group">Character</h2><h3 id="character-input">Character Input</h3><p>Proposed player, bot, and custom input commands; acceptance is decided by the controller.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">struct</span> <span class="cs-t">CharacterCommandState</span>
 {
-    <span class="cs-k">public</span> <span class="cs-t">Transform</span> Target { <span class="cs-k">get</span>; }
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetTarget</span>(<span class="cs-t">Transform</span> target, <span class="cs-k">float</span> duration);
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Snap</span>();
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Pan</span>(<span class="cs-t">Vector2</span> delta);
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Zoom</span>(<span class="cs-k">float</span> steps);
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ResetPan</span>();
-    <span class="cs-k">public</span> <span class="cs-t">CameraShot</span> <span class="cs-m">Focus</span>(<span class="cs-t">Transform</span> focus, <span class="cs-k">float</span> moveDuration, <span class="cs-k">float</span> holdDuration, <span class="cs-k">float</span> returnDuration);
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Transform</span>&gt; TargetChanged;
+    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Move;
+    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Aim;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> JumpHeld;
 }
 
-<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraShot</span> : <span class="cs-t">ITimedPhase</span>
-{
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Release</span>();
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">true</span>);
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
-}</code></pre><h2 id="game-tags">Game Tags</h2><p>A proposed shared tagging API for classifying game objects with hierarchical tags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">TagHolder</span> : <span class="cs-t">MonoBehaviour</span>
-{
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">GameTag</span> tag);
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">HasExact</span>(<span class="cs-t">GameTag</span> tag);
-    <span class="cs-k">public</span> <span class="cs-t">IDisposable</span> <span class="cs-m">Add</span>(<span class="cs-t">GameTag</span> tag);
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagAdded;
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagRemoved;
-}
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">CharacterAction</span> { Jump, Dash, Interact, Attack }
 
-<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">TagRegistry</span>
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterCommandSink</span>
 {
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">FindAll</span>(<span class="cs-t">GameTag</span> tag, <span class="cs-t">List</span>&lt;<span class="cs-t">TagHolder</span>&gt; results);
-}</code></pre><h2 id="unlock">Unlock</h2><p>Proposed progression checks and claims; conditions, costs, and persistence use separate integrations.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Unlocks</span>
-{
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">IsUnlocked</span>(<span class="cs-k">string</span> id);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">CanUnlock</span>(<span class="cs-k">string</span> id);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">TryUnlock</span>(<span class="cs-k">string</span> id);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">UnlockProgress</span> <span class="cs-m">Progress</span>(<span class="cs-k">string</span> id);
-    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Unlocked;
-}
-
-<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCondition</span> { }
-<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCost</span> { }
-<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockStore</span> { }</code></pre><h2 id="character-abilities">Character Abilities</h2><p>Proposed ability availability and progression gates for the controller integration.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">AbilityAvailability</span>
+    <span class="cs-k">void</span> <span class="cs-m">SetState</span>(<span class="cs-t">CharacterCommandState</span> state);
+    <span class="cs-k">void</span> <span class="cs-m">Request</span>(<span class="cs-t">CharacterAction</span> action);
+}</code></pre><h3 id="character-abilities">Character Abilities</h3><p>Proposed ability availability and progression gates for the controller integration.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">AbilityAvailability</span>
 {
     Available, Unsupported, Disabled, Locked, Suspended, Unknown
 }
@@ -222,65 +360,62 @@
 {
     <span class="cs-t">AbilityGateState</span> <span class="cs-m">Check</span>(<span class="cs-k">string</span> abilityId);
     <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Changed;
-}</code></pre><h2 id="character-input">Character Input</h2><p>Proposed player, bot, and custom input commands; acceptance is decided by the controller.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">struct</span> <span class="cs-t">CharacterCommandState</span>
-{
-    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Move;
-    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Aim;
-    <span class="cs-k">public</span> <span class="cs-k">bool</span> JumpHeld;
-}
-
-<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">CharacterAction</span> { Jump, Dash, Interact, Attack }
-
-<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterCommandSink</span>
-{
-    <span class="cs-k">void</span> <span class="cs-m">SetState</span>(<span class="cs-t">CharacterCommandState</span> state);
-    <span class="cs-k">void</span> <span class="cs-m">Request</span>(<span class="cs-t">CharacterAction</span> action);
-}</code></pre><h2 id="character-motion-events">Character Motion Events</h2><p>Proposed motion events and snapshots for buyer-written combat and skills.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterMotionEvents</span>
+}</code></pre><h3 id="character-motion-events">Character Motion Events</h3><p>Proposed motion events and snapshots for buyer-written combat and skills.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterMotionEvents</span>
 {
     <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">JumpStarted</span>&gt; JumpStarted;
     <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GroundedChanged</span>&gt; GroundedChanged;
     <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">ClimbChanged</span>&gt; ClimbChanged;
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">DashChanged</span>&gt; DashChanged;
 }
 
 <span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterMotionState</span>
 {
     <span class="cs-t">CharacterMotionSnapshot</span> Snapshot { <span class="cs-k">get</span>; }
-}</code></pre><h2 id="gameplay-status">Gameplay Status</h2><p>Design direction: custom status effects may temporarily restrict individual actions or modify stats. API signatures and stacking rules remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
-<span class="cs-c">// Define a status for a character.</span>
-<span class="cs-c">// Select an action to restrict.</span>
-<span class="cs-c">// Add a temporary stat modifier.</span>
-<span class="cs-c">// Preserve other active restrictions.</span>
-<span class="cs-c">// Remove only effects owned by the status.</span>
-<span class="cs-c">// Configure persistence and stacking policy.</span>
-<span class="cs-c">// The controller and status system integration is pending.</span></code></pre><h2 id="chapter-and-level">Chapter and Level</h2><p>Design direction: configure level access, completion, exits, rewards, and a copied 2.5D scene template. Runtime contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
-<span class="cs-c">// Define a chapter and its levels.</span>
-<span class="cs-c">// Set up or link a level scene.</span>
-<span class="cs-c">// Define level unlock conditions.</span>
-<span class="cs-c">// Configure objectives and exits.</span>
-<span class="cs-c">// Define completion and rewards.</span>
-<span class="cs-c">// Handle success, failure, and retry.</span>
-<span class="cs-c">// Scene and save integration is pending.</span></code></pre><h2 id="random-and-rewards">Random and Rewards</h2><p>Design direction: a shared random service may support rewards, gacha, enemy drops, and shops. Selection and granting are separate operations.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
-<span class="cs-c">// Read entries from the game database.</span>
-<span class="cs-c">// Validate selection rules and weights.</span>
-<span class="cs-c">// Select results using a random context.</span>
-<span class="cs-c">// Validate eligibility and costs.</span>
-<span class="cs-c">// Commit rewards through the owning system.</span>
-<span class="cs-c">// Report success or rejection.</span>
-<span class="cs-c">// Retry and persistence rules remain open.</span></code></pre><h2 id="achievements-and-skill-trees">Achievements and Skill Trees</h2><p>Design direction: optional achievements and list or tree views of skill progression. Integration and persistence contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
-<span class="cs-c">// Define an achievement and its conditions.</span>
-<span class="cs-c">// Observe confirmed game events.</span>
-<span class="cs-c">// Track completion and optional rewards.</span>
-<span class="cs-c">// View a character's skills as a list or tree.</span>
-<span class="cs-c">// Check prerequisites and claim costs.</span>
-<span class="cs-c">// Read progression from the unlock system.</span>
-<span class="cs-c">// Save and module integration is pending.</span></code></pre><h2 id="bot-perception">Bot Perception</h2><p>Design direction: bot systems may classify permitted observations by tags and obtain facts through game-specific adapters.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+}</code></pre><h3 id="bot-perception">Bot Perception</h3><p>Design direction: bot systems may classify permitted observations by tags and obtain facts through game-specific adapters.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
 <span class="cs-c">// Apply the game's perception policy.</span>
 <span class="cs-c">// Read visible tags and permitted facts.</span>
 <span class="cs-c">// Distinguish unknown or stale data.</span>
 <span class="cs-c">// Let the game-specific brain choose a goal.</span>
 <span class="cs-c">// Submit commands to their owning systems.</span>
 <span class="cs-c">// Validate permissions at commit time.</span>
-<span class="cs-c">// Authority and network integration remain open.</span></code></pre></div>
+<span class="cs-c">// Authority and network integration remain open.</span></code></pre><h2 class="api-group">Camera and Audio</h2><h3 id="rpg-camera">RPG Camera</h3><p>Follows targets and plays timed camera shots with optional player pan and zoom.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraDirector</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CameraDirector</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Transform</span> Target { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetTarget</span>(<span class="cs-t">Transform</span> target, <span class="cs-k">float</span> duration);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Snap</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Pan</span>(<span class="cs-t">Vector2</span> delta);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Zoom</span>(<span class="cs-k">float</span> steps);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ResetPan</span>();
+    <span class="cs-k">public</span> <span class="cs-t">CameraShot</span> <span class="cs-m">Focus</span>(<span class="cs-t">Transform</span> focus, <span class="cs-k">float</span> moveDuration, <span class="cs-k">float</span> holdDuration, <span class="cs-k">float</span> returnDuration);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Transform</span>&gt; TargetChanged;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraShot</span> : <span class="cs-t">ITimedPhase</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Release</span>();   <span class="cs-c">// start returning now</span>
+    <span class="cs-k">public</span> <span class="cs-t">Awaitable</span> <span class="cs-m">WaitArrivedAsync</span>(<span class="cs-t">CancellationToken</span> cancel = <span class="cs-k">default</span>);
+    <span class="cs-k">public</span> <span class="cs-t">Awaitable</span> <span class="cs-m">WaitReturnedAsync</span>(<span class="cs-t">CancellationToken</span> cancel = <span class="cs-k">default</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">true</span>);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
+}</code></pre><h3 id="audio">Audio</h3><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameAudio</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> MusicVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> EffectsVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> UIVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Played;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key, <span class="cs-t">Vector3</span> position);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>(<span class="cs-t">AudioHandle</span> handle);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">StopAll</span>();
+}
+
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">AudioHandle</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>();
+}</code></pre></div>
 </main>
 <footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
 </body>
