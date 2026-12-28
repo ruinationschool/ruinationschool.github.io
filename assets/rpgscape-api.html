@@ -14,9 +14,9 @@
 <nav><a href="../index.html" class="on">Assets</a><a href="../docs/articles/how-to-level-design.html">Articles</a><a href="../docs/index.html">Docs</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap docs">
-<aside class="side"><strong>RPGScape</strong><a href="#game-database">Game Database</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><a href="#audio">Audio</a><a href="#actionflow">ActionFlow</a><a href="#dialogue">Dialogue</a><a href="#quest">Quest</a><a href="#combat">Combat</a><a href="#rpg-camera">RPG Camera</a></aside>
+<aside class="side"><strong>RPGScape</strong><a href="#game-database">Game Database</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><a href="#audio">Audio</a><a href="#actionflow">ActionFlow</a><a href="#dialogue">Dialogue</a><a href="#quest">Quest</a><a href="#combat">Combat</a><a href="#rpg-camera">RPG Camera</a><a href="#game-tags">Game Tags</a><a href="#unlock">Unlock</a><a href="#character-abilities">Character Abilities</a><a href="#character-input">Character Input</a><a href="#character-motion-events">Character Motion Events</a><a href="#gameplay-status">Gameplay Status</a><a href="#chapter-and-level">Chapter and Level</a><a href="#random-and-rewards">Random and Rewards</a><a href="#achievements-and-skill-trees">Achievements and Skill Trees</a><a href="#bot-perception">Bot Perception</a></aside>
 <div class="doc"><h1>RPGScape API <span class="tag">Draft</span></h1>
-<p class="lead" style="margin-left:0">A sketch of how the package is meant to be called. It is still in development, so names and signatures can change before release.</p>
+<p class="lead" style="margin-left:0">A design draft, not a released API. Names and signatures may change. Sections marked as design sketches have no callable API yet.</p>
 <p><a href="rpgscape.html">Back to RPGScape</a></p><h2 id="game-database">Game Database</h2><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">GameDatabase</span> : <span class="cs-t">ScriptableObject</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">GameEntry</span>&gt; Entries { <span class="cs-k">get</span>; }
@@ -42,7 +42,7 @@
     <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">Container</span>&gt; Containers { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-t">Equipment</span> Equipment { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">InventoryChange</span>&gt; Changed;
-    <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">Add</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
+    <span class="cs-k">public</span> <span class="cs-t">AddResult</span> <span class="cs-m">Add</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryRemove</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
     <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">Count</span>(<span class="cs-t">ItemRef</span> item);
     <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryEquip</span>(<span class="cs-t">ItemRef</span> item);
@@ -68,6 +68,8 @@
 {
     <span class="cs-k">string</span> SaveKey { <span class="cs-k">get</span>; }
     <span class="cs-k">int</span> Version { <span class="cs-k">get</span>; }
+    object <span class="cs-m">Capture</span>();
+    <span class="cs-k">void</span> <span class="cs-m">Restore</span>(<span class="cs-t">SaveData</span> data);
 }</code></pre><h2 id="audio">Audio</h2><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameAudio</span>
 {
     <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> MusicVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
@@ -84,13 +86,17 @@
 {
     <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>();
-}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowRunner</span> : <span class="cs-t">MonoBehaviour</span>
+}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">FlowRunner</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">FlowChannel</span> <span class="cs-m">Channel</span>(<span class="cs-k">string</span> name);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">RequestSkip</span>(<span class="cs-k">string</span> channel);
+}
+
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowChannel</span>
 {
     <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAction</span> action);
     <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">FlowAction</span>&gt; actions);
     <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAsset</span> asset);
-    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">RequestSkip</span>(<span class="cs-k">string</span> channel);
-    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">FlowHandle</span>&gt; Finished;
 }
 
 <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowAction</span>
@@ -168,7 +174,7 @@
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Pan</span>(<span class="cs-t">Vector2</span> delta);
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Zoom</span>(<span class="cs-k">float</span> steps);
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ResetPan</span>();
-    <span class="cs-k">public</span> <span class="cs-t">CameraShot</span> <span class="cs-m">CreateShot</span>(<span class="cs-t">Transform</span> focus, <span class="cs-k">float</span> moveDuration, <span class="cs-k">float</span> holdDuration, <span class="cs-k">float</span> returnDuration);
+    <span class="cs-k">public</span> <span class="cs-t">CameraShot</span> <span class="cs-m">Focus</span>(<span class="cs-t">Transform</span> focus, <span class="cs-k">float</span> moveDuration, <span class="cs-k">float</span> holdDuration, <span class="cs-k">float</span> returnDuration);
     <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Transform</span>&gt; TargetChanged;
 }
 
@@ -178,7 +184,103 @@
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Release</span>();
     <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">true</span>);
     <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
-}</code></pre></div>
+}</code></pre><h2 id="game-tags">Game Tags</h2><p>A proposed shared tagging API for classifying game objects with hierarchical tags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">TagHolder</span> : <span class="cs-t">MonoBehaviour</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">HasExact</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-t">IDisposable</span> <span class="cs-m">Add</span>(<span class="cs-t">GameTag</span> tag);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagAdded;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GameTag</span>&gt; TagRemoved;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">TagRegistry</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">FindAll</span>(<span class="cs-t">GameTag</span> tag, <span class="cs-t">List</span>&lt;<span class="cs-t">TagHolder</span>&gt; results);
+}</code></pre><h2 id="unlock">Unlock</h2><p>Proposed progression checks and claims; conditions, costs, and persistence use separate integrations.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Unlocks</span>
+{
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">IsUnlocked</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">CanUnlock</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">TryUnlock</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">UnlockProgress</span> <span class="cs-m">Progress</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Unlocked;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCondition</span> { }
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockCost</span> { }
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IUnlockStore</span> { }</code></pre><h2 id="character-abilities">Character Abilities</h2><p>Proposed ability availability and progression gates for the controller integration.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">AbilityAvailability</span>
+{
+    Available, Unsupported, Disabled, Locked, Suspended, Unknown
+}
+
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterAbilityAccess</span>
+{
+    <span class="cs-t">AbilityAvailability</span> <span class="cs-m">GetAvailability</span>(<span class="cs-k">string</span> abilityId);
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>, <span class="cs-t">AbilityAvailability</span>&gt; AvailabilityChanged;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">IAbilityProgressionGate</span>
+{
+    <span class="cs-t">AbilityGateState</span> <span class="cs-m">Check</span>(<span class="cs-k">string</span> abilityId);
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Changed;
+}</code></pre><h2 id="character-input">Character Input</h2><p>Proposed player, bot, and custom input commands; acceptance is decided by the controller.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">struct</span> <span class="cs-t">CharacterCommandState</span>
+{
+    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Move;
+    <span class="cs-k">public</span> <span class="cs-t">Vector2</span> Aim;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> JumpHeld;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">CharacterAction</span> { Jump, Dash, Interact, Attack }
+
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterCommandSink</span>
+{
+    <span class="cs-k">void</span> <span class="cs-m">SetState</span>(<span class="cs-t">CharacterCommandState</span> state);
+    <span class="cs-k">void</span> <span class="cs-m">Request</span>(<span class="cs-t">CharacterAction</span> action);
+}</code></pre><h2 id="character-motion-events">Character Motion Events</h2><p>Proposed motion events and snapshots for buyer-written combat and skills.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterMotionEvents</span>
+{
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">JumpStarted</span>&gt; JumpStarted;
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">GroundedChanged</span>&gt; GroundedChanged;
+    <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">ClimbChanged</span>&gt; ClimbChanged;
+}
+
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ICharacterMotionState</span>
+{
+    <span class="cs-t">CharacterMotionSnapshot</span> Snapshot { <span class="cs-k">get</span>; }
+}</code></pre><h2 id="gameplay-status">Gameplay Status</h2><p>Design direction: custom status effects may temporarily restrict individual actions or modify stats. API signatures and stacking rules remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Define a status for a character.</span>
+<span class="cs-c">// Select an action to restrict.</span>
+<span class="cs-c">// Add a temporary stat modifier.</span>
+<span class="cs-c">// Preserve other active restrictions.</span>
+<span class="cs-c">// Remove only effects owned by the status.</span>
+<span class="cs-c">// Configure persistence and stacking policy.</span>
+<span class="cs-c">// The controller and status system integration is pending.</span></code></pre><h2 id="chapter-and-level">Chapter and Level</h2><p>Design direction: configure level access, completion, exits, rewards, and a copied 2.5D scene template. Runtime contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Define a chapter and its levels.</span>
+<span class="cs-c">// Set up or link a level scene.</span>
+<span class="cs-c">// Define level unlock conditions.</span>
+<span class="cs-c">// Configure objectives and exits.</span>
+<span class="cs-c">// Define completion and rewards.</span>
+<span class="cs-c">// Handle success, failure, and retry.</span>
+<span class="cs-c">// Scene and save integration is pending.</span></code></pre><h2 id="random-and-rewards">Random and Rewards</h2><p>Design direction: a shared random service may support rewards, gacha, enemy drops, and shops. Selection and granting are separate operations.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Read entries from the game database.</span>
+<span class="cs-c">// Validate selection rules and weights.</span>
+<span class="cs-c">// Select results using a random context.</span>
+<span class="cs-c">// Validate eligibility and costs.</span>
+<span class="cs-c">// Commit rewards through the owning system.</span>
+<span class="cs-c">// Report success or rejection.</span>
+<span class="cs-c">// Retry and persistence rules remain open.</span></code></pre><h2 id="achievements-and-skill-trees">Achievements and Skill Trees</h2><p>Design direction: optional achievements and list or tree views of skill progression. Integration and persistence contracts remain open.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Define an achievement and its conditions.</span>
+<span class="cs-c">// Observe confirmed game events.</span>
+<span class="cs-c">// Track completion and optional rewards.</span>
+<span class="cs-c">// View a character's skills as a list or tree.</span>
+<span class="cs-c">// Check prerequisites and claim costs.</span>
+<span class="cs-c">// Read progression from the unlock system.</span>
+<span class="cs-c">// Save and module integration is pending.</span></code></pre><h2 id="bot-perception">Bot Perception</h2><p>Design direction: bot systems may classify permitted observations by tags and obtain facts through game-specific adapters.</p><pre><code><span class="cs-c">// Design sketch; no callable API yet.</span>
+<span class="cs-c">// Apply the game's perception policy.</span>
+<span class="cs-c">// Read visible tags and permitted facts.</span>
+<span class="cs-c">// Distinguish unknown or stale data.</span>
+<span class="cs-c">// Let the game-specific brain choose a goal.</span>
+<span class="cs-c">// Submit commands to their owning systems.</span>
+<span class="cs-c">// Validate permissions at commit time.</span>
+<span class="cs-c">// Authority and network integration remain open.</span></code></pre></div>
 </main>
 <footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
 </body>
