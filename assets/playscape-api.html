@@ -6,7 +6,7 @@
 <title>PlayScape API draft - Ruination School</title>
 <meta name="description" content="Draft API of PlayScape, a Unity asset in development.">
 <link rel="icon" href="../img/logo.png">
-<link rel="stylesheet" href="../style.css?v=762812531">
+<link rel="stylesheet" href="../style.css?v=739481530">
 </head>
 <body>
 <header><div class="wrap">
@@ -17,180 +17,180 @@
 <aside class="side"><strong>PlayScape</strong><a href="#sprite-highlight">Sprite Highlight</a><a href="#interaction-prompt">Interaction Prompt</a><a href="#off-screen-indicator">Off-Screen Indicator</a><a href="#health-bar">Health Bar</a><a href="#damage-number">Damage Number</a><a href="#hit-flash">Hit Flash</a><a href="#skill-indicator">Skill Indicator</a><a href="#path-indicator">Path Indicator</a><a href="#trajectory-preview">Trajectory Preview</a><a href="#ping-anything">Ping Anything</a><a href="#notifications">Notifications</a></aside>
 <div class="doc"><h1>PlayScape API <span class="tag">Draft</span></h1>
 <p class="lead" style="margin-left:0">A sketch of how the package is meant to be called. It is still in development, so names and signatures can change before release.</p>
-<p><a href="playscape.html">Back to PlayScape</a></p><h2 id="sprite-highlight">Sprite Highlight</h2><p>Highlights a sprite with a configurable outline and optional timed fade.</p><pre><code>public sealed class SpriteHighlight : MonoBehaviour, ITimedPhase
+<p><a href="playscape.html">Back to PlayScape</a></p><h2 id="sprite-highlight">Sprite Highlight</h2><p>Highlights a sprite with a configurable outline and optional timed fade.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">SpriteHighlight</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">ITimedPhase</span>
 {
-    public Color color;
-    public float emissionIntensity;
-    public float width;
-    public float softness;
-    public Color fillColor;
-    public float pulseAmount;
-    public float pulseSpeed;
-    public bool useFade;
-    public float InDuration { get; set; }
-    public float HoldDuration { get; set; }
-    public float OutDuration { get; set; }
-    public float Value { get; }
-    public event Action&lt;Phase&gt; PhaseChanged;
-    public event Action&lt;PhaseResult&gt; Ended;
-    public void Play();
-    public void Finish(bool immediate = false);
-    public void Cancel(bool immediate = false);
-}</code></pre><h2 id="interaction-prompt">Interaction Prompt</h2><p>Shows an interaction label and optional progress above a world object.</p><pre><code>public sealed class InteractionPrompt : MonoBehaviour, ITimedPhase, IUIFeedback, IUIFeedbackVisibility
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> color;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> emissionIntensity;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> width;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> softness;
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> fillColor;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> pulseAmount;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> pulseSpeed;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> useFade;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> InDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> HoldDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> OutDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Value { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Phase</span>&gt; PhaseChanged;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Finish</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+}</code></pre><h2 id="interaction-prompt">Interaction Prompt</h2><p>Shows an interaction label and optional progress above a world object.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">InteractionPrompt</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">ITimedPhase</span>, <span class="cs-t">IUIFeedback</span>, <span class="cs-t">IUIFeedbackVisibility</span>
 {
-    public string label;
-    public string keyText;
-    public Sprite icon;
-    public Vector3 worldOffset;
-    public float Progress { get; }
-    public float InDuration { get; set; }
-    public float HoldDuration { get; set; }
-    public float OutDuration { get; set; }
-    public event Action&lt;Phase&gt; PhaseChanged;
-    public event Action&lt;PhaseResult&gt; Ended;
-    public void SetProgress(float value);
-    public void Play();
-    public void Finish(bool immediate = false);
-    public void Cancel(bool immediate = false);
-    public void Fire(string id);
-    public void Set(string id, bool active);
-}</code></pre><h2 id="off-screen-indicator">Off-Screen Indicator</h2><p>Points to tracked targets beyond the camera view and can show their progress.</p><pre><code>public sealed class OffscreenTarget : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-k">string</span> label;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> keyText;
+    <span class="cs-k">public</span> <span class="cs-t">Sprite</span> icon;
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> worldOffset;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> InDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> HoldDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> OutDuration { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Phase</span>&gt; PhaseChanged;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetProgress</span>(<span class="cs-k">float</span> value);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Finish</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+}</code></pre><h2 id="off-screen-indicator">Off-Screen Indicator</h2><p>Points to tracked targets beyond the camera view and can show their progress.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">OffscreenTarget</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public Sprite icon;
-    public string displayName;
-    public Color tint;
-    public Vector3 worldOffset;
-    public OffscreenNumberMode numberMode;
-    public OffscreenOnScreenMode onScreenMode;
-    public bool useFade;
-    public float fadeInDuration;
-    public float holdDuration;
-    public float fadeOutDuration;
-    public float Current { get; }
-    public float Max { get; }
-    public float Progress { get; }
-    public bool IsPlaying { get; }
-    public UnityEvent onCountdownFinished;
-    public OffscreenTargetEvent onIndicatorClicked;
-    public void SetProgress(float value, float maximum);
-    public void StartCountdown(float seconds);
-    public void StopCountdown();
-    public void NotifyHit(float duration = 0.18f);
-    public void Play();
-    public void Hide();
-}</code></pre><h2 id="health-bar">Health Bar</h2><p>Displays a current and maximum value as a world-space or screen-space health bar.</p><pre><code>public sealed class HealthBar : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-t">Sprite</span> icon;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> displayName;
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> tint;
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> worldOffset;
+    <span class="cs-k">public</span> <span class="cs-t">OffscreenNumberMode</span> numberMode;
+    <span class="cs-k">public</span> <span class="cs-t">OffscreenOnScreenMode</span> onScreenMode;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> useFade;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> fadeInDuration;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> holdDuration;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> fadeOutDuration;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Max { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">UnityEvent</span> onCountdownFinished;
+    <span class="cs-k">public</span> <span class="cs-t">OffscreenTargetEvent</span> onIndicatorClicked;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetProgress</span>(<span class="cs-k">float</span> value, <span class="cs-k">float</span> maximum);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">StartCountdown</span>(<span class="cs-k">float</span> seconds);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">StopCountdown</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">NotifyHit</span>(<span class="cs-k">float</span> duration = <span class="cs-n">0.18f</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Hide</span>();
+}</code></pre><h2 id="health-bar">Health Bar</h2><p>Displays a current and maximum value as a world-space or screen-space health bar.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">HealthBar</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public Vector3 offset;
-    public HealthBarStyle style;
-    public float Current { get; }
-    public float Max { get; }
-    public float Progress { get; }
-    public event Action&lt;float, float&gt; ValueChanged;
-    public void SetValue(float current, float max);
-    public void SetValueInstant(float current, float max);
-    public void Show();
-    public void Hide();
-    public void Fire(string id);
-    public void Set(string id, bool active);
-}</code></pre><h2 id="damage-number">Damage Number</h2><p>Spawns a pooled damage value at a world position.</p><pre><code>public sealed class DamageNumberSpawner : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> offset;
+    <span class="cs-k">public</span> <span class="cs-t">HealthBarStyle</span> style;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Max { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">float</span>, <span class="cs-k">float</span>&gt; ValueChanged;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetValue</span>(<span class="cs-k">float</span> current, <span class="cs-k">float</span> max);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetValueInstant</span>(<span class="cs-k">float</span> current, <span class="cs-k">float</span> max);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Hide</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+}</code></pre><h2 id="damage-number">Damage Number</h2><p>Spawns a pooled damage value at a world position.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DamageNumberSpawner</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public DamageNumberStyle defaultStyle;
-    public int capacity;
-    public bool isDebug;
-    public event Action&lt;float, Vector3&gt; NumberShown;
-    public void Show(float value, Vector3 worldPosition, DamageNumberStyle style = null);
-    public void Show(int value, Vector3 worldPosition, DamageNumberStyle style = null);
-    public void Fire(string id);
-    public void Set(string id, bool active);
-    public void Clear();
-    public int ActiveCount { get; }
-}</code></pre><h2 id="hit-flash">Hit Flash</h2><p>Briefly flashes a sprite when it takes a hit.</p><pre><code>public sealed class HitFlash : MonoBehaviour, IUIFeedback
+    <span class="cs-k">public</span> <span class="cs-t">DamageNumberStyle</span> defaultStyle;
+    <span class="cs-k">public</span> <span class="cs-k">int</span> capacity;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> isDebug;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">float</span>, <span class="cs-t">Vector3</span>&gt; NumberShown;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>(<span class="cs-k">float</span> value, <span class="cs-t">Vector3</span> worldPosition, <span class="cs-t">DamageNumberStyle</span> style = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>(<span class="cs-k">int</span> value, <span class="cs-t">Vector3</span> worldPosition, <span class="cs-t">DamageNumberStyle</span> style = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Clear</span>();
+    <span class="cs-k">public</span> <span class="cs-k">int</span> ActiveCount { <span class="cs-k">get</span>; }
+}</code></pre><h2 id="hit-flash">Hit Flash</h2><p>Briefly flashes a sprite when it takes a hit.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">HitFlash</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">IUIFeedback</span>
 {
-    public Color color;
-    public float emissionIntensity;
-    public float duration;
-    public int count;
-    public bool isDebug;
-    public bool IsPlaying { get; }
-    public event Action FlashStarted;
-    public event Action FlashEnded;
-    public void Flash();
-    public void Fire(string id);
-    public void Set(string id, bool active);
-    public void Cancel();
-}</code></pre><h2 id="skill-indicator">Skill Indicator</h2><p>Shows the area, direction, or progress of a skill on a ground or screen plane.</p><pre><code>public sealed class SkillIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> color;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> emissionIntensity;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> duration;
+    <span class="cs-k">public</span> <span class="cs-k">int</span> count;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> isDebug;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> FlashStarted;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> FlashEnded;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Flash</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>();
+}</code></pre><h2 id="skill-indicator">Skill Indicator</h2><p>Shows the area, direction, or progress of a skill on a ground or screen plane.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">SkillIndicator</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">ITimedPhase</span>, <span class="cs-t">IUIFeedback</span>
 {
-    public SkillIndicatorShape shape;
-    public SkillIndicatorPlane plane;
-    public float radius;
-    public float innerRadius;
-    public float angle;
-    public float length;
-    public float width;
-    public Color color;
-    public float emissionIntensity;
-    public int sortingLayer;
-    public float Progress { get; }
-    public void SetDirection(Vector3 direction);
-    public void SetProgress(float value);
-    public void Play();
-    public void Finish(bool immediate = false);
-    public void Fire(string id);
-    public void Set(string id, bool active);
-}</code></pre><h2 id="path-indicator">Path Indicator</h2><p>Draws a path through world points or waypoints and can follow a target.</p><pre><code>public sealed class PathIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+    <span class="cs-k">public</span> <span class="cs-t">SkillIndicatorShape</span> shape;
+    <span class="cs-k">public</span> <span class="cs-t">SkillIndicatorPlane</span> plane;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> radius;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> innerRadius;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> angle;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> length;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> width;
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> color;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> emissionIntensity;
+    <span class="cs-k">public</span> <span class="cs-k">int</span> sortingLayer;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetDirection</span>(<span class="cs-t">Vector3</span> direction);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetProgress</span>(<span class="cs-k">float</span> value);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Finish</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+}</code></pre><h2 id="path-indicator">Path Indicator</h2><p>Draws a path through world points or waypoints and can follow a target.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">PathIndicator</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">ITimedPhase</span>, <span class="cs-t">IUIFeedback</span>
 {
-    public Transform follower;
-    public float flowSpeed;
-    public float width;
-    public Color color;
-    public float emissionIntensity;
-    public float Progress { get; }
-    public event Action PathCompleted;
-    public void SetPoints(IReadOnlyList&lt;Vector3&gt; points);
-    public void SetWaypoints(Transform[] waypoints);
-    public void Play();
-    public void Finish(bool immediate = false);
-    public void Cancel(bool immediate = false);
-    public void Fire(string id);
-    public void Set(string id, bool active);
-}</code></pre><h2 id="trajectory-preview">Trajectory Preview</h2><p>Previews a projectile path and reports its predicted collision point.</p><pre><code>public sealed class TrajectoryPreview : MonoBehaviour, ITimedPhase, IUIFeedback
+    <span class="cs-k">public</span> <span class="cs-t">Transform</span> follower;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> flowSpeed;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> width;
+    <span class="cs-k">public</span> <span class="cs-t">Color</span> color;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> emissionIntensity;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Progress { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> PathCompleted;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetPoints</span>(<span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">Vector3</span>&gt; points);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetWaypoints</span>(<span class="cs-t">Transform</span>[] waypoints);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Finish</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+}</code></pre><h2 id="trajectory-preview">Trajectory Preview</h2><p>Previews a projectile path and reports its predicted collision point.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">TrajectoryPreview</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">ITimedPhase</span>, <span class="cs-t">IUIFeedback</span>
 {
-    public float gravityScale;
-    public TrajectoryPhysics physics;
-    public LayerMask collisionMask;
-    public float maxTime;
-    public Vector3 HitPoint { get; }
-    public bool HasHit { get; }
-    public event Action&lt;Vector3&gt; HitPointChanged;
-    public void Show(Vector3 origin, Vector3 velocity);
-    public void Play();
-    public void Finish(bool immediate = false);
-    public void Cancel(bool immediate = false);
-    public void Fire(string id);
-    public void Set(string id, bool active);
-}</code></pre><h2 id="ping-anything">Ping Anything</h2><p>Triggers feedback on a target or displays a marker at a target or world point.</p><pre><code>public static class PlayScapePing
+    <span class="cs-k">public</span> <span class="cs-k">float</span> gravityScale;
+    <span class="cs-k">public</span> <span class="cs-t">TrajectoryPhysics</span> physics;
+    <span class="cs-k">public</span> <span class="cs-t">LayerMask</span> collisionMask;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> maxTime;
+    <span class="cs-k">public</span> <span class="cs-t">Vector3</span> HitPoint { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> HasHit { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Vector3</span>&gt; HitPointChanged;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>(<span class="cs-t">Vector3</span> origin, <span class="cs-t">Vector3</span> velocity);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Finish</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">false</span>);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Fire</span>(<span class="cs-k">string</span> id);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Set</span>(<span class="cs-k">string</span> id, <span class="cs-k">bool</span> active);
+}</code></pre><h2 id="ping-anything">Ping Anything</h2><p>Triggers feedback on a target or displays a marker at a target or world point.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">PlayScapePing</span>
 {
-    public const string FeedbackId = &quot;Ping&quot;;
-    public static IReadOnlyList&lt;PingInfo&gt; Active { get; }
-    public static int MaxActive { get; set; }
-    public static event Action&lt;PingInfo&gt; Pinged;
-    public static PingInfo At(GameObject target, PingStyle style = null);
-    public static PingInfo At(Vector3 worldPosition, PingStyle style = null);
-    public static int Tag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
-    public static int UnityTag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
-    public static void Cancel(GameObject target);
-    public static void CancelAll();
-}</code></pre><h2 id="notifications">Notifications</h2><p>Queues short player-facing messages and larger announcements.</p><pre><code>public static class Notify
+    <span class="cs-k">public</span> <span class="cs-k">const</span> <span class="cs-k">string</span> FeedbackId = <span class="cs-s">"Ping"</span>;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">PingInfo</span>&gt; Active { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">int</span> MaxActive { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PingInfo</span>&gt; Pinged;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">PingInfo</span> <span class="cs-m">At</span>(<span class="cs-t">GameObject</span> target, <span class="cs-t">PingStyle</span> style = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">PingInfo</span> <span class="cs-m">At</span>(<span class="cs-t">Vector3</span> worldPosition, <span class="cs-t">PingStyle</span> style = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">int</span> <span class="cs-m">Tag</span>(<span class="cs-k">string</span> tag, <span class="cs-t">PingStyle</span> style = <span class="cs-k">null</span>, <span class="cs-k">int</span> nearest = <span class="cs-n">0</span>, <span class="cs-t">Vector3</span>? origin = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">int</span> <span class="cs-m">UnityTag</span>(<span class="cs-k">string</span> tag, <span class="cs-t">PingStyle</span> style = <span class="cs-k">null</span>, <span class="cs-k">int</span> nearest = <span class="cs-n">0</span>, <span class="cs-t">Vector3</span>? origin = <span class="cs-k">null</span>);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-t">GameObject</span> target);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">CancelAll</span>();
+}</code></pre><h2 id="notifications">Notifications</h2><p>Queues short player-facing messages and larger announcements.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Notify</span>
 {
-    public static event Action&lt;NotifyInfo&gt; Shown;
-    public static event Action&lt;NotifyInfo&gt; Dismissed;
-    public static void Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast);
-    public static void Show(string message, Sprite icon, string mergeKey, int amount);
-    public static void Hold();
-    public static void Release();
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">NotifyInfo</span>&gt; Shown;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">NotifyInfo</span>&gt; Dismissed;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>(<span class="cs-k">string</span> message, <span class="cs-t">Sprite</span> icon = <span class="cs-k">null</span>, <span class="cs-t">NotifyKind</span> kind = NotifyKind.Toast);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Show</span>(<span class="cs-k">string</span> message, <span class="cs-t">Sprite</span> icon, <span class="cs-k">string</span> mergeKey, <span class="cs-k">int</span> amount);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Hold</span>();
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Release</span>();
 }
 
-public enum NotifyKind
+<span class="cs-k">public</span> <span class="cs-k">enum</span> <span class="cs-t">NotifyKind</span>
 {
     Toast,
     Big

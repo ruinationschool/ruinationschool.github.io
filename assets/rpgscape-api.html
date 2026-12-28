@@ -6,7 +6,7 @@
 <title>RPGScape API draft - Ruination School</title>
 <meta name="description" content="Draft API of RPGScape, a Unity asset in development.">
 <link rel="icon" href="../img/logo.png">
-<link rel="stylesheet" href="../style.css?v=762812531">
+<link rel="stylesheet" href="../style.css?v=739481530">
 </head>
 <body>
 <header><div class="wrap">
@@ -17,167 +17,167 @@
 <aside class="side"><strong>RPGScape</strong><a href="#game-database">Game Database</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><a href="#audio">Audio</a><a href="#actionflow">ActionFlow</a><a href="#dialogue">Dialogue</a><a href="#quest">Quest</a><a href="#combat">Combat</a><a href="#rpg-camera">RPG Camera</a></aside>
 <div class="doc"><h1>RPGScape API <span class="tag">Draft</span></h1>
 <p class="lead" style="margin-left:0">A sketch of how the package is meant to be called. It is still in development, so names and signatures can change before release.</p>
-<p><a href="rpgscape.html">Back to RPGScape</a></p><h2 id="game-database">Game Database</h2><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code>public sealed class GameDatabase : ScriptableObject
+<p><a href="rpgscape.html">Back to RPGScape</a></p><h2 id="game-database">Game Database</h2><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">GameDatabase</span> : <span class="cs-t">ScriptableObject</span>
 {
-    public IReadOnlyList&lt;GameEntry&gt; Entries { get; }
-    public bool TryGet(ulong id, out GameEntry entry);
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">GameEntry</span>&gt; Entries { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryGet</span>(<span class="cs-k">ulong</span> id, <span class="cs-k">out</span> <span class="cs-t">GameEntry</span> entry);
 }
 
-public sealed class GameActor : MonoBehaviour
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">GameActor</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public bool Has(ItemRef item);
-    public bool Has(ItemRef item, int count);
-    public bool Has(SkillRef skill);
-    public bool Has(ClassRef characterClass);
-    public StatRef Stat(StatId stat);
-    public void Learn(SkillRef skill);
-    public event Action&lt;StatRef&gt; StatChanged;
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">ItemRef</span> item);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">ClassRef</span> characterClass);
+    <span class="cs-k">public</span> <span class="cs-t">StatRef</span> <span class="cs-m">Stat</span>(<span class="cs-t">StatId</span> stat);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Learn</span>(<span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">StatRef</span>&gt; StatChanged;
 }
 
-public abstract class GameCondition
+<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">GameCondition</span>
 {
-    public abstract bool Evaluate(GameActor actor);
-}</code></pre><h2 id="inventory">Inventory</h2><p>Stores item stacks, equipment, and item-specific values on an actor.</p><pre><code>public sealed class Inventory : MonoBehaviour, IItemSource
+    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">bool</span> <span class="cs-m">Evaluate</span>(<span class="cs-t">GameActor</span> actor);
+}</code></pre><h2 id="inventory">Inventory</h2><p>Stores item stacks, equipment, and item-specific values on an actor.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">Inventory</span> : <span class="cs-t">MonoBehaviour</span>, <span class="cs-t">IItemSource</span>
 {
-    public IReadOnlyList&lt;Container&gt; Containers { get; }
-    public Equipment Equipment { get; }
-    public event Action&lt;InventoryChange&gt; Changed;
-    public int Add(ItemRef item, int count = 1);
-    public bool TryRemove(ItemRef item, int count = 1);
-    public int Count(ItemRef item);
-    public bool TryEquip(ItemRef item);
-    public bool TryUnequip(EquipmentSlot slot);
-    public bool TryUse(ItemRef item);
-    public InventorySnapshot Capture();
-    public void Restore(InventorySnapshot snapshot);
-}</code></pre><h2 id="save-system">Save System</h2><p>Saves and restores game state in named slots and exposes game-wide flags.</p><pre><code>public static class GameSave
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">Container</span>&gt; Containers { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-t">Equipment</span> Equipment { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">InventoryChange</span>&gt; Changed;
+    <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">Add</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryRemove</span>(<span class="cs-t">ItemRef</span> item, <span class="cs-k">int</span> count = <span class="cs-n">1</span>);
+    <span class="cs-k">public</span> <span class="cs-k">int</span> <span class="cs-m">Count</span>(<span class="cs-t">ItemRef</span> item);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryEquip</span>(<span class="cs-t">ItemRef</span> item);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryUnequip</span>(<span class="cs-t">EquipmentSlot</span> slot);
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> <span class="cs-m">TryUse</span>(<span class="cs-t">ItemRef</span> item);
+    <span class="cs-k">public</span> <span class="cs-t">InventorySnapshot</span> <span class="cs-m">Capture</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Restore</span>(<span class="cs-t">InventorySnapshot</span> snapshot);
+}</code></pre><h2 id="save-system">Save System</h2><p>Saves and restores game state in named slots and exposes game-wide flags.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameSave</span>
 {
-    public static event Action&lt;int&gt; Saving;
-    public static event Action&lt;SaveResult&gt; Saved;
-    public static event Action&lt;int&gt; Loading;
-    public static event Action&lt;LoadResult&gt; Loaded;
-    public static IReadOnlyList&lt;SaveSlotInfo&gt; Slots { get; }
-    public static Task&lt;SaveResult&gt; SaveAsync(int slot);
-    public static Task&lt;LoadResult&gt; LoadAsync(int slot);
-    public static Task&lt;bool&gt; DeleteAsync(int slot);
-    public static void RequestAutoSave(string reason);
-    public static SaveFlags Flags { get; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">int</span>&gt; Saving;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">SaveResult</span>&gt; Saved;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">int</span>&gt; Loading;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">LoadResult</span>&gt; Loaded;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">SaveSlotInfo</span>&gt; Slots { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">Task</span>&lt;<span class="cs-t">SaveResult</span>&gt; <span class="cs-m">SaveAsync</span>(<span class="cs-k">int</span> slot);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">Task</span>&lt;<span class="cs-t">LoadResult</span>&gt; <span class="cs-m">LoadAsync</span>(<span class="cs-k">int</span> slot);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">Task</span>&lt;<span class="cs-k">bool</span>&gt; <span class="cs-m">DeleteAsync</span>(<span class="cs-k">int</span> slot);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">RequestAutoSave</span>(<span class="cs-k">string</span> reason);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">SaveFlags</span> Flags { <span class="cs-k">get</span>; }
 }
 
-public interface ISaveable
+<span class="cs-k">public</span> <span class="cs-k">interface</span> <span class="cs-t">ISaveable</span>
 {
-    string SaveKey { get; }
-    int Version { get; }
-}</code></pre><h2 id="audio">Audio</h2><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code>public static class GameAudio
+    <span class="cs-k">string</span> SaveKey { <span class="cs-k">get</span>; }
+    <span class="cs-k">int</span> Version { <span class="cs-k">get</span>; }
+}</code></pre><h2 id="audio">Audio</h2><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">GameAudio</span>
 {
-    public static float MusicVolume { get; set; }
-    public static float EffectsVolume { get; set; }
-    public static float UIVolume { get; set; }
-    public static event Action&lt;string&gt; Played;
-    public static AudioHandle Play(string key);
-    public static AudioHandle Play(string key, Vector3 position);
-    public static void Stop(AudioHandle handle);
-    public static void StopAll();
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> MusicVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> EffectsVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">float</span> UIVolume { <span class="cs-k">get</span>; <span class="cs-k">set</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-k">string</span>&gt; Played;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">AudioHandle</span> <span class="cs-m">Play</span>(<span class="cs-k">string</span> key, <span class="cs-t">Vector3</span> position);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>(<span class="cs-t">AudioHandle</span> handle);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">StopAll</span>();
 }
 
-public sealed class AudioHandle
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">AudioHandle</span>
 {
-    public bool IsPlaying { get; }
-    public void Stop();
-}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code>public sealed class FlowRunner : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>();
+}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">FlowRunner</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public FlowHandle Enqueue(FlowAction action);
-    public FlowHandle Enqueue(IReadOnlyList&lt;FlowAction&gt; actions);
-    public FlowHandle Enqueue(FlowAsset asset);
-    public void RequestSkip(string channel);
-    public event Action&lt;FlowHandle&gt; Finished;
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAction</span> action);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">FlowAction</span>&gt; actions);
+    <span class="cs-k">public</span> <span class="cs-t">FlowHandle</span> <span class="cs-m">Enqueue</span>(<span class="cs-t">FlowAsset</span> asset);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">RequestSkip</span>(<span class="cs-k">string</span> channel);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">FlowHandle</span>&gt; Finished;
 }
 
-public abstract class FlowAction
+<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowAction</span>
 {
-    public bool enabled;
-    public string label;
-    public abstract Awaitable&lt;FlowResult&gt; Run(FlowContext context, CancellationToken cancel);
-    public virtual void Skip(FlowContext context);
-    public virtual bool CanSkip { get; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> enabled;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> label;
+    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-t">Awaitable</span>&lt;<span class="cs-t">FlowResult</span>&gt; <span class="cs-m">Run</span>(<span class="cs-t">FlowContext</span> context, <span class="cs-t">CancellationToken</span> cancel);
+    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">void</span> <span class="cs-m">Skip</span>(<span class="cs-t">FlowContext</span> context);
+    <span class="cs-k">public</span> <span class="cs-k">virtual</span> <span class="cs-k">bool</span> CanSkip { <span class="cs-k">get</span>; }
 }
 
-public abstract class FlowCondition
+<span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">class</span> <span class="cs-t">FlowCondition</span>
 {
-    public abstract bool Evaluate(FlowContext context);
-}</code></pre><h2 id="dialogue">Dialogue</h2><p>Plays dialogue lines and presents choices that can jump to labeled lines.</p><pre><code>public sealed class DialoguePlayer : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-k">abstract</span> <span class="cs-k">bool</span> <span class="cs-m">Evaluate</span>(<span class="cs-t">FlowContext</span> context);
+}</code></pre><h2 id="dialogue">Dialogue</h2><p>Plays dialogue lines and presents choices that can jump to labeled lines.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DialoguePlayer</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public DialogueAsset Current { get; }
-    public int CurrentLine { get; }
-    public bool IsPlaying { get; }
-    public event Action&lt;DialogueLine&gt; LineShown;
-    public event Action&lt;DialogueChoice&gt; ChoiceRequested;
-    public event Action Ended;
-    public void Play(DialogueAsset dialogue);
-    public void Continue();
-    public void Choose(string label);
-    public void Stop();
+    <span class="cs-k">public</span> <span class="cs-t">DialogueAsset</span> Current { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">int</span> CurrentLine { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> IsPlaying { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">DialogueLine</span>&gt; LineShown;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">DialogueChoice</span>&gt; ChoiceRequested;
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span> Ended;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>(<span class="cs-t">DialogueAsset</span> dialogue);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Continue</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Choose</span>(<span class="cs-k">string</span> label);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Stop</span>();
 }
 
-public sealed class DialogueAsset : ScriptableObject
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">DialogueAsset</span> : <span class="cs-t">ScriptableObject</span>
 {
-    public IReadOnlyList&lt;DialogueLine&gt; Lines { get; }
-}</code></pre><h2 id="quest">Quest</h2><p>Tracks quest goals, requirements, progress, and rewards.</p><pre><code>public sealed class QuestAsset : ScriptableObject
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">DialogueLine</span>&gt; Lines { <span class="cs-k">get</span>; }
+}</code></pre><h2 id="quest">Quest</h2><p>Tracks quest goals, requirements, progress, and rewards.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">QuestAsset</span> : <span class="cs-t">ScriptableObject</span>
 {
-    public string displayName;
-    public string description;
-    public IReadOnlyList&lt;QuestGoal&gt; Goals { get; }
+    <span class="cs-k">public</span> <span class="cs-k">string</span> displayName;
+    <span class="cs-k">public</span> <span class="cs-k">string</span> description;
+    <span class="cs-k">public</span> <span class="cs-t">IReadOnlyList</span>&lt;<span class="cs-t">QuestGoal</span>&gt; Goals { <span class="cs-k">get</span>; }
 }
 
-public static class Quests
+<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Quests</span>
 {
-    public static event Action&lt;QuestProgress&gt; Progressed;
-    public static event Action&lt;QuestProgress&gt; Completed;
-    public static bool Accept(QuestAsset quest);
-    public static void Report(string tag, int amount);
-    public static bool Has(QuestAsset quest);
-    public static QuestState State(QuestAsset quest);
-    public static bool ClaimReward(QuestAsset quest);
-}</code></pre><h2 id="combat">Combat</h2><p>Applies a combat formula and returns a breakdown of the result.</p><pre><code>public sealed class CombatFormula : ScriptableObject
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Progressed;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">QuestProgress</span>&gt; Completed;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Accept</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">void</span> <span class="cs-m">Report</span>(<span class="cs-k">string</span> tag, <span class="cs-k">int</span> amount);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">Has</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">QuestState</span> <span class="cs-m">State</span>(<span class="cs-t">QuestAsset</span> quest);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">bool</span> <span class="cs-m">ClaimReward</span>(<span class="cs-t">QuestAsset</span> quest);
+}</code></pre><h2 id="combat">Combat</h2><p>Applies a combat formula and returns a breakdown of the result.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CombatFormula</span> : <span class="cs-t">ScriptableObject</span>
 {
-    public float damageScale;
-    public float healingScale;
-    public float criticalChance;
-    public float criticalMultiplier;
-    public float defenseScale;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> damageScale;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> healingScale;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> criticalChance;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> criticalMultiplier;
+    <span class="cs-k">public</span> <span class="cs-k">float</span> defenseScale;
 }
 
-public static class Combat
+<span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">class</span> <span class="cs-t">Combat</span>
 {
-    public static event Action&lt;CombatResult&gt; Applied;
-    public static CombatResult Apply(GameActor attacker, GameActor target, SkillRef skill);
-    public static CombatResult Apply(GameActor attacker, GameActor target, CombatFormula formula);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">CombatResult</span>&gt; Applied;
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">SkillRef</span> skill);
+    <span class="cs-k">public</span> <span class="cs-k">static</span> <span class="cs-t">CombatResult</span> <span class="cs-m">Apply</span>(<span class="cs-t">GameActor</span> attacker, <span class="cs-t">GameActor</span> target, <span class="cs-t">CombatFormula</span> formula);
 }
 
-public sealed class CombatResult
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CombatResult</span>
 {
-    public float Value { get; }
-    public bool Critical { get; }
-    public bool Missed { get; }
-    public bool Killed { get; }
-}</code></pre><h2 id="rpg-camera">RPG Camera</h2><p>Follows targets and plays timed camera shots with optional player pan and zoom.</p><pre><code>public sealed class CameraDirector : MonoBehaviour
+    <span class="cs-k">public</span> <span class="cs-k">float</span> Value { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Critical { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Missed { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">bool</span> Killed { <span class="cs-k">get</span>; }
+}</code></pre><h2 id="rpg-camera">RPG Camera</h2><p>Follows targets and plays timed camera shots with optional player pan and zoom.</p><pre><code><span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraDirector</span> : <span class="cs-t">MonoBehaviour</span>
 {
-    public Transform Target { get; }
-    public void SetTarget(Transform target, float duration);
-    public void Snap();
-    public void Pan(Vector2 delta);
-    public void Zoom(float steps);
-    public void ResetPan();
-    public CameraShot CreateShot(Transform focus, float moveDuration, float holdDuration, float returnDuration);
-    public event Action&lt;Transform&gt; TargetChanged;
+    <span class="cs-k">public</span> <span class="cs-t">Transform</span> Target { <span class="cs-k">get</span>; }
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">SetTarget</span>(<span class="cs-t">Transform</span> target, <span class="cs-k">float</span> duration);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Snap</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Pan</span>(<span class="cs-t">Vector2</span> delta);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Zoom</span>(<span class="cs-k">float</span> steps);
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">ResetPan</span>();
+    <span class="cs-k">public</span> <span class="cs-t">CameraShot</span> <span class="cs-m">CreateShot</span>(<span class="cs-t">Transform</span> focus, <span class="cs-k">float</span> moveDuration, <span class="cs-k">float</span> holdDuration, <span class="cs-k">float</span> returnDuration);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">Transform</span>&gt; TargetChanged;
 }
 
-public sealed class CameraShot : ITimedPhase
+<span class="cs-k">public</span> <span class="cs-k">sealed</span> <span class="cs-k">class</span> <span class="cs-t">CameraShot</span> : <span class="cs-t">ITimedPhase</span>
 {
-    public void Play();
-    public void Release();
-    public void Cancel(bool immediate = true);
-    public event Action&lt;PhaseResult&gt; Ended;
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Play</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Release</span>();
+    <span class="cs-k">public</span> <span class="cs-k">void</span> <span class="cs-m">Cancel</span>(<span class="cs-k">bool</span> immediate = <span class="cs-k">true</span>);
+    <span class="cs-k">public</span> <span class="cs-k">event</span> <span class="cs-t">Action</span>&lt;<span class="cs-t">PhaseResult</span>&gt; Ended;
 }</code></pre></div>
 </main>
 <footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
