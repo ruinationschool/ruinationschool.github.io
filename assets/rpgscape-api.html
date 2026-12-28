@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPGScape API draft - Ruination School</title>
+<meta name="description" content="Draft API of RPGScape, a Unity asset in development.">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../style.css?v=762812531">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><img src="../img/mark.png" alt=""><span>RUINATION SCHOOL</span></a>
+<nav><a href="../index.html" class="on">Assets</a><a href="../docs/articles/how-to-level-design.html">Articles</a><a href="../docs/index.html">Docs</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap docs">
+<aside class="side"><strong>RPGScape</strong><a href="#game-database">Game Database</a><a href="#inventory">Inventory</a><a href="#save-system">Save System</a><a href="#audio">Audio</a><a href="#actionflow">ActionFlow</a><a href="#dialogue">Dialogue</a><a href="#quest">Quest</a><a href="#combat">Combat</a><a href="#rpg-camera">RPG Camera</a></aside>
+<div class="doc"><h1>RPGScape API <span class="tag">Draft</span></h1>
+<p class="lead" style="margin-left:0">A sketch of how the package is meant to be called. It is still in development, so names and signatures can change before release.</p>
+<p><a href="rpgscape.html">Back to RPGScape</a></p><h2 id="game-database">Game Database</h2><p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p><pre><code>public sealed class GameDatabase : ScriptableObject
+{
+    public IReadOnlyList&lt;GameEntry&gt; Entries { get; }
+    public bool TryGet(ulong id, out GameEntry entry);
+}
+
+public sealed class GameActor : MonoBehaviour
+{
+    public bool Has(ItemRef item);
+    public bool Has(ItemRef item, int count);
+    public bool Has(SkillRef skill);
+    public bool Has(ClassRef characterClass);
+    public StatRef Stat(StatId stat);
+    public void Learn(SkillRef skill);
+    public event Action&lt;StatRef&gt; StatChanged;
+}
+
+public abstract class GameCondition
+{
+    public abstract bool Evaluate(GameActor actor);
+}</code></pre><h2 id="inventory">Inventory</h2><p>Stores item stacks, equipment, and item-specific values on an actor.</p><pre><code>public sealed class Inventory : MonoBehaviour, IItemSource
+{
+    public IReadOnlyList&lt;Container&gt; Containers { get; }
+    public Equipment Equipment { get; }
+    public event Action&lt;InventoryChange&gt; Changed;
+    public int Add(ItemRef item, int count = 1);
+    public bool TryRemove(ItemRef item, int count = 1);
+    public int Count(ItemRef item);
+    public bool TryEquip(ItemRef item);
+    public bool TryUnequip(EquipmentSlot slot);
+    public bool TryUse(ItemRef item);
+    public InventorySnapshot Capture();
+    public void Restore(InventorySnapshot snapshot);
+}</code></pre><h2 id="save-system">Save System</h2><p>Saves and restores game state in named slots and exposes game-wide flags.</p><pre><code>public static class GameSave
+{
+    public static event Action&lt;int&gt; Saving;
+    public static event Action&lt;SaveResult&gt; Saved;
+    public static event Action&lt;int&gt; Loading;
+    public static event Action&lt;LoadResult&gt; Loaded;
+    public static IReadOnlyList&lt;SaveSlotInfo&gt; Slots { get; }
+    public static Task&lt;SaveResult&gt; SaveAsync(int slot);
+    public static Task&lt;LoadResult&gt; LoadAsync(int slot);
+    public static Task&lt;bool&gt; DeleteAsync(int slot);
+    public static void RequestAutoSave(string reason);
+    public static SaveFlags Flags { get; }
+}
+
+public interface ISaveable
+{
+    string SaveKey { get; }
+    int Version { get; }
+}</code></pre><h2 id="audio">Audio</h2><p>Plays keyed audio through pooled sources with shared volume groups.</p><pre><code>public static class GameAudio
+{
+    public static float MusicVolume { get; set; }
+    public static float EffectsVolume { get; set; }
+    public static float UIVolume { get; set; }
+    public static event Action&lt;string&gt; Played;
+    public static AudioHandle Play(string key);
+    public static AudioHandle Play(string key, Vector3 position);
+    public static void Stop(AudioHandle handle);
+    public static void StopAll();
+}
+
+public sealed class AudioHandle
+{
+    public bool IsPlaying { get; }
+    public void Stop();
+}</code></pre><h2 id="actionflow">ActionFlow</h2><p>Runs reusable sequences of actions with conditions, cancellation, and optional skipping.</p><pre><code>public sealed class FlowRunner : MonoBehaviour
+{
+    public FlowHandle Enqueue(FlowAction action);
+    public FlowHandle Enqueue(IReadOnlyList&lt;FlowAction&gt; actions);
+    public FlowHandle Enqueue(FlowAsset asset);
+    public void RequestSkip(string channel);
+    public event Action&lt;FlowHandle&gt; Finished;
+}
+
+public abstract class FlowAction
+{
+    public bool enabled;
+    public string label;
+    public abstract Awaitable&lt;FlowResult&gt; Run(FlowContext context, CancellationToken cancel);
+    public virtual void Skip(FlowContext context);
+    public virtual bool CanSkip { get; }
+}
+
+public abstract class FlowCondition
+{
+    public abstract bool Evaluate(FlowContext context);
+}</code></pre><h2 id="dialogue">Dialogue</h2><p>Plays dialogue lines and presents choices that can jump to labeled lines.</p><pre><code>public sealed class DialoguePlayer : MonoBehaviour
+{
+    public DialogueAsset Current { get; }
+    public int CurrentLine { get; }
+    public bool IsPlaying { get; }
+    public event Action&lt;DialogueLine&gt; LineShown;
+    public event Action&lt;DialogueChoice&gt; ChoiceRequested;
+    public event Action Ended;
+    public void Play(DialogueAsset dialogue);
+    public void Continue();
+    public void Choose(string label);
+    public void Stop();
+}
+
+public sealed class DialogueAsset : ScriptableObject
+{
+    public IReadOnlyList&lt;DialogueLine&gt; Lines { get; }
+}</code></pre><h2 id="quest">Quest</h2><p>Tracks quest goals, requirements, progress, and rewards.</p><pre><code>public sealed class QuestAsset : ScriptableObject
+{
+    public string displayName;
+    public string description;
+    public IReadOnlyList&lt;QuestGoal&gt; Goals { get; }
+}
+
+public static class Quests
+{
+    public static event Action&lt;QuestProgress&gt; Progressed;
+    public static event Action&lt;QuestProgress&gt; Completed;
+    public static bool Accept(QuestAsset quest);
+    public static void Report(string tag, int amount);
+    public static bool Has(QuestAsset quest);
+    public static QuestState State(QuestAsset quest);
+    public static bool ClaimReward(QuestAsset quest);
+}</code></pre><h2 id="combat">Combat</h2><p>Applies a combat formula and returns a breakdown of the result.</p><pre><code>public sealed class CombatFormula : ScriptableObject
+{
+    public float damageScale;
+    public float healingScale;
+    public float criticalChance;
+    public float criticalMultiplier;
+    public float defenseScale;
+}
+
+public static class Combat
+{
+    public static event Action&lt;CombatResult&gt; Applied;
+    public static CombatResult Apply(GameActor attacker, GameActor target, SkillRef skill);
+    public static CombatResult Apply(GameActor attacker, GameActor target, CombatFormula formula);
+}
+
+public sealed class CombatResult
+{
+    public float Value { get; }
+    public bool Critical { get; }
+    public bool Missed { get; }
+    public bool Killed { get; }
+}</code></pre><h2 id="rpg-camera">RPG Camera</h2><p>Follows targets and plays timed camera shots with optional player pan and zoom.</p><pre><code>public sealed class CameraDirector : MonoBehaviour
+{
+    public Transform Target { get; }
+    public void SetTarget(Transform target, float duration);
+    public void Snap();
+    public void Pan(Vector2 delta);
+    public void Zoom(float steps);
+    public void ResetPan();
+    public CameraShot CreateShot(Transform focus, float moveDuration, float holdDuration, float returnDuration);
+    public event Action&lt;Transform&gt; TargetChanged;
+}
+
+public sealed class CameraShot : ITimedPhase
+{
+    public void Play();
+    public void Release();
+    public void Cancel(bool immediate = true);
+    public event Action&lt;PhaseResult&gt; Ended;
+}</code></pre></div>
+</main>
+<footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
+</body>
+</html>

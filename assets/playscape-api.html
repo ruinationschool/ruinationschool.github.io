@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayScape API draft - Ruination School</title>
+<meta name="description" content="Draft API of PlayScape, a Unity asset in development.">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../style.css?v=762812531">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><img src="../img/mark.png" alt=""><span>RUINATION SCHOOL</span></a>
+<nav><a href="../index.html" class="on">Assets</a><a href="../docs/articles/how-to-level-design.html">Articles</a><a href="../docs/index.html">Docs</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap docs">
+<aside class="side"><strong>PlayScape</strong><a href="#sprite-highlight">Sprite Highlight</a><a href="#interaction-prompt">Interaction Prompt</a><a href="#off-screen-indicator">Off-Screen Indicator</a><a href="#health-bar">Health Bar</a><a href="#damage-number">Damage Number</a><a href="#hit-flash">Hit Flash</a><a href="#skill-indicator">Skill Indicator</a><a href="#path-indicator">Path Indicator</a><a href="#trajectory-preview">Trajectory Preview</a><a href="#ping-anything">Ping Anything</a><a href="#notifications">Notifications</a></aside>
+<div class="doc"><h1>PlayScape API <span class="tag">Draft</span></h1>
+<p class="lead" style="margin-left:0">A sketch of how the package is meant to be called. It is still in development, so names and signatures can change before release.</p>
+<p><a href="playscape.html">Back to PlayScape</a></p><h2 id="sprite-highlight">Sprite Highlight</h2><p>Highlights a sprite with a configurable outline and optional timed fade.</p><pre><code>public sealed class SpriteHighlight : MonoBehaviour, ITimedPhase
+{
+    public Color color;
+    public float emissionIntensity;
+    public float width;
+    public float softness;
+    public Color fillColor;
+    public float pulseAmount;
+    public float pulseSpeed;
+    public bool useFade;
+    public float InDuration { get; set; }
+    public float HoldDuration { get; set; }
+    public float OutDuration { get; set; }
+    public float Value { get; }
+    public event Action&lt;Phase&gt; PhaseChanged;
+    public event Action&lt;PhaseResult&gt; Ended;
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+}</code></pre><h2 id="interaction-prompt">Interaction Prompt</h2><p>Shows an interaction label and optional progress above a world object.</p><pre><code>public sealed class InteractionPrompt : MonoBehaviour, ITimedPhase, IUIFeedback, IUIFeedbackVisibility
+{
+    public string label;
+    public string keyText;
+    public Sprite icon;
+    public Vector3 worldOffset;
+    public float Progress { get; }
+    public float InDuration { get; set; }
+    public float HoldDuration { get; set; }
+    public float OutDuration { get; set; }
+    public event Action&lt;Phase&gt; PhaseChanged;
+    public event Action&lt;PhaseResult&gt; Ended;
+    public void SetProgress(float value);
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}</code></pre><h2 id="off-screen-indicator">Off-Screen Indicator</h2><p>Points to tracked targets beyond the camera view and can show their progress.</p><pre><code>public sealed class OffscreenTarget : MonoBehaviour
+{
+    public Sprite icon;
+    public string displayName;
+    public Color tint;
+    public Vector3 worldOffset;
+    public OffscreenNumberMode numberMode;
+    public OffscreenOnScreenMode onScreenMode;
+    public bool useFade;
+    public float fadeInDuration;
+    public float holdDuration;
+    public float fadeOutDuration;
+    public float Current { get; }
+    public float Max { get; }
+    public float Progress { get; }
+    public bool IsPlaying { get; }
+    public UnityEvent onCountdownFinished;
+    public OffscreenTargetEvent onIndicatorClicked;
+    public void SetProgress(float value, float maximum);
+    public void StartCountdown(float seconds);
+    public void StopCountdown();
+    public void NotifyHit(float duration = 0.18f);
+    public void Play();
+    public void Hide();
+}</code></pre><h2 id="health-bar">Health Bar</h2><p>Displays a current and maximum value as a world-space or screen-space health bar.</p><pre><code>public sealed class HealthBar : MonoBehaviour
+{
+    public Vector3 offset;
+    public HealthBarStyle style;
+    public float Current { get; }
+    public float Max { get; }
+    public float Progress { get; }
+    public event Action&lt;float, float&gt; ValueChanged;
+    public void SetValue(float current, float max);
+    public void SetValueInstant(float current, float max);
+    public void Show();
+    public void Hide();
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}</code></pre><h2 id="damage-number">Damage Number</h2><p>Spawns a pooled damage value at a world position.</p><pre><code>public sealed class DamageNumberSpawner : MonoBehaviour
+{
+    public DamageNumberStyle defaultStyle;
+    public int capacity;
+    public bool isDebug;
+    public event Action&lt;float, Vector3&gt; NumberShown;
+    public void Show(float value, Vector3 worldPosition, DamageNumberStyle style = null);
+    public void Show(int value, Vector3 worldPosition, DamageNumberStyle style = null);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+    public void Clear();
+    public int ActiveCount { get; }
+}</code></pre><h2 id="hit-flash">Hit Flash</h2><p>Briefly flashes a sprite when it takes a hit.</p><pre><code>public sealed class HitFlash : MonoBehaviour, IUIFeedback
+{
+    public Color color;
+    public float emissionIntensity;
+    public float duration;
+    public int count;
+    public bool isDebug;
+    public bool IsPlaying { get; }
+    public event Action FlashStarted;
+    public event Action FlashEnded;
+    public void Flash();
+    public void Fire(string id);
+    public void Set(string id, bool active);
+    public void Cancel();
+}</code></pre><h2 id="skill-indicator">Skill Indicator</h2><p>Shows the area, direction, or progress of a skill on a ground or screen plane.</p><pre><code>public sealed class SkillIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public SkillIndicatorShape shape;
+    public SkillIndicatorPlane plane;
+    public float radius;
+    public float innerRadius;
+    public float angle;
+    public float length;
+    public float width;
+    public Color color;
+    public float emissionIntensity;
+    public int sortingLayer;
+    public float Progress { get; }
+    public void SetDirection(Vector3 direction);
+    public void SetProgress(float value);
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}</code></pre><h2 id="path-indicator">Path Indicator</h2><p>Draws a path through world points or waypoints and can follow a target.</p><pre><code>public sealed class PathIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public Transform follower;
+    public float flowSpeed;
+    public float width;
+    public Color color;
+    public float emissionIntensity;
+    public float Progress { get; }
+    public event Action PathCompleted;
+    public void SetPoints(IReadOnlyList&lt;Vector3&gt; points);
+    public void SetWaypoints(Transform[] waypoints);
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}</code></pre><h2 id="trajectory-preview">Trajectory Preview</h2><p>Previews a projectile path and reports its predicted collision point.</p><pre><code>public sealed class TrajectoryPreview : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public float gravityScale;
+    public TrajectoryPhysics physics;
+    public LayerMask collisionMask;
+    public float maxTime;
+    public Vector3 HitPoint { get; }
+    public bool HasHit { get; }
+    public event Action&lt;Vector3&gt; HitPointChanged;
+    public void Show(Vector3 origin, Vector3 velocity);
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}</code></pre><h2 id="ping-anything">Ping Anything</h2><p>Triggers feedback on a target or displays a marker at a target or world point.</p><pre><code>public static class PlayScapePing
+{
+    public const string FeedbackId = &quot;Ping&quot;;
+    public static IReadOnlyList&lt;PingInfo&gt; Active { get; }
+    public static int MaxActive { get; set; }
+    public static event Action&lt;PingInfo&gt; Pinged;
+    public static PingInfo At(GameObject target, PingStyle style = null);
+    public static PingInfo At(Vector3 worldPosition, PingStyle style = null);
+    public static int Tag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
+    public static int UnityTag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
+    public static void Cancel(GameObject target);
+    public static void CancelAll();
+}</code></pre><h2 id="notifications">Notifications</h2><p>Queues short player-facing messages and larger announcements.</p><pre><code>public static class Notify
+{
+    public static event Action&lt;NotifyInfo&gt; Shown;
+    public static event Action&lt;NotifyInfo&gt; Dismissed;
+    public static void Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast);
+    public static void Show(string message, Sprite icon, string mergeKey, int amount);
+    public static void Hold();
+    public static void Release();
+}
+
+public enum NotifyKind
+{
+    Toast,
+    Big
+}</code></pre></div>
+</main>
+<footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
+</body>
+</html>
