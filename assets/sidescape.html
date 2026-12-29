@@ -6,12 +6,15 @@
 <title>SideScape – Living Scene Toolkit - Ruination School</title>
 <meta name="description" content="Bring your 2.5D scenes to life. The full environment toolkit for side-scrolling games.">
 <link rel="icon" href="../img/logo.png">
-<link rel="stylesheet" href="../style.css?v=3878614974">
+<script>try{let t=localStorage.getItem("theme")||"dark";document.documentElement.dataset.bsTheme=t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t}catch(e){document.documentElement.dataset.bsTheme="dark"}</script>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../style.css?v=1533009711">
 </head>
 <body>
 <header><div class="wrap">
 <a class="brand" href="../index.html"><img src="../img/mark.png" alt=""><span>RUINATION SCHOOL</span></a>
 <nav><a href="../index.html" class="on">Assets</a><a href="../docs/articles/how-to-level-design.html">Articles</a><a href="../docs/index.html">Docs</a><a href="../contact.html">Contact</a></nav>
+<button class="theme-toggle" type="button" aria-label="Switch color theme"></button>
 </div></header>
 <main class="wrap">
 <div class="page-head"><h1>SideScape – Living Scene Toolkit <span class="tag">Coming soon</span></h1>
@@ -27,5 +30,6 @@
 <div class="card" style="margin-top:32px"><div class="soon">Coming soon</div></div>
 </main>
 <footer><div class="wrap">&copy; Ruination School &middot; <a href="../contact.html">Contact &amp; Support</a></div></footer>
+<script>(function(){const b=document.querySelector(".theme-toggle");function label(){const dark=document.documentElement.dataset.bsTheme==="dark";b.textContent=dark?"Light mode":"Dark mode";b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode")}b.addEventListener("click",()=>{const t=document.documentElement.dataset.bsTheme==="dark"?"light":"dark";document.documentElement.dataset.bsTheme=t;try{localStorage.setItem("theme",t)}catch(e){}label()});label()})();</script>
 </body>
 </html>

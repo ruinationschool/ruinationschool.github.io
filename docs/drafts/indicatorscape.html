@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>IndicatorScape API Draft | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="IndicatorScape API Draft | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../api/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="indicatorscape-api-draft">IndicatorScape API Draft</h1>
+
+<div class="WARNING">
+<h5>Warning</h5>
+<p>This API is in development. Names and signatures may change. Planned sections and design sketches are not callable APIs yet.</p>
+</div>
+<h2 id="core-systems">Core systems</h2>
+<h3 id="timing-and-feedback">Timing and Feedback</h3>
+<p>The shared contracts of every module: one way to appear, hold and disappear, one way to react by name, and one clock to pause.</p>
+<pre><code class="lang-csharp">public interface ITimedPhase
+{
+    float InDuration { get; }
+    float HoldDuration { get; }   // 0 = until Finish
+    float OutDuration { get; }
+    Phase Phase { get; }          // Idle, In, Hold, Out
+    float Value { get; }          // 0..1
+    float HoldProgress { get; }
+    bool AllowSkip { get; }
+    void Play();
+    void Finish(bool immediate = false);
+    void Cancel(bool immediate = false);
+    Awaitable&lt;Phase&gt; WaitAsync(Phase phase);
+    Awaitable&lt;PhaseResult&gt; WaitAsync();
+    event Action&lt;Phase&gt; PhaseChanged;
+    event Action&lt;PhaseResult&gt; Ended;   // Completed or Cancelled
+}
+
+public interface IUIFeedback
+{
+    void Fire(string id);              // once, such as &quot;Ping&quot;
+    void Set(string id, bool active);  // held, such as &quot;Highlight&quot;
+}
+
+public static class PlayClock
+{
+    public static bool IsPaused { get; }
+    public static float Time { get; }
+    public static float DeltaTime { get; }
+    public static event Action&lt;bool&gt; PausedChanged;
+    public static void Pause();
+    public static void Resume();
+}
+</code></pre>
+<h2 id="world-markers-systems">World Markers systems</h2>
+<h3 id="sprite-highlight">Sprite Highlight</h3>
+<p>Draws one outline around a group of sprites, with fill, pulse and an optional timed fade.</p>
+<pre><code class="lang-csharp">public sealed class SpriteHighlight : MonoBehaviour, ITimedPhase
+{
+    public Color color;
+    public float emissionIntensity;
+    public float width;
+    public float softness;
+    public float alphaThreshold;
+    public Color fillColor;
+    public float pulseAmount;
+    public float pulseSpeed;
+    public List&lt;Renderer&gt; excludedRenderers;
+    public bool useFade;
+    public bool playOnEnable;
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+}
+
+// Adds feedback by name: Set(&quot;Highlight&quot;, true), Fire(&quot;Ping&quot;)
+public sealed class SpriteHighlightFeedback : MonoBehaviour, IUIFeedback
+{
+    public bool startActive;
+    public int pingCount;
+    public float pingPeriod;
+}
+</code></pre>
+<h3 id="interaction-prompt">Interaction Prompt</h3>
+<p>Shows an interaction label, key and optional hold progress above a world object.</p>
+<pre><code class="lang-csharp">public sealed class InteractionPrompt : MonoBehaviour, ITimedPhase, IUIFeedback, IUIFeedbackVisibility
+{
+    public string label;
+    public string keyText;
+    public Sprite icon;
+    public Vector3 worldOffset;
+    public float Progress { get; }
+    public float InDuration { get; set; }
+    public float HoldDuration { get; set; }
+    public float OutDuration { get; set; }
+    public void SetProgress(float value);
+    public void Play();
+    public void Finish();
+    public void Finish(bool immediate);
+    public void Cancel(bool immediate = false);
+    public void Fire(string id);
+    public void Set(string id, bool active);
+}
+</code></pre>
+<h3 id="off-screen-indicator">Off-Screen Indicator</h3>
+<p>Points to tracked targets beyond the camera view and can show a value or a countdown.</p>
+<pre><code class="lang-csharp">public sealed class OffscreenTarget : MonoBehaviour
+{
+    public Sprite icon;
+    public string displayName;
+    public Color tint;
+    public Vector3 worldOffset;
+    public OffscreenIndicatorStyle style;
+    public OffscreenNumberMode numberMode;      // None, Value, Countdown
+    public OffscreenValueFormat valueFormat;    // Current, CurrentOverMax, Percent
+    public OffscreenOnScreenMode onScreenMode;  // Hide, Overhead
+    public int priority;
+    public bool useFade;
+    public float fadeInDuration;
+    public float holdDuration;
+    public float fadeOutDuration;
+    public float Progress { get; }
+    public float CountdownSeconds { get; }
+    public bool IsPlaying { get; }
+    public UnityEvent onCountdownFinished;
+    public OffscreenTargetEvent onIndicatorClicked;
+    public void SetProgress(float value, float maximum);
+    public void StartCountdown(float seconds);
+    public void StopCountdown();
+    public void NotifyHit(float duration = 0.18f);
+    public void Play();
+    public void Hide();
+}
+</code></pre>
+<h3 id="ping-anything">Ping Anything</h3>
+<p>Triggers feedback on a target or displays a marker at a target or world point.</p>
+<pre><code class="lang-csharp">public static class IndicatorScapePing
+{
+    public const string FeedbackId = &quot;Ping&quot;;
+    public static IReadOnlyList&lt;PingInfo&gt; Active { get; }
+    public static int MaxActive { get; set; }
+    public static event Action&lt;PingInfo&gt; Pinged;
+    public static PingInfo At(GameObject target, PingStyle style = null);
+    public static PingInfo At(Vector3 worldPosition, PingStyle style = null);
+    public static int Tag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
+    public static int UnityTag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null);
+    public static void Cancel(GameObject target);
+    public static void CancelAll();
+}
+
+// Put on an object so IndicatorScapePing.Tag can find it
+public sealed class PingTag : MonoBehaviour
+{
+    public List&lt;string&gt; tags;
+    public bool Has(string tag);
+}
+</code></pre>
+<h2 id="health-and-hits-systems">Health and Hits systems</h2>
+<h3 id="health-bar">Health Bar</h3>
+<p>Shows a health value above an object. All bars of one style are drawn together, without a Canvas per bar.</p>
+<pre><code class="lang-csharp">public sealed class HealthBar : MonoBehaviour, ITimedPhase, IUIFeedback, IUIFeedbackVisibility
+{
+    public Vector3 offset { get; set; }
+    public HealthBarStyle style { get; set; }
+    public float Current { get; }   // health shown, 0..1
+    public float Trail { get; }     // end of the part just lost, 0..1
+    public void SetValue(float current, float max);
+    public void SetValueInstant(float current, float max);
+    public void Play();
+    public void Finish(bool immediate = false);
+    public void Cancel(bool immediate = false);
+    public void Fire(string id);              // &quot;Ping&quot;, &quot;Gain&quot;, &quot;Lose&quot;
+    public void Set(string id, bool active);  // &quot;Show&quot;, &quot;Highlight&quot;, &quot;Low&quot;
+}
+
+public enum HealthBarShape { Rectangle, Rounded, Slanted, Circle }
+</code></pre>
+<h3 id="boss-bar">Boss Bar</h3>
+<p>Planned: a large screen bar with several health bars, phase markers, a shield and a stagger gauge.</p>
+<pre><code class="lang-csharp">public sealed class BossBar : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public StaggerBar Stagger { get; }
+    public event Action&lt;int&gt; BarBroken;
+    public void Setup(string displayName, string title = null, Sprite icon = null);
+    public void SetTotal(float current, float max, int barCount);
+    public void SetBar(float current, float max, int index, int count);
+    public void SetInstant(float current, float max, int barCount);
+    public void SetMarkers(IReadOnlyList&lt;float&gt; positions);
+    public void SetShield(float current, float max);
+}
+
+public sealed class StaggerBar : MonoBehaviour, IUIFeedback
+{
+    public StaggerFill Fill { get; set; }   // FillUp, Drain
+    public bool IsBroken { get; }
+    public void SetValue(float current, float max);
+    public void SetValueInstant(float current, float max);
+    public void Break(float duration, float remaining = -1f);
+    public void EndBreak();
+}
+</code></pre>
+<h3 id="damage-number">Damage Number</h3>
+<p>Planned: shows damage values at world positions, drawn together in one mesh.</p>
+<pre><code class="lang-csharp">public sealed class DamageNumberSpawner : MonoBehaviour, IUIFeedback
+{
+    public void Show(float value, Vector3 worldPosition, DamageNumberStyle style = null);
+    public void Fire(string id);   // &quot;Ping&quot;
+    public void Set(string id, bool active);
+}
+
+// Font, color, size, duration and motion curves
+public sealed class DamageNumberStyle : ScriptableObject { }
+</code></pre>
+<h3 id="hit-flash">Hit Flash</h3>
+<p>Planned: briefly flashes a sprite when it takes a hit.</p>
+<pre><code class="lang-csharp">public sealed class HitFlash : MonoBehaviour, IUIFeedback
+{
+    public Color color;
+    public float emissionIntensity;
+    public float duration;
+    public int count;
+    public void Flash();
+    public void Fire(string id);              // &quot;Hit&quot;
+    public void Set(string id, bool active);  // &quot;Flash&quot;
+}
+</code></pre>
+<h2 id="aiming-and-targets-systems">Aiming and Targets systems</h2>
+<h3 id="targeting">Targeting</h3>
+<p>Planned: finds, selects and locks targets, and lets other packages read the current one.</p>
+<pre><code class="lang-csharp">public interface ITargetSource
+{
+    Transform Target { get; }   // null = no target
+    bool IsLocked { get; }
+    event Action TargetChanged;
+}
+
+public sealed class Targetable : MonoBehaviour
+{
+    public Transform AimPoint { get; set; }
+    public bool IsAvailable { get; set; }
+}
+
+public sealed class Targeting : MonoBehaviour, ITargetSource
+{
+    public TargetingRule Rule { get; set; }
+    public Func&lt;Targetable, bool&gt; Filter { get; set; }
+    public TargetMarker Marker { get; set; }
+    public Targetable Current { get; }
+    public event Action&lt;TargetChange&gt; Changed;
+    public bool TryFindBest(Vector2 aim, out Targetable target);
+    public bool TrySelect(Targetable target);
+    public bool TryLock(Targetable target);
+    public bool TryLockBest(Vector2 aim);
+    public bool TrySwitch(Vector2 direction);
+    public bool IsValidTarget(Targetable target);
+    public void Release();
+}
+</code></pre>
+<h3 id="target-marker">Target Marker</h3>
+<p>Planned: marks the selected or locked object and moves to the next target.</p>
+<pre><code class="lang-csharp">public sealed class TargetMarker : MonoBehaviour
+{
+    public Transform Target { get; }
+    public TargetMarkerState State { get; }
+    public event Action&lt;TargetMarkerState&gt; StateChanged;
+    public void Select(Transform target);
+    public void Lock(Transform target);
+    public void Lose();
+    public void Hide(bool immediate = false);
+}
+</code></pre>
+<h3 id="crosshair">Crosshair</h3>
+<p>Planned: shows the aimed point or direction, with spread and state.</p>
+<pre><code class="lang-csharp">public sealed class Crosshair : MonoBehaviour, IUIFeedback
+{
+    public Camera TargetCamera { get; set; }
+    public float PlaneZ { get; set; }
+    public ITargetSource Source { get; set; }
+    public void SetScreenPosition(Vector2 pixels);
+    public void SetAim(Vector3 origin, Vector2 direction, float distance);
+    public bool TryGetWorldPoint(out Vector3 point);
+    public void SetSpread(float amount);
+    public void SetState(CrosshairState state);
+    public void Show();
+    public void Hide(bool immediate = false);
+}
+
+public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
+</code></pre>
+<h2 id="skills-and-paths-systems">Skills and Paths systems</h2>
+<h3 id="skill-indicator">Skill Indicator</h3>
+<p>Planned: shows the area, direction and progress of a skill on the ground or screen plane.</p>
+<pre><code class="lang-csharp">public sealed class SkillIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public SkillIndicatorShape shape;
+    public SkillIndicatorPlane plane;
+    public float radius;
+    public float innerRadius;
+    public float angle;
+    public float length;
+    public float width;
+    public Color color;
+    public float emissionIntensity;
+    public int sortingLayer;
+    public void SetDirection(Vector3 direction);
+    public void SetProgress(float value);
+    public void Fire(string id);              // &quot;Ping&quot;
+    public void Set(string id, bool active);  // &quot;Show&quot;, &quot;Highlight&quot;
+}
+</code></pre>
+<h3 id="cooldown-and-charge">Cooldown and Charge</h3>
+<p>Planned: shows when a skill is ready, its remaining time, charges and hold progress.</p>
+<pre><code class="lang-csharp">public sealed class CooldownIndicator : MonoBehaviour, IUIFeedback
+{
+    public CooldownState State { get; }   // Ready, CoolingDown, Charging
+    public void StartCooldown(float duration, float remaining = -1f);
+    public void SetRemaining(float remaining);
+    public void SetReady(bool silent = false);
+    public void SetCharges(int current, int max);
+    public void SetCharge(float progress);
+    public void EndCharge(bool released);
+}
+</code></pre>
+<h3 id="path-indicator">Path Indicator</h3>
+<p>Planned: draws a flowing path through points and can trim the part a follower has passed.</p>
+<pre><code class="lang-csharp">public sealed class PathIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public Transform follower;
+    public void SetPoints(IReadOnlyList&lt;Vector3&gt; points);
+    public void SetWaypoints(Transform[] waypoints);
+    public void Fire(string id);              // &quot;Ping&quot;
+    public void Set(string id, bool active);  // &quot;Show&quot;, &quot;Highlight&quot;
+}
+</code></pre>
+<h3 id="trajectory-preview">Trajectory Preview</h3>
+<p>Planned: previews a projectile path and where it will hit.</p>
+<pre><code class="lang-csharp">public sealed class TrajectoryPreview : MonoBehaviour, ITimedPhase, IUIFeedback
+{
+    public float gravityScale;
+    public TrajectoryPhysics physics;   // 2D or 3D
+    public LayerMask collisionMask;
+    public float maxTime;
+    public Vector3 HitPoint { get; }
+    public void Show(Vector3 origin, Vector3 velocity);
+    public void Fire(string id);              // &quot;Ping&quot;
+    public void Set(string id, bool active);  // &quot;Show&quot;
+}
+</code></pre>
+<h2 id="status-and-warnings-systems">Status and Warnings systems</h2>
+<h3 id="status-effect">Status Effect</h3>
+<p>Planned: shows active effects such as poison or buffs, with stacks and time left.</p>
+<pre><code class="lang-csharp">public sealed class StatusEffectBar : MonoBehaviour
+{
+    public event Action&lt;string&gt; Expiring;
+    public void Set(string id, StatusEffectStyle style, int stacks = 1, float remaining = 0f, float duration = 0f);
+    public void SetInstant(string id, StatusEffectStyle style, int stacks = 1, float remaining = 0f, float duration = 0f);
+    public bool Remove(string id);
+    public void Clear();
+}
+</code></pre>
+<h3 id="critical-warning">Critical Warning</h3>
+<p>Planned: warns about states that need a quick reaction, such as low health.</p>
+<pre><code class="lang-csharp">public static class CriticalWarnings
+{
+    public static event Action&lt;string&gt; Pulsed;
+    public static void Show(string id, CriticalWarningStyle style, float severity = 1f);
+    public static void SetSeverity(string id, float severity);
+    public static void Hide(string id, bool immediate = false);
+    public static void HideAll(bool immediate = false);
+}
+</code></pre>
+<h3 id="directional-threat">Directional Threat</h3>
+<p>Planned: shows which direction an attack or danger comes from.</p>
+<pre><code class="lang-csharp">public static class Threats
+{
+    public static event Action&lt;ThreatInfo&gt; Shown;
+    public static void ShowFrom(Transform source, float strength = 1f, ThreatStyle style = null);
+    public static void ShowFrom(Vector3 worldPosition, float strength = 1f, ThreatStyle style = null);
+    public static void ShowDirection(Vector2 screenDirection, float strength = 1f, ThreatStyle style = null);
+    public static void HideAll(bool immediate = false);
+}
+</code></pre>
+<h2 id="screen-and-messages-systems">Screen and Messages systems</h2>
+<h3 id="screen-effect">Screen Effect</h3>
+<p>Planned: plays full-screen effects such as speed lines, with player settings for motion and flashing.</p>
+<pre><code class="lang-csharp">public static class ScreenEffects
+{
+    public static float Intensity { get; set; }
+    public static bool ReduceMotion { get; set; }
+    public static bool ReduceFlashing { get; set; }
+    public static ScreenEffectHandle Play(ScreenEffectStyle style);
+    public static void CancelAll(bool immediate = false);
+}
+
+public sealed class ScreenEffectHandle : ITimedPhase
+{
+    public float Strength { get; set; }
+    public void SetCenter(Transform target);
+    public void SetCenter(Vector3 worldPosition);
+    public void SetCenterViewport(Vector2 position);
+    public void SetDirection(Vector2 screenDirection);
+}
+</code></pre>
+<h3 id="notifications">Notifications</h3>
+<p>Planned: queues short player-facing messages and larger announcements, and merges repeats.</p>
+<pre><code class="lang-csharp">public static class Notify
+{
+    public static event Action&lt;NotifyInfo&gt; Shown;
+    public static void Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast);
+    public static void Show(string message, Sprite icon, string mergeKey, int amount);
+    public static void Show(NotifyRequest request);
+    public static void Hold();      // keep the queue waiting, such as in a cutscene
+    public static void Release();
+}
+
+public sealed class NotifyRequest
+{
+    public string message;
+    public Sprite icon;
+    public NotifyKind kind;
+    public string mergeKey;
+    public int amount;
+    public string styleId;
+}
+
+public enum NotifyKind { Toast, Big }
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

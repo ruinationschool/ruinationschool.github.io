@@ -1,6 +1,10 @@
+@import url("theme.css");
 #logo { height: 28px; width: auto; margin-right: 12px; }
 .navbar-brand { display: flex; align-items: center; letter-spacing: .12em; font-weight: 700; font-size: .95rem; }
-[data-bs-theme="dark"] { --bs-body-bg: #090d1c; --bs-tertiary-bg-rgb: 17, 24, 49; }
+
 
 /* A caption written under a picture sits under it, even when the picture is narrower than the page. */
 article a:has(> img) + em, article img + em { display: block; margin-top: .4rem; }
+
+/* Icons belong to the label and do not change the TOC's expandable rows. */
+#toc .draft-system-icon { width: 20px; height: 20px; margin-right: 8px; vertical-align: -5px; object-fit: contain; }

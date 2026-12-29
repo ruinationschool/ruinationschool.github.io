@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Core (coming soon) | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Core (coming soon) | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="core-coming-soon">Core (coming soon)</h1>
+
+<p>Core holds the parts that more than one Ruination School package uses. It is not released yet, so names and steps
+here can still change.</p>
+<p>Requires Unity 6 (6000.3).</p>
+<h2 id="what-is-in-core">What is in Core</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game Boot</td>
+<td>starts services in dependency order and tells the game when they are ready</td>
+</tr>
+<tr>
+<td>Scene Transition</td>
+<td>covers the screen, loads a scene and uncovers it</td>
+</tr>
+<tr>
+<td>Game Clock</td>
+<td>shared pause, slow motion and hit stop; one system cannot resume a pause another still needs</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>opens, closes and layers game windows, with a confirm popup that waits for the answer</td>
+</tr>
+<tr>
+<td>Card List</td>
+<td>places cards as a grid or a list, with its own scrolling and motion</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>one call to send a message or progress, and a status view for running steps</td>
+</tr>
+<tr>
+<td>Game Tags</td>
+<td>tags shared by the whole project, edited in one window</td>
+</tr>
+<tr>
+<td>Unlocks</td>
+<td>what the player has opened, with conditions and a test screen</td>
+</tr>
+<tr>
+<td>UI Feedback</td>
+<td>one way to ask anything on screen to react, without knowing its type</td>
+</tr>
+</tbody>
+</table>
+<h2 id="editor-menus">Editor menus</h2>
+<table>
+<thead>
+<tr>
+<th>Menu under <strong>Tools &gt; RuinationSchool</strong></th>
+<th>Opens or creates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI</td>
+<td>the window setup tool</td>
+</tr>
+<tr>
+<td>Game Tags</td>
+<td>the tag editor</td>
+</tr>
+<tr>
+<td>Game Boot Status</td>
+<td>the boot report</td>
+</tr>
+<tr>
+<td>Core &gt; Unlock</td>
+<td>the unlock editor</td>
+</tr>
+<tr>
+<td>Core &gt; Create Game Boot Sample</td>
+<td>a sample of the boot setup</td>
+</tr>
+<tr>
+<td>Core &gt; Create Scene Transition Samples</td>
+<td>two sample scenes with a transition</td>
+</tr>
+</tbody>
+</table>
+<h2 id="used-with-indicatorscape">Used with IndicatorScape</h2>
+<p>Notifications are sent through Core. IndicatorScape draws them as cards; see the
+<a href="indicatorscape.html">IndicatorScape manual</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

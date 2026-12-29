@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>IndicatorScape performance tests | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="IndicatorScape performance tests | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="indicatorscape-performance-tests">IndicatorScape performance tests</h1>
+
+<p>IndicatorScape is not released yet, so these numbers can change. They compare systems on one machine. They do not predict the frame rate of your game, so measure in your own project and on your target device.</p>
+<p><strong>Test machine:</strong> NVIDIA GeForce GTX 1650 (about 4 GB), AMD Ryzen 7 3750H, 24 GB RAM, Windows 11, Unity 6000.3.8f1. All tests ran in the Unity Editor, not in a player build. Measured on 2026-12-29.</p>
+<p><strong>Method:</strong> the showcase scene at 1920x1080 in Play Mode, one system at a time, with more copies added in steps. Each value is the median of 80 samples. CPU is the player loop without the time spent waiting for the display. Run to run differences of about 1 ms are normal, so do not read anything into smaller ones.</p>
+<p><strong>Baseline:</strong> the empty scene took 2.0 ms of CPU and 7.0 ms of GPU. 100 plain sprites with nothing on them took 2.0 ms of CPU. Subtract these to get what a system adds.</p>
+<h2 id="health-bar">Health Bar</h2>
+<p>The bars change value and flash while being measured.</p>
+<table>
+<thead>
+<tr>
+<th>Bars</th>
+<th>CPU</th>
+<th>GPU</th>
+<th>Draw calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>1.9 ms</td>
+<td>7.4 ms</td>
+<td>88</td>
+</tr>
+<tr>
+<td>50</td>
+<td>3.0 ms</td>
+<td>7.7 ms</td>
+<td>113</td>
+</tr>
+<tr>
+<td>100</td>
+<td>2.8 ms</td>
+<td>8.1 ms</td>
+<td>163</td>
+</tr>
+</tbody>
+</table>
+<h2 id="systems-drawn-in-the-game-world">Systems drawn in the game world</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>CPU at 5</th>
+<th>CPU at 10</th>
+<th>CPU at 20</th>
+<th>GPU at 20</th>
+<th>Draw calls at 20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stagger Bar</td>
+<td>1.8 ms</td>
+<td>2.2 ms</td>
+<td>2.0 ms</td>
+<td>7.3 ms</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Hit Flash</td>
+<td>2.1 ms</td>
+<td>2.3 ms</td>
+<td>2.2 ms</td>
+<td>8.3 ms</td>
+<td>103</td>
+</tr>
+<tr>
+<td>Sprite Highlight</td>
+<td>2.3 ms</td>
+<td>3.2 ms</td>
+<td>7.1 ms</td>
+<td>15.8 ms</td>
+<td>332</td>
+</tr>
+<tr>
+<td>Interaction Prompt</td>
+<td>2.3 ms</td>
+<td>2.3 ms</td>
+<td>2.2 ms</td>
+<td>7.2 ms</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>2.1 ms</td>
+<td>2.2 ms</td>
+<td>2.4 ms</td>
+<td>7.0 ms</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Skill Indicator</td>
+<td>1.9 ms</td>
+<td>2.4 ms</td>
+<td>2.2 ms</td>
+<td>7.4 ms</td>
+<td>82</td>
+</tr>
+<tr>
+<td>Path Indicator</td>
+<td>1.9 ms</td>
+<td>1.9 ms</td>
+<td>2.0 ms</td>
+<td>7.3 ms</td>
+<td>82</td>
+</tr>
+<tr>
+<td>Trajectory Preview</td>
+<td>2.0 ms</td>
+<td>2.5 ms</td>
+<td>2.8 ms</td>
+<td>7.2 ms</td>
+<td>82</td>
+</tr>
+<tr>
+<td>Target Marker</td>
+<td>2.3 ms</td>
+<td>2.0 ms</td>
+<td>2.0 ms</td>
+<td>7.1 ms</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Status Effect (3 icons each)</td>
+<td>2.2 ms</td>
+<td>2.6 ms</td>
+<td>3.3 ms</td>
+<td>7.2 ms</td>
+<td>86</td>
+</tr>
+</tbody>
+</table>
+<h2 id="systems-drawn-on-the-screen">Systems drawn on the screen</h2>
+<p>The draw call counter did not change for most of these overlay UI systems, so the Editor probably did not count, or did not draw, all of their rendering during the measurement. Read the CPU values as the cost of the scripts and layout, and expect drawing to add to it.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>CPU at 5</th>
+<th>CPU at 10</th>
+<th>CPU at 20</th>
+<th>GPU at 20</th>
+<th>Draw calls at 20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Damage Number</td>
+<td>2.1 ms</td>
+<td>2.2 ms</td>
+<td>2.1 ms</td>
+<td>-</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Boss Bar</td>
+<td>2.1 ms</td>
+<td>2.4 ms</td>
+<td>2.7 ms</td>
+<td>7.3 ms</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Screen Health Bar</td>
+<td>1.9 ms</td>
+<td>2.1 ms</td>
+<td>2.2 ms</td>
+<td>7.2 ms</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Cooldown</td>
+<td>2.0 ms</td>
+<td>1.9 ms</td>
+<td>1.9 ms</td>
+<td>6.9 ms</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Crosshair</td>
+<td>1.9 ms</td>
+<td>1.9 ms</td>
+<td>2.0 ms</td>
+<td>6.9 ms</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Off-Screen Indicator</td>
+<td>2.1 ms</td>
+<td>2.6 ms</td>
+<td>2.7 ms</td>
+<td>7.0 ms</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Directional Threat</td>
+<td>2.4 ms</td>
+<td>2.3 ms</td>
+<td>2.2 ms</td>
+<td>6.9 ms</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>2.4 ms</td>
+<td>2.7 ms</td>
+<td>2.9 ms</td>
+<td>6.9 ms</td>
+<td>65</td>
+</tr>
+</tbody>
+</table>
+<h2 id="full-screen-effects">Full-screen effects</h2>
+<p>One of each, because a single effect already covers the whole picture.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical Warning</td>
+<td>2.0 ms</td>
+<td>8.1 ms</td>
+</tr>
+<tr>
+<td>Screen Effect: Zoom Focus</td>
+<td>2.0 ms</td>
+<td>8.8 ms</td>
+</tr>
+<tr>
+<td>Screen Effect: Story Blur</td>
+<td>2.5 ms</td>
+<td>10.5 ms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-stands-out">What stands out</h2>
+<ul>
+<li>Sprite Highlight is the heaviest of these. 20 highlighted sprites took 7.1 ms of CPU and 15.8 ms of GPU, with 332 draw calls. Highlight what the player points at, not every object.</li>
+<li>The other systems stayed within about 1.5 ms of the empty scene at the counts tested.</li>
+<li>A &quot;-&quot; means the GPU reading was not believable (far below the empty scene), so it is left out.</li>
+</ul>
+<h2 id="not-measured">Not measured</h2>
+<p>Player builds, mobile devices, other GPUs, memory allocations, and counts above the ones shown.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

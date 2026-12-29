@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://ruinationschool.github.io/</loc></url>
 <url><loc>https://ruinationschool.github.io/assets/2-5d-placement.html</loc></url>
-<url><loc>https://ruinationschool.github.io/assets/indicatorscape-api.html</loc></url>
 <url><loc>https://ruinationschool.github.io/assets/indicatorscape.html</loc></url>
-<url><loc>https://ruinationschool.github.io/assets/rpgscape-api.html</loc></url>
 <url><loc>https://ruinationschool.github.io/assets/rpgscape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/assets/sidescape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/contact.html</loc></url>
@@ -138,7 +136,11 @@
 <url><loc>https://ruinationschool.github.io/docs/articles/krita-light-mask-map-for-2d-games.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/articles/make-2d-plants-sway-and-react-in-unity.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/articles/work-with-sidescape.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/drafts/indicatorscape.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/drafts/rpgscape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/index.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/actionflow.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/core.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/atmosphere.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/blur-distort-area.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/color-areas.html</loc></url>
@@ -160,6 +162,8 @@
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/water-surface.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/zdistance-blur.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/getting-started.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/indicatorscape-performance.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/indicatorscape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/performance.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/placement-guide.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/placement-performance.html</loc></url>

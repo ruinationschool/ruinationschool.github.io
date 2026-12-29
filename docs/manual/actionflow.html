@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ActionFlow manual (coming soon) | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ActionFlow manual (coming soon) | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="actionflow-manual-coming-soon">ActionFlow manual (coming soon)</h1>
+
+<p>ActionFlow runs a list of actions in order: play an animation, show a message, start a boss fight, then go on.
+It is not released yet, so names and steps here can still change.</p>
+<p>Requires Unity 6 (6000.3).</p>
+<h2 id="what-it-is-for">What it is for</h2>
+<p>ActionFlow directs the moments you script: an unlock, a boss entrance, the scene after a fight. It decides what
+happens, in which order, and what the game waits for. For a small game it is enough on its own, without Timeline.</p>
+<table>
+<thead>
+<tr>
+<th>Belongs in ActionFlow</th>
+<th>Belongs elsewhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps in order or at the same time</td>
+<td>Damage, inventory and other game rules: your code</td>
+</tr>
+<tr>
+<td>Waiting for a fight, a mini game or the player's answer</td>
+<td>Enemy AI and character control: their own systems</td>
+</tr>
+<tr>
+<td>A different path for winning and losing</td>
+<td>Hits and footsteps during play: your code or animation events</td>
+</tr>
+</tbody>
+</table>
+<p>If a flow needs many variables, nested conditions or loops, write that part as a script.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="a-new-skill-is-unlocked">A new skill is unlocked</h3>
+<p>Several things start together, and the next flow waits until all of them are done.</p>
+<ul>
+<li><strong>Parallel Action</strong>
+<ul>
+<li>Play Animation Action: the character celebrates.</li>
+<li>Play Screen Effect: a short flash (from IndicatorScape).</li>
+<li>Show Notice: the name of the new skill (from IndicatorScape).</li>
+</ul>
+</li>
+</ul>
+<h3 id="a-boss-entrance">A boss entrance</h3>
+<p>Run these from top to bottom in one Flow Sequence on the boss.</p>
+<ol>
+<li><strong>Set Camera Zone</strong> and <strong>Set Active Action</strong>: keep the player in the arena.</li>
+<li><strong>Parallel Action</strong>: everything that makes the entrance.
+<ul>
+<li>Play Animation Action: the boss roars.</li>
+<li>A <strong>Sequence Action</strong> with <strong>Wait Seconds</strong> (0.6), then <strong>Unity Event Action</strong> for the wind or the screen shake,
+so it lands after the roar starts.</li>
+</ul>
+</li>
+<li><strong>Show Dialogue</strong>: the boss speaks, and the flow waits for the player.</li>
+<li><strong>Start Boss Fight</strong>: the flow waits until the fight ends.</li>
+</ol>
+<h3 id="timing">Timing</h3>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Things that start together</td>
+<td>Parallel Action</td>
+</tr>
+<tr>
+<td>One thing slightly later</td>
+<td>A Sequence Action with Wait Seconds, inside the Parallel Action</td>
+</tr>
+<tr>
+<td>An effect on an exact frame, such as a stomp</td>
+<td>An animation event on the clip</td>
+</tr>
+</tbody>
+</table>
+<p>A larger game with long, precisely timed cut scenes can arrange those in Unity Timeline and keep ActionFlow for the
+order around them. ActionFlow has no Timeline action yet.</p>
+<h2 id="make-your-first-flow">Make your first flow</h2>
+<ol>
+<li>Select an object in the scene and add <strong>RuinationSchool &gt; ActionFlow &gt; Flow Sequence</strong>.</li>
+<li>Under <strong>Actions</strong>, press <strong>+</strong>, then choose the action type from the menu on the new entry.</li>
+<li>Set <strong>Run On</strong>, then enter Play Mode.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run On</td>
+<td>When the flow starts: by hand, on Start, on Enable, or when something enters a trigger.</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Flows in the same channel wait for each other. Flows in different channels run side by side.</td>
+</tr>
+<tr>
+<td>When Busy</td>
+<td>Wait in line, replace what is running, do nothing, or run alongside it.</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>What gets cleared when. Stage flows end when the scene changes.</td>
+</tr>
+<tr>
+<td>Bindings</td>
+<td>Gives each name used by an action an object in this scene.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="icons">Icons</h2>
+<p>Each action shows the icon of its group, such as camera, stage or boss. Click the icon to pick another group, or use
+an image selected in the Project window. You can also drop an image on the icon. <strong>Use Default</strong> goes back.</p>
+<h2 id="see-the-queue">See the queue</h2>
+<p>Open <strong>Tools &gt; RuinationSchool &gt; ActionFlow</strong> and enter Play Mode. The window lists every channel with what is
+running, how long it has been waiting and what comes next. <strong>Skip</strong>, <strong>Cancel</strong> and <strong>Clear</strong> work on the running
+game, and <strong>Source</strong> opens the line of code that queued an entry.</p>
+<h2 id="do-several-things-at-once">Do several things at once</h2>
+<p>Use <strong>Parallel Action</strong> and put the actions inside it. <strong>Wait For</strong> decides when the flow goes on: when all of them
+are done, or when the first one is.</p>
+<p>For example, one flow can play a character animation, a screen effect and a notification together, and the next flow
+in the same channel starts after all of them.</p>
+<h2 id="actions">Actions</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequence Action, Parallel Action</td>
+<td>Run the actions inside, one after another or together.</td>
+</tr>
+<tr>
+<td>If Action</td>
+<td>Runs one of two lists, depending on a condition.</td>
+</tr>
+<tr>
+<td>Wait Seconds, Wait Until Action</td>
+<td>Wait for time or for a condition.</td>
+</tr>
+<tr>
+<td>Play Animation Action</td>
+<td>Plays an animation and can wait for it to finish.</td>
+</tr>
+<tr>
+<td>Play Mini Game Action</td>
+<td>Opens a mini game and keeps its result.</td>
+</tr>
+<tr>
+<td>Set Active Action, Unity Event Action</td>
+<td>Switch an object on or off, or call your own method. Unity Event does not wait.</td>
+</tr>
+<tr>
+<td>Run Sequence Action</td>
+<td>Runs a saved flow.</td>
+</tr>
+<tr>
+<td>Set Variable Action, Jump, Stop, Log</td>
+<td>Count, move to a label, end the flow, or write to the Console.</td>
+</tr>
+</tbody>
+</table>
+<p>RPGScape adds actions for dialogue, quests, stages, boss fights and the camera zone. IndicatorScape adds notifications, damage numbers, screen effects, warnings and pings, all with the IndicatorScape icon.</p>
+<h2 id="a-boss-fight-with-two-endings">A boss fight with two endings</h2>
+<ol>
+<li>Put the Flow Sequence on the object that has the boss.</li>
+<li>Add what happens before the fight: the boss appears, the camera is held in the arena with <strong>Set Camera Zone</strong>, and
+walls are switched on with <strong>Set Active Action</strong>.</li>
+<li>Add <strong>Start Boss Fight</strong> and tick <strong>Continue On Defeat</strong>. The flow waits here until the fight ends.</li>
+<li>Add <strong>If Action</strong> with <strong>Boss Won Condition</strong>. Put the winning scene in the first list and the losing scene in the
+second. Open the walls in both.</li>
+</ol>
+<p>Your game decides when the player has lost, and then cancels the boss fight. Without <strong>Continue On Defeat</strong>, a lost
+fight ends the flow.</p>
+<p>A scene change drops Stage flows, so do not leave a reward at the end of one. Pay rewards through a quest or record
+them when the boss is defeated.</p>
+<h2 id="mini-games">Mini games</h2>
+<p>A mini game is a prefab with your own script on its root. The script plays the game and returns a result, such as
+<code>win</code>, <code>lose</code> or <code>quit</code>.</p>
+<ol>
+<li>Add <strong>Play Mini Game Action</strong> and choose the prefab.</li>
+<li>Add <strong>If Action</strong> with <strong>Mini Game Result Condition</strong> and type the result to look for.</li>
+<li>To let players skip it, fill in <strong>Skip Result</strong>. Left empty, it cannot be skipped.</li>
+</ol>
+<p>A cancelled mini game has no result: leaving is not losing.</p>
+<p>To start the same mini games from a dialogue line, add <strong>RuinationSchool &gt; Dialogue &gt; Mini Game Activity</strong> and match
+each activity ID to a prefab.</p>
+<h2 id="animations">Animations</h2>
+<p><strong>Play Animation Action</strong> works with Unity's Animator: enter the state name. The object is named by a key that you
+connect under <strong>Bindings</strong>. For another animation system, such as Spine, add your own component that implements
+<code>IFlowAnimation</code>. A Spine component is not included.</p>
+<h2 id="skipping">Skipping</h2>
+<p>Skipping finishes the running actions at once. It stops at an action that cannot be skipped, such as a boss fight.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

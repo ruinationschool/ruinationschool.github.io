@@ -4292,6 +4292,38 @@ references:
   isSpec: "True"
   fullName: RuinationSchool.SideScape.SideScapeClock.Resume
   nameWithType: SideScapeClock.Resume
+- uid: RuinationSchool.SideScape.SideScapeClock.SetExternalClock(System.Func{System.Double},System.Func{System.Single},System.Boolean)
+  name: SetExternalClock(Func<double>, Func<float>, bool)
+  href: api/RuinationSchool.SideScape.SideScapeClock.html#RuinationSchool_SideScape_SideScapeClock_SetExternalClock_System_Func_System_Double__System_Func_System_Single__System_Boolean_
+  commentId: M:RuinationSchool.SideScape.SideScapeClock.SetExternalClock(System.Func{System.Double},System.Func{System.Single},System.Boolean)
+  name.vb: SetExternalClock(Func(Of Double), Func(Of Single), Boolean)
+  fullName: RuinationSchool.SideScape.SideScapeClock.SetExternalClock(System.Func<double>, System.Func<float>, bool)
+  fullName.vb: RuinationSchool.SideScape.SideScapeClock.SetExternalClock(System.Func(Of Double), System.Func(Of Single), Boolean)
+  nameWithType: SideScapeClock.SetExternalClock(Func<double>, Func<float>, bool)
+  nameWithType.vb: SideScapeClock.SetExternalClock(Func(Of Double), Func(Of Single), Boolean)
+- uid: RuinationSchool.SideScape.SideScapeClock.SetExternalClock*
+  name: SetExternalClock
+  href: api/RuinationSchool.SideScape.SideScapeClock.html#RuinationSchool_SideScape_SideScapeClock_SetExternalClock_
+  commentId: Overload:RuinationSchool.SideScape.SideScapeClock.SetExternalClock
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SideScapeClock.SetExternalClock
+  nameWithType: SideScapeClock.SetExternalClock
+- uid: RuinationSchool.SideScape.SideScapeClock.SetExternalPaused(System.Boolean)
+  name: SetExternalPaused(bool)
+  href: api/RuinationSchool.SideScape.SideScapeClock.html#RuinationSchool_SideScape_SideScapeClock_SetExternalPaused_System_Boolean_
+  commentId: M:RuinationSchool.SideScape.SideScapeClock.SetExternalPaused(System.Boolean)
+  name.vb: SetExternalPaused(Boolean)
+  fullName: RuinationSchool.SideScape.SideScapeClock.SetExternalPaused(bool)
+  fullName.vb: RuinationSchool.SideScape.SideScapeClock.SetExternalPaused(Boolean)
+  nameWithType: SideScapeClock.SetExternalPaused(bool)
+  nameWithType.vb: SideScapeClock.SetExternalPaused(Boolean)
+- uid: RuinationSchool.SideScape.SideScapeClock.SetExternalPaused*
+  name: SetExternalPaused
+  href: api/RuinationSchool.SideScape.SideScapeClock.html#RuinationSchool_SideScape_SideScapeClock_SetExternalPaused_
+  commentId: Overload:RuinationSchool.SideScape.SideScapeClock.SetExternalPaused
+  isSpec: "True"
+  fullName: RuinationSchool.SideScape.SideScapeClock.SetExternalPaused
+  nameWithType: SideScapeClock.SetExternalPaused
 - uid: RuinationSchool.SideScape.SideScapeClock.SetPaused(System.Boolean)
   name: SetPaused(bool)
   href: api/RuinationSchool.SideScape.SideScapeClock.html#RuinationSchool_SideScape_SideScapeClock_SetPaused_System_Boolean_

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>IndicatorScape manual (coming soon) | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="IndicatorScape manual (coming soon) | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="indicatorscape-manual-coming-soon">IndicatorScape manual (coming soon)</h1>
+
+<p>IndicatorScape shows the player what is happening in a 2D game: health, damage, targets, warnings and directions.
+It is not released yet, so names and steps here can still change.</p>
+<p>Requires Unity 6 (6000.3) with Universal Render Pipeline and the 2D Renderer.</p>
+<h2 id="the-window">The window</h2>
+<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>. The tabs follow the order of work.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you do there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Setup</td>
+<td>Open the showcase scene. Add what the scene and project need, with one button for each missing item.</td>
+</tr>
+<tr>
+<td>2 Create</td>
+<td><strong>Add</strong> puts a module on the selected object. <strong>Create</strong> makes a screen element.</td>
+</tr>
+<tr>
+<td>3 Style</td>
+<td>Open a kind of style to pick an existing asset or make a new one, also from a preset.</td>
+</tr>
+<tr>
+<td>4 Check</td>
+<td>Lists what is still missing in the open scene.</td>
+</tr>
+</tbody>
+</table>
+<p>The switch in the bottom left corner shows or hides the pack's Scene View icons and outlines.</p>
+<h2 id="try-the-showcase-scene">Try the showcase scene</h2>
+<ol>
+<li>On the Setup tab, press <strong>Open Showcase Scene</strong>, then enter Play Mode.</li>
+<li>Switch modules on and off in the panel on the left, or use <strong>Open All</strong> and <strong>Close All</strong>.</li>
+<li>Tick <strong>Play on mouse click</strong> to move the mouse and trigger the modules yourself.</li>
+</ol>
+<h2 id="modules">Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health Bar, Boss Bar, Stagger Bar</td>
+<td>health, boss phases and shield, a break meter</td>
+</tr>
+<tr>
+<td>Float Text</td>
+<td>damage, heal, mana and energy numbers, each with its own colour, size and font</td>
+</tr>
+<tr>
+<td>Hit Flash</td>
+<td>a blink on the sprite; damage covers heal, heal covers highlight</td>
+</tr>
+<tr>
+<td>Sprite Highlight</td>
+<td>an outline around a sprite</td>
+</tr>
+<tr>
+<td>Interaction Prompt</td>
+<td>what to press near an object</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>a marker that calls attention to a thing or a place</td>
+</tr>
+<tr>
+<td>Off-Screen Indicator</td>
+<td>arrows at the screen edge toward targets</td>
+</tr>
+<tr>
+<td>Skill Indicator, Path Indicator, Trajectory Preview</td>
+<td>an area, a route, a throw arc</td>
+</tr>
+<tr>
+<td>Targeting, Target Marker, Crosshair</td>
+<td>aiming and locking on</td>
+</tr>
+<tr>
+<td>Status Effect, Cooldown</td>
+<td>buff and debuff icons, skill recharge</td>
+</tr>
+<tr>
+<td>Directional Threat, Critical Warning</td>
+<td>where an attack comes from, danger at the screen edge</td>
+</tr>
+<tr>
+<td>Screen Effect</td>
+<td>speed lines, edge tint, blur, stretch and swirl</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>short cards for pickups, big news and progress</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-tasks">Common tasks</h2>
+<p><strong>A health bar over an enemy.</strong> Select the enemy and press <strong>Add</strong> next to Health Bar. From your script, call
+<code>SetValue</code> with the current and maximum health.</p>
+<p><strong>A flash when hit.</strong> Install the Hit Flash renderer feature on the Setup tab, add Hit Flash to the sprite, then call
+<code>Flash</code> with <code>Hit</code>, <code>Heal</code> or <code>Highlight</code>.</p>
+<p><strong>Debuffs under a boss bar.</strong> Make a Status Effect Bar, call <code>AttachBelow</code> with the boss bar's RectTransform, then
+<code>Set</code> each effect with its style, stacks and time. Icons fade in when added and out when they end; set both times
+in the bar's <strong>Fade</strong> group.</p>
+<p><strong>Speed lines that point at a character.</strong> Add a Screen Effect View to the game camera, make a style from the Zoom
+Focus preset and set the player's focus to the character. <strong>Stretch</strong>, <strong>Warp</strong> and <strong>Swirl</strong> bend the screen edge.</p>
+<h2 id="drawing-order-and-layers">Drawing order and layers</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Sorting layer</th>
+<th>GameObject layer</th>
+<th>In a 2.5D Placement camera stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health Bar, Stagger Bar (world)</td>
+<td><code>Front</code>, order 100</td>
+<td><code>HUD</code> if the project has it</td>
+<td>drawn by the HUD camera, over the whole world</td>
+</tr>
+<tr>
+<td>Skill Indicator, Path Indicator</td>
+<td><code>Default</code> (set on the component)</td>
+<td>the same as the object's</td>
+<td>drawn with the group the object is in</td>
+</tr>
+<tr>
+<td>Trajectory Preview</td>
+<td>the object's Line Renderer</td>
+<td>the object's</td>
+<td>drawn with the group the object is in</td>
+</tr>
+<tr>
+<td>Hit Flash, Sprite Highlight</td>
+<td>the sprite's</td>
+<td>the sprite's</td>
+<td>drawn by the camera that draws the sprite</td>
+</tr>
+<tr>
+<td>Damage Number, Ping, Interaction Prompt, Target Marker, Crosshair, Status Effect, Cooldown, Boss Bar, Screen Health Bar, Off-Screen Indicator, Directional Threat, Notifications</td>
+<td>screen canvas</td>
+<td>not used</td>
+<td>over every camera</td>
+</tr>
+<tr>
+<td>Screen Effect, Critical Warning</td>
+<td>none</td>
+<td>none</td>
+<td>covers the camera that has Screen Effect View and the cameras under it</td>
+</tr>
+</tbody>
+</table>
+<p>A canvas that covers the screen is ordered by its sorting order: indicators 50 to 90, below Core windows (CutIn 100 and
+up); notifications 450. A project without the <code>Front</code> or <code>HUD</code> layer draws world bars on <code>Default</code>.</p>
+<p>A camera stack needs <strong>Screen Effect View</strong> on the highest camera the effect should cover. On the base camera it only
+covers the farthest layer.</p>
+<h2 id="action-flow">Action Flow</h2>
+<p>With the Action Flow package installed, Flow Sequence gets actions that show a notification, show a number, send
+feedback to an object, play a screen effect and show a warning. Each one holds its place in the queue for the time
+you set. In the showcase scene, <strong>ActionRunner Queue</strong> shows which action is running and which are waiting.</p>
+<h2 id="your-own-materials">Your own materials</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Slot</th>
+<th>What the material needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen Effect</td>
+<td>Style &gt; Material</td>
+<td>a full screen shader that multiplies its alpha by <code>_Strength</code>; start from a copy of the Screen Overlay shader</td>
+</tr>
+<tr>
+<td>Trajectory Preview</td>
+<td>Line Material</td>
+<td>reads vertex colour, or the line does not fade</td>
+</tr>
+<tr>
+<td>Float Text</td>
+<td>Types &gt; Material Preset</td>
+<td>a TextMeshPro preset of the same font</td>
+</tr>
+</tbody>
+</table>
+<p>The full list of shader values is in <code>CustomMaterials.md</code> inside the package.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

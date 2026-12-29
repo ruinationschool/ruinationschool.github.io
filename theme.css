@@ -1,0 +1,17 @@
+/* Shared design tokens: used by both the main site and DocFX. */
+:root, [data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bg:#090d1c; --panel:#111831; --line:#29365b; --blue:#267ac2; --sky:#5fd0ff;
+  --text:#e8edfb; --muted:#abb8d8; --header-bg:rgba(9,13,28,.94);
+  --bs-body-bg:var(--bg); --bs-body-color:var(--text); --bs-border-color:var(--line);
+  --bs-tertiary-bg:var(--panel); --bs-tertiary-bg-rgb:17,24,49;
+  --bs-link-color:#5fd0ff; --bs-link-color-rgb:95,208,255;
+}
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --bg:#f7f9fd; --panel:#fff; --line:#cbd5e5; --blue:#1767ac; --sky:#075d9c;
+  --text:#17243b; --muted:#4a5c77; --header-bg:rgba(247,249,253,.96);
+  --bs-body-bg:var(--bg); --bs-body-color:var(--text); --bs-border-color:var(--line);
+  --bs-tertiary-bg:var(--panel); --bs-tertiary-bg-rgb:255,255,255;
+  --bs-link-color:#075d9c; --bs-link-color-rgb:7,93,156;
+}
