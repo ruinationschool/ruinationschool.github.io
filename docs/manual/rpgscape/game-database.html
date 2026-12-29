@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Game Database | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Game Database | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="game-database">Game Database</h1>
+
+<p>The Game Database keeps what you design: items, skills, classes, characters and stats. Each one is an asset with a
+permanent ID, so renaming it does not break saves.</p>
+<h2 id="make-your-first-entry">Make your first entry</h2>
+<ol>
+<li>Open <strong>Tools &gt; RuinationSchool &gt; RPGScape</strong> and press <strong>Create Game Database</strong> on the Setup tab.</li>
+<li>Go to the Database tab and press the button for the kind you want, such as Item.</li>
+<li>Choose where to save it. The entry gets its ID and joins the database.</li>
+<li>Press <strong>Edit</strong> on its row to add modules in the Inspector.</li>
+</ol>
+<h2 id="modules">Modules</h2>
+<p>A module gives an entry an ability. An entry without a module simply does not have it.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Gives the entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stackable</td>
+<td>several copies in one slot</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>a weight that counts against the bag</td>
+</tr>
+<tr>
+<td>Consumable</td>
+<td>it can be used up</td>
+</tr>
+<tr>
+<td>Restore Stat</td>
+<td>using it fills a stat such as health</td>
+</tr>
+<tr>
+<td>Equippable</td>
+<td>it can be worn, with a requirement and stat bonuses</td>
+</tr>
+<tr>
+<td>Sound Module</td>
+<td>sounds for picking up, using and wearing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="balance-in-the-table">Balance in the table</h2>
+<p>The Database tab is one table. <strong>Module Columns</strong> adds the values inside modules, so you can compare every weapon
+side by side. <strong>Every shown row</strong> sets, adds to or multiplies one column for all rows you are looking at, and one
+Undo takes it back. <strong>Copy</strong> duplicates a row. <strong>Delete</strong> first tells you which assets use the entry.</p>
+<h2 id="work-with-a-spreadsheet">Work with a spreadsheet</h2>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export CSV and Import CSV</td>
+<td>both</td>
+</tr>
+<tr>
+<td>Copy Table and Paste Table</td>
+<td>both, straight to and from a sheet</td>
+</tr>
+<tr>
+<td>Google Sheets link and Pull</td>
+<td>into Unity only</td>
+</tr>
+</tbody>
+</table>
+<p>An import changes nothing if any cell does not fit. A linked sheet has to be shared with anyone who has the link,
+which also means anyone with the link can read it.</p>
+<h2 id="look-at-your-numbers">Look at your numbers</h2>
+<table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare</td>
+<td>which entry has the most of a value</td>
+</tr>
+<tr>
+<td>Spread</td>
+<td>how the values are distributed</td>
+</tr>
+<tr>
+<td>By Type, By Tag</td>
+<td>how much of each kind you have</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>how many entries still lack an icon, a name, a description or tags</td>
+</tr>
+</tbody>
+</table>
+<p>The Check tab lists repeated IDs, repeated keys and empty rows.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

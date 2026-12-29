@@ -93,128 +93,82 @@
 </div>
 <h2 id="game-data-systems">Game Data systems</h2>
 <h3 id="game-database">Game Database</h3>
-<p>Defines game entries and lets actors query their items, skills, classes, tags, and stats.</p>
+<p>Keeps designed entries with permanent IDs and lets actors ask about items, skills, classes, tags and stats.</p>
 <pre><code class="lang-csharp">public sealed class GameDatabase : ScriptableObject
 {
     public IReadOnlyList&lt;GameEntry&gt; Entries { get; }
-    public bool TryGet(ulong id, out GameEntry entry);
+    public static bool TryGet&lt;T&gt;(ulong id, out T result) where T : GameEntry;
 }
 
 public sealed class GameActor : MonoBehaviour
 {
-    public bool Has(ItemRef item);
-    public bool Has(ItemRef item, int count);
-    public bool Has(SkillRef skill);
-    public bool Has(ClassRef characterClass);
+    public bool Has(ItemRef item, int count = 1);
     public bool Has(GameTag tag);
     public bool Has(GameCondition condition);
     public ActorStat Stat(StatRef stat);
-    public void Learn(SkillRef skill);
+    public bool Learn(SkillRef skill);
+    public GameActorSnapshot Capture();
+    public void Restore(GameActorSnapshot snapshot);
     public event Action&lt;StatChange&gt; StatChanged;
 }
 
-public sealed class ActorStat
-{
-    public StatRef Id { get; }
-    public float Value { get; set; }
-    public float Base { get; set; }
-    public float Max { get; }
-    public float Normalized { get; }
-}
-
-public readonly struct StatChange
-{
-    public GameActor Actor { get; }
-    public ActorStat Stat { get; }
-    public float Previous { get; }
-    public float Current { get; }
-    public StatChangeReason Reason { get; }   // Changed, MaxChanged, Restored
-}
-
-// Combine with &amp;, | and !, such as When.Has(item) &amp; stat &gt;= 5
-public abstract class GameCondition
-{
-    public abstract bool Evaluate(GameActor actor);
-}
+// Combine with &amp;, | and !
+public static class When { public static GameCondition Has(ItemRef item, int count = 1); }
 </code></pre>
 <h3 id="game-tags">Game Tags</h3>
-<p>A proposed shared tagging API for classifying game objects with hierarchical tags.</p>
-<pre><code class="lang-csharp">public sealed class TagHolder : MonoBehaviour
+<p>Shared labels with levels: something tagged as a child also counts as its parent.</p>
+<pre><code class="lang-csharp">public struct GameTag { public ulong Id { get; } public bool IsValid { get; } }
+
+public sealed class TagHolder : MonoBehaviour
 {
-    public bool Has(GameTag tag);
-    public bool HasExact(GameTag tag);
-    public IDisposable Add(GameTag tag);
     public event Action&lt;GameTag&gt; TagAdded;
     public event Action&lt;GameTag&gt; TagRemoved;
+    public bool Has(GameTag tag);          // includes children
+    public bool HasExact(GameTag tag);
+    public IDisposable Add(GameTag tag);   // dispose to take back your own
+    public void Remove(GameTag tag);       // one count
+    public IReadOnlyDictionary&lt;GameTag, int&gt; Counts { get; }
 }
 
 public static class TagRegistry
 {
     public static void FindAll(GameTag tag, List&lt;TagHolder&gt; results);
 }
-
-// An empty list always passes
-public sealed class TagQuery
-{
-    public List&lt;GameTag&gt; All;
-    public List&lt;GameTag&gt; Any;
-    public List&lt;GameTag&gt; None;
-}
 </code></pre>
 <h3 id="inventory">Inventory</h3>
-<p>Stores item stacks, equipment, and item-specific values on an actor.</p>
-<pre><code class="lang-csharp">public sealed class Inventory : MonoBehaviour, IItemSource
+<p>Bags, stacking, equipment, consumables and data that belongs to one copy of an item.</p>
+<pre><code class="lang-csharp">public sealed class Inventory : MonoBehaviour
 {
-    public IReadOnlyList&lt;Container&gt; Containers { get; }
-    public Equipment Equipment { get; }
-    public event Action&lt;InventoryChange&gt; Changed;
-    public event Action&lt;ItemRef, int&gt; Overflowed;   // how many did not fit
-    public AddResult Add(ItemRef item, int count = 1, bool silent = false);
-    public bool TryRemove(ItemRef item, int count = 1);
-    public int Count(ItemRef item);
-    public bool TryEquip(ItemRef item);
-    public bool TryUnequip(EquipmentSlot slot);
-    public bool TryUse(ItemRef item);
+    public event Action Changed;
+    public event Action&lt;ItemEntry, bool&gt; EquipmentChanged;   // true = put on
+    public event Action&lt;ItemEntry&gt; RequirementFailed;
+    public AddResult Add(ItemEntry item, int amount, bool silent = false);
+    public bool TryAdd(ItemEntry item, ItemState state);
+    public bool TryRemove(ItemEntry item, int amount);
+    public int Count(ItemEntry item);                        // worn items count
+    public bool TryUse(ItemEntry item);
+    public bool TryEquip(ItemEntry item);
+    public bool TryUnequip(string slot);
+    public ItemEntry Equipped(string slot);
     public InventorySnapshot Capture();
     public void Restore(InventorySnapshot snapshot);
 }
 
-public readonly struct InventoryChange
-{
-    public ItemRef Item { get; }
-    public int Delta { get; }
-    public int Total { get; }
-    public bool Silent { get; }
-    public InventoryChangeReason Reason { get; }
-}
-
-public enum InventoryChangeReason
-{
-    Added, Removed, Used, Equipped, Unequipped, Moved, Restored
-}
+[Serializable] public abstract class ItemState { }
 </code></pre>
 <h3 id="save-system">Save System</h3>
-<p>Saves and restores game state in named slots and exposes game-wide flags.</p>
-<pre><code class="lang-csharp">public static class GameSave
+<p>Numbered save slots with backup, old data conversion and game-wide flags.</p>
+<pre><code class="lang-csharp">public static partial class GameSave
 {
     public static event Action&lt;int&gt; Saving;
-    public static event Action&lt;SaveResult&gt; Saved;
-    public static event Action&lt;int&gt; Loading;
-    public static event Action&lt;LoadResult&gt; Loaded;
-    public static IReadOnlyList&lt;SaveSlotInfo&gt; Slots { get; }
-    public static Task&lt;SaveResult&gt; SaveAsync(int slot);
+    public static event Action&lt;int, bool&gt; Saved;
+    public static bool IsBusy { get; }
+    public static void NewGame(int slot);
+    public static Task SaveAsync(int slot);
     public static Task&lt;LoadResult&gt; LoadAsync(int slot);
-    public static Task&lt;bool&gt; DeleteAsync(int slot);
-    public static void RequestAutoSave(string reason);
+    public static Task&lt;SaveSlotInfo&gt; ReadSlotInfoAsync(int slot);
+    public static Task DeleteAsync(int slot);
     public static SaveFlags Flags { get; }
-    public static T Data&lt;T&gt;() where T : class, new();   // shared live data, no copies
-    public static void ResetData();                     // new game
-}
-
-// Put on a data class. The key stays the same when the class is renamed.
-public sealed class SaveKeyAttribute : Attribute
-{
-    public SaveKeyAttribute(string key, int version = 1);
 }
 
 public interface ISaveable
@@ -224,6 +178,8 @@ public interface ISaveable
     object Capture();
     void Restore(SaveData data);
 }
+
+public interface IMigratableSaveable : ISaveable { string Migrate(int fromVersion, string json); }
 </code></pre>
 <h2 id="progression-systems">Progression systems</h2>
 <h3 id="unlock">Unlock</h3>
@@ -589,55 +545,49 @@ public interface ICharacterMotionState
 </code></pre>
 <h2 id="camera-and-audio-systems">Camera and Audio systems</h2>
 <h3 id="rpg-camera">RPG Camera</h3>
-<p>Follows targets and plays timed camera shots with optional player pan and zoom.</p>
+<p>Follows a target, stays inside rooms, plays shots and adds shake and breathing.</p>
 <pre><code class="lang-csharp">public sealed class CameraDirector : MonoBehaviour
 {
     public static CameraDirector Current { get; }
-    public Transform Target { get; }
-    public void SetTarget(Transform target, float duration);
-    public void Snap();
-    public void Pan(Vector2 delta);
-    public void Zoom(float steps);
-    public void ResetPan();
-    public CameraShot Focus(Transform focus, float moveDuration, float holdDuration, float returnDuration);
-    public event Action&lt;Transform&gt; TargetChanged;
+    public static float MotionScale { get; set; }   // player setting for shake
+    public void SetTarget(Transform target, float duration = 0f);
+    public void SetZone(CameraZone zone);
+    public CameraShot Focus(Transform point, float moveDuration = 1f, float holdDuration = 0f,
+        float returnDuration = 0.8f, float zoom = 0f, bool ignoreZone = false);
+    public void Shake(float strength, float duration = 0.3f, float frequency = 25f);
+    public void Frame(IReadOnlyList&lt;Transform&gt; targets, float padding = 1f, float maxSize = 0f);
+    public void Unframe();
+    public void CancelShots();
 }
 
 public sealed class CameraShot : ITimedPhase
 {
-    public void Play();
-    public void Release();   // start returning now
+    public void Release();   // start the return
     public Awaitable WaitArrivedAsync(CancellationToken cancel = default);
     public Awaitable WaitReturnedAsync(CancellationToken cancel = default);
-    public void Cancel(bool immediate = true);
-    public event Action&lt;PhaseResult&gt; Ended;
 }
 </code></pre>
 <h3 id="audio">Audio</h3>
-<p>Plays keyed audio through pooled sources with shared volume groups.</p>
-<pre><code class="lang-csharp">public static class GameAudio
+<p>Plays sounds by key from pooled sources, with volume groups, one voice and music layers.</p>
+<pre><code class="lang-csharp">public sealed class GameAudio : MonoBehaviour
 {
-    public static float MusicVolume { get; set; }
     public static float EffectsVolume { get; set; }
     public static float UIVolume { get; set; }
-    public static event Action&lt;string&gt; Played;
-    public static AudioHandle Play(string key);
-    public static AudioHandle Play(string key, Vector3 position);
-    public static void Stop(AudioHandle handle);
-    public static void StopAll();
+    public static float MusicVolume { get; set; }
     public static float VoiceVolume { get; set; }
+    public static AudioHandle Play(string key, float pitch = 1f);
     public static AudioHandle PlayVoice(string key);                 // one voice at a time
+    public static AudioHandle PlayVoice(AudioClip clip);
     public static void StopVoice();
     public static AudioHandle PlayMusic(string key, int layer = 0);  // higher layer wins
     public static void StopMusic(int layer);
 }
 
-public sealed class AudioHandle
+public readonly struct AudioHandle
 {
-    public bool IsValid { get; }   // false when the key has no sound
-    public float Length { get; }
+    public bool IsValid { get; }
     public bool IsPlaying { get; }
-    public void Stop();
+    public float Length { get; }
 }
 </code></pre>
 

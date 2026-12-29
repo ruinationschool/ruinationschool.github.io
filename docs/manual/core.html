@@ -137,41 +137,50 @@ here can still change.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="editor-menus">Editor menus</h2>
+<h2 id="the-core-window">The Core window</h2>
+<p>Everything is in one window, <strong>Tools &gt; RuinationSchool &gt; Core</strong>.</p>
 <table>
 <thead>
 <tr>
-<th>Menu under <strong>Tools &gt; RuinationSchool</strong></th>
-<th>Opens or creates</th>
+<th>Tab</th>
+<th>What you do there</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>UI</td>
-<td>the window setup tool</td>
+<td>Setup</td>
+<td>play from the boot scene, create the boot and transition samples</td>
 </tr>
 <tr>
-<td>Game Tags</td>
-<td>the tag editor</td>
+<td>Windows</td>
+<td>make window prefabs, arrange layers and check window IDs</td>
 </tr>
 <tr>
-<td>Game Boot Status</td>
-<td>the boot report</td>
+<td>Tags</td>
+<td>add the starter tags, add your own and generate tag references</td>
 </tr>
 <tr>
-<td>Core &gt; Unlock</td>
-<td>the unlock editor</td>
+<td>Unlock</td>
+<td>make and check unlock definitions</td>
 </tr>
 <tr>
-<td>Core &gt; Create Game Boot Sample</td>
-<td>a sample of the boot setup</td>
-</tr>
-<tr>
-<td>Core &gt; Create Scene Transition Samples</td>
-<td>two sample scenes with a transition</td>
+<td>Check</td>
+<td>check the start order, and watch the clock and services while playing</td>
 </tr>
 </tbody>
 </table>
+<h2 id="game-tags">Game Tags</h2>
+<p>The Tags tab can add a starter set for characters, states and rarity. Rename them or add your own.</p>
+<p>Define every tag in the editor, before the game runs. While playing, the game gives tags to objects and takes them
+away, as often as it likes.</p>
+<p>Do not create new kinds of tag while the game is running:</p>
+<ul>
+<li>The list of tags is read once from the tag assets in a Resources folder. A tag that is not in that list does not
+belong to any parent, so a check for its parent group does not find it.</li>
+<li>A tag is saved by its own ID, not by its name. An ID made up during play means nothing in the next run, in a save
+file or on another player's machine.</li>
+<li>A name typed by code can be misspelled, and nothing would tell you.</li>
+</ul>
 <h2 id="used-with-indicatorscape">Used with IndicatorScape</h2>
 <p>Notifications are sent through Core. IndicatorScape draws them as cards; see the
 <a href="indicatorscape.html">IndicatorScape manual</a>.</p>
