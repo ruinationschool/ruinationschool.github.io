@@ -216,9 +216,98 @@ wherever the character is by then. A second shot can cover the first one and han
 <li><strong>Shake</strong> for hits, with one setting the player can turn down or off.</li>
 <li><strong>Breathing</strong>, a slow drift, off until you turn it on.</li>
 </ul>
+<h2 id="making-a-cinematic-moment">Making a cinematic moment</h2>
+<p>A cutscene camera is a few shots in order: look somewhere, hold long enough to read it, then hand back to the player.</p>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show where to go</td>
+<td>one focus on the door or the path, a short hold, then return</td>
+</tr>
+<tr>
+<td>A reveal</td>
+<td>a slow move and a wider zoom value, held while something happens</td>
+</tr>
+<tr>
+<td>A close-up</td>
+<td>a zoom value smaller than the normal view</td>
+</tr>
+<tr>
+<td>An impact</td>
+<td>a short shake at the frame the hit lands</td>
+</tr>
+<tr>
+<td>A conversation or a fight with several people</td>
+<td>Extra Targets, or <code>Frame</code> from a script</td>
+</tr>
+</tbody>
+</table>
+<p>Tips:</p>
+<ul>
+<li>Move in about one second and hold for one to two. A faster move reads as a cut, and a move duration of 0 is a cut.</li>
+<li>Change one thing at a time. A long move with a strong zoom and a shake is hard to follow.</li>
+<li>Start the event after the camera arrives, so the player sees it happen.</li>
+<li>Zoom is the field of view (or the orthographic size) during the shot, so a smaller number is closer. 0 keeps the view.</li>
+<li>Turn on <strong>Ignore Zone</strong> only for a shot that must leave the room.</li>
+<li>With Distance zoom, the layers shift against each other while the camera moves in. That suits a reveal.</li>
+<li>A second shot covers the first and hands back to it when it ends.</li>
+</ul>
+<p>Without ActionFlow, place a <strong>Camera Focus Point</strong> where the player should look and call its <code>Play</code> from a button, a
+trigger or any Unity Event.</p>
 <h2 id="with-actionflow">With ActionFlow</h2>
-<p>Camera Focus, Camera Release, Camera Shake and Camera Set Target actions. Skipping a flow returns the camera to the
-character.</p>
+<p><a href="../actionflow.html">ActionFlow</a> runs the steps of a scene in order. The camera actions need a Camera Director in the
+scene.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera Focus</td>
+<td>looks at an object with a move, hold and return duration, and a zoom value</td>
+</tr>
+<tr>
+<td>Camera Release</td>
+<td>sends the shot on top back</td>
+</tr>
+<tr>
+<td>Camera Shake</td>
+<td>shakes the view</td>
+</tr>
+<tr>
+<td>Camera Set Target</td>
+<td>follows another object from now on</td>
+</tr>
+<tr>
+<td>Set Camera Zone</td>
+<td>puts the camera in a room, or frees it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Continue When</strong> on Camera Focus decides when the next step starts: when the camera has <strong>Returned</strong>, when it has
+<strong>Arrived</strong>, or <strong>Immediately</strong>. A hold duration of 0 stays until Camera Release, so choose Arrived or Immediately for it.</p>
+<p>Example: show a door, open it while the camera watches, then give control back.</p>
+<ol>
+<li>Camera Focus: the door, move 1, hold 0, continue when <strong>Arrived</strong></li>
+<li>your step that opens the door</li>
+<li>Wait Seconds: 1.5</li>
+<li>Camera Release</li>
+</ol>
+<p>For a shake during another step, put both in a <strong>Parallel</strong> action.</p>
+<p>When the player skips a flow, the shots end and the camera returns to its target. Camera Release, Camera Set Target and
+Set Camera Zone still run, so the scene ends in the right state.</p>
+<h2 id="with-dialogue">With Dialogue</h2>
+<p>A dialogue line can move the camera with its cues: <strong>Focus Camera Cue</strong> looks at the speaker until the dialogue ends,
+<strong>Release Camera Cue</strong> lets go, and <strong>Shake Camera Cue</strong> shakes. The speaker object needs a Dialogue Speaker component.</p>
 
 </article>
 
