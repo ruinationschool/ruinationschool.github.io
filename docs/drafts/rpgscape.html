@@ -553,6 +553,10 @@ public interface ICharacterMotionState
     public void Shake(float strength, float duration = 0.3f, float frequency = 25f);
     public void Frame(IReadOnlyList&lt;Transform&gt; targets, float padding = 1f, float maxSize = 0f);
     public void Unframe();
+    public void Snap();               // jump to the target, after a teleport
+    public void Pan(Vector2 delta);   // for your own drag or touch input
+    public void ResetPan();
+    public void Zoom(float steps);    // field of view or size, positive zooms in
     public void CancelShots();
 }
 

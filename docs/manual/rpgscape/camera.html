@@ -89,7 +89,15 @@
 
 <p>The Camera Director moves your main camera. It works without Cinemachine.</p>
 <h2 id="set-up">Set up</h2>
-<p>Select the character, then press <strong>Add Camera To The Scene</strong> on the Setup tab of the RPGScape window.</p>
+<p>Select the character, then press <strong>Add Camera To The Scene</strong> on the Home page of the RPGScape window. A camera made
+this way is a perspective camera.</p>
+<h2 id="moving-the-camera-from-a-script">Moving the camera from a script</h2>
+<ul>
+<li><strong>Teleport:</strong> <code>Snap()</code> puts the camera on its target at once, for example after the character is moved to another
+place. <code>SetTarget</code> with no duration does the same for a new target.</li>
+<li><strong>Smooth move:</strong> <code>Focus</code> goes to a point over the move duration, holds, then returns. A hold duration of 0 stays
+until you call <code>Release()</code> on the shot.</li>
+</ul>
 <h2 id="rooms">Rooms</h2>
 <p>A Camera Zone keeps the screen inside a room.</p>
 <table>
@@ -120,6 +128,86 @@
 </table>
 <p>For a free outline, drag the points in the Scene View, click a middle dot to add one, and Ctrl or Cmd click a point
 to remove it. You can copy the outline from a Polygon Collider 2D.</p>
+<h2 id="zoom">Zoom</h2>
+<p><strong>Zoom Mode</strong> on the Camera Director chooses how every zoom works: shots, rooms, framing and the scroll wheel.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field Of View</td>
+<td>the lens changes and the camera stays at its depth</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>the camera moves along Z and the field of view stays, so the depth of the layers changes as you zoom</td>
+</tr>
+</tbody>
+</table>
+<p>With Distance, set <strong>Gameplay Z</strong> to the depth your characters walk on, and <strong>Min Distance</strong> to how close the camera may
+come. Zoom values are still given as a field of view. An orthographic camera always changes its size.</p>
+<h2 id="several-targets">Several targets</h2>
+<p>Drag objects into <strong>Extra Targets</strong> on the Camera Director. The camera keeps them on screen together with the character,
+and widens the view when they move apart. It never zooms in closer than the normal view.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target Padding</td>
+<td>space left around the targets, in world units</td>
+</tr>
+<tr>
+<td>Max View Size</td>
+<td>the largest half height of the view, 0 for no limit</td>
+</tr>
+</tbody>
+</table>
+<p>From a script, <code>Frame</code> shows only the targets you pass and <code>Unframe</code> goes back.</p>
+<h2 id="player-control">Player control</h2>
+<p>Add <strong>Camera Player Input</strong> next to the Camera Director. Everything is off until you tick it, and it waits during a shot.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow Drag</td>
+<td>the player may move the view</td>
+</tr>
+<tr>
+<td>Mouse Drag</td>
+<td>drag with a mouse button, the middle one by default</td>
+</tr>
+<tr>
+<td>Arrow Keys</td>
+<td>move with the arrow keys</td>
+</tr>
+<tr>
+<td>Return Mode</td>
+<td>go back when the character moves, after some idle time, or never</td>
+</tr>
+<tr>
+<td>Allow Zoom</td>
+<td>zoom with the scroll wheel</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guides-in-the-scene-view">Guides in the Scene View</h2>
+<p>Select the camera to see what it will show on the play plane. Drag the dots to change the offset, the pan limit, the
+space around the targets, the largest view size and, with Distance zoom, the gameplay plane and the closest distance.
+Untick <strong>Show Guides</strong> to hide them.</p>
 <h2 id="shots">Shots</h2>
 <p>Place a Camera Focus Point where you want the player to look. It moves there, waits and returns to the character,
 wherever the character is by then. A second shot can cover the first one and hand back when it ends.</p>
@@ -127,8 +215,6 @@ wherever the character is by then. A second shot can cover the first one and han
 <ul>
 <li><strong>Shake</strong> for hits, with one setting the player can turn down or off.</li>
 <li><strong>Breathing</strong>, a slow drift, off until you turn it on.</li>
-<li><strong>Framing</strong> keeps two speakers or a group of enemies in view.</li>
-<li><strong>Player control:</strong> add Camera Player Input for dragging, arrow keys and scroll zoom. It waits during a shot.</li>
 </ul>
 <h2 id="with-actionflow">With ActionFlow</h2>
 <p>Camera Focus, Camera Release, Camera Shake and Camera Set Target actions. Skipping a flow returns the camera to the
