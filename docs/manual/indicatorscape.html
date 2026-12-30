@@ -87,117 +87,3441 @@
         <article data-uid="">
 <h1 id="indicatorscape-manual-coming-soon">IndicatorScape manual (coming soon)</h1>
 
-<p>IndicatorScape shows the player what is happening in a 2D game: health, damage, targets, warnings and directions.
-It is not released yet, so names and steps here can still change.</p>
-<p>Requires Unity 6 (6000.3) with Universal Render Pipeline and the 2D Renderer.</p>
-<h2 id="the-window">The window</h2>
-<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>. The tabs follow the order of work.</p>
-<table>
-<thead>
-<tr>
-<th>Tab</th>
-<th>What you do there</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1 Setup</td>
-<td>Open the showcase scene. Add what the scene and project need, with one button for each missing item.</td>
-</tr>
-<tr>
-<td>2 Create</td>
-<td><strong>Add</strong> puts a module on the selected object. <strong>Create</strong> makes a screen element.</td>
-</tr>
-<tr>
-<td>3 Style</td>
-<td>Open a kind of style to pick an existing asset or make a new one, also from a preset.</td>
-</tr>
-<tr>
-<td>4 Check</td>
-<td>Lists what is still missing in the open scene.</td>
-</tr>
-</tbody>
-</table>
-<p>The switch in the bottom left corner shows or hides the pack's Scene View icons and outlines.</p>
-<h2 id="try-the-showcase-scene">Try the showcase scene</h2>
+<p>IndicatorScape provides feedback such as health bars, numbers, targeting and warnings for a side-scrolling 2D game. The package is not released yet.</p>
+<h2 id="requirements">Requirements</h2>
+<p>Use Unity 6000.3 with the Universal Render Pipeline and a 2D Renderer. The package declares URP 17.3.0, Unity UI 2.0.0 and RuinationSchool Core 0.1.0 as dependencies. Import TextMesh Pro essential resources when the Setup tab reports they are missing.</p>
+<h2 id="quick-start">Quick start</h2>
 <ol>
-<li>On the Setup tab, press <strong>Open Showcase Scene</strong>, then enter Play Mode.</li>
-<li>Switch modules on and off in the panel on the left, or use <strong>Open All</strong> and <strong>Close All</strong>.</li>
-<li>Tick <strong>Play on mouse click</strong> to move the mouse and trigger the modules yourself.</li>
+<li>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>.</li>
+<li>On <strong>1 Setup</strong>, fix the items needed by your scene. Install the renderer features for the effects you use.</li>
+<li>On <strong>2 Create</strong>, select a scene object and use <strong>Add</strong> beside the component you need. Use <strong>Create</strong> for screen views.</li>
+<li>On <strong>3 Style</strong>, create or select a style and assign it to the relevant component.</li>
+<li>Open <strong>4 Check</strong> to find the problems it detects in the open scene.</li>
 </ol>
-<h2 id="modules">Modules</h2>
+<p>For an enemy health bar, add <strong>Health Bar</strong> to the enemy and call <code>SetValue</code> with the current and maximum health from your game code. For a hit flash, install the Hit Flash renderer feature, add <strong>Hit Flash</strong> to an object with a child renderer, and call <code>Flash</code> with <code>Hit</code>, <code>Heal</code> or <code>Highlight</code>.</p>
+<h2 id="the-window">The window</h2>
+<p>The window's controls for changing the scene are disabled in Play Mode. Leave Play Mode to use them. The <strong>IndicatorScape Gizmos</strong> switch at the bottom shows or hides the package's Scene View icons and outlines.</p>
+<h3 id="1-setup">1 Setup</h3>
 <table>
 <thead>
 <tr>
-<th>Module</th>
-<th>What it shows</th>
+<th>Card</th>
+<th>Item and button</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Health Bar, Boss Bar, Stagger Bar</td>
-<td>health, boss phases and shield, a break meter</td>
+<td>Try It</td>
+<td><strong>Open Showcase Scene</strong> opens the showcase. Enter Play Mode after it opens.</td>
 </tr>
 <tr>
-<td>Float Text</td>
-<td>damage, heal, mana and energy numbers, each with its own colour, size and font</td>
+<td>Scene</td>
+<td><strong>Main camera</strong> reports whether a camera is tagged MainCamera. <strong>Event system</strong> offers <strong>Create</strong> when one is missing.</td>
 </tr>
 <tr>
-<td>Hit Flash</td>
-<td>a blink on the sprite; damage covers heal, heal covers highlight</td>
-</tr>
-<tr>
-<td>Sprite Highlight</td>
-<td>an outline around a sprite</td>
-</tr>
-<tr>
-<td>Interaction Prompt</td>
-<td>what to press near an object</td>
-</tr>
-<tr>
-<td>Ping</td>
-<td>a marker that calls attention to a thing or a place</td>
-</tr>
-<tr>
-<td>Off-Screen Indicator</td>
-<td>arrows at the screen edge toward targets</td>
-</tr>
-<tr>
-<td>Skill Indicator, Path Indicator, Trajectory Preview</td>
-<td>an area, a route, a throw arc</td>
-</tr>
-<tr>
-<td>Targeting, Target Marker, Crosshair</td>
-<td>aiming and locking on</td>
-</tr>
-<tr>
-<td>Status Effect, Cooldown</td>
-<td>buff and debuff icons, skill recharge</td>
-</tr>
-<tr>
-<td>Directional Threat, Critical Warning</td>
-<td>where an attack comes from, danger at the screen edge</td>
-</tr>
-<tr>
-<td>Screen Effect</td>
-<td>speed lines, edge tint, blur, stretch and swirl</td>
-</tr>
-<tr>
-<td>Notifications</td>
-<td>short cards for pickups, big news and progress</td>
+<td>Project</td>
+<td><strong>TextMesh Pro resources</strong> offers <strong>Import</strong>. <strong>Highlight renderer feature</strong>, <strong>Hit Flash renderer feature</strong>, and <strong>Screen Effect renderer feature</strong> each offer <strong>Install</strong> when missing. Screen Effect's feature needs to be last in the list.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="common-tasks">Common tasks</h2>
-<p><strong>A health bar over an enemy.</strong> Select the enemy and press <strong>Add</strong> next to Health Bar. From your script, call
-<code>SetValue</code> with the current and maximum health.</p>
-<p><strong>A flash when hit.</strong> Install the Hit Flash renderer feature on the Setup tab, add Hit Flash to the sprite, then call
-<code>Flash</code> with <code>Hit</code>, <code>Heal</code> or <code>Highlight</code>.</p>
-<p><strong>Debuffs under a boss bar.</strong> Make a Status Effect Bar, call <code>AttachBelow</code> with the boss bar's RectTransform, then
-<code>Set</code> each effect with its style, stacks and time. Icons fade in when added and out when they end; set both times
-in the bar's <strong>Fade</strong> group.</p>
-<p><strong>Speed lines that point at a character.</strong> Add a Screen Effect View to the game camera, make a style from the Zoom
-Focus preset and set the player's focus to the character. <strong>Stretch</strong>, <strong>Warp</strong> and <strong>Swirl</strong> bend the screen edge.</p>
+<h3 id="2-create">2 Create</h3>
+<p>Select a scene object for the <strong>Add</strong> buttons. A component already on the selected object shows <strong>Added</strong>. Hit Flash requires a renderer in the selected object's children; Sprite Highlight requires a Sprite Renderer there. Screen Effect View requires a Camera on the selected object.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health and Damage</td>
+<td><strong>Health Bar</strong>, <strong>Hit Flash</strong>, <strong>Boss Bar</strong>, <strong>Stagger Bar</strong>, <strong>Critical Warning</strong></td>
+</tr>
+<tr>
+<td>Aim and Skills</td>
+<td><strong>Targetable</strong>, <strong>Targeting</strong>, <strong>Skill Indicator</strong>, <strong>Trajectory Preview</strong></td>
+</tr>
+<tr>
+<td>Guidance and Interaction</td>
+<td><strong>Interaction Prompt</strong>, <strong>Sprite Highlight</strong>, <strong>Off-Screen Target</strong>, <strong>Path Indicator</strong>, <strong>Ping Tag</strong></td>
+</tr>
+<tr>
+<td>Camera</td>
+<td><strong>Screen Effect View</strong></td>
+</tr>
+<tr>
+<td>On the Screen</td>
+<td><strong>Off-Screen Indicator canvas</strong>, <strong>Float Text canvas</strong>, <strong>Interaction Prompt view</strong>, <strong>Target Marker view</strong>, <strong>Threat view</strong>, <strong>Boss Bar view</strong>, <strong>Player health bar</strong>, <strong>Cooldown slot</strong>, <strong>Status effect bar</strong>, <strong>Crosshair</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>On the Screen</strong>, <strong>Create</strong> makes a missing element; <strong>Select</strong> selects an existing one. Some elements are created under a selected Canvas, an existing Canvas, or a new HUD Canvas.</p>
+<h3 id="3-style">3 Style</h3>
+<p>Open a style card to see its existing assets. Select an asset to inspect it. The cards are <strong>Health Bar</strong>, <strong>Off-Screen Indicator</strong>, <strong>Ping</strong>, <strong>Screen Effect</strong>, <strong>Target Marker</strong>, <strong>Crosshair</strong>, <strong>Threat</strong>, <strong>Critical Warning</strong>, <strong>Status Effect</strong>, and <strong>Targeting Rule</strong>. Cards offer a new asset button or preset buttons as appropriate. The Off-Screen Indicator presets are <strong>Enemy</strong>, <strong>Quest</strong>, and <strong>Item</strong>.</p>
+<h3 id="4-check">4 Check</h3>
+<p>The <strong>Problems</strong> card checks for a MainCamera and TextMesh Pro resources. It also checks for an Off-Screen Indicator canvas when an Off-Screen Target exists, a view when an Interaction Prompt exists, and the Highlight and Hit Flash renderer features when those components exist. For a Screen Effect Player or Critical Warning Trigger, it checks for the Screen Effect renderer feature and a Screen Effect View. <strong>Show</strong> selects the associated object where one is available. Passing these checks does not validate every setting in the scene.</p>
+<h2 id="showcase-scene">Showcase scene</h2>
+<ol>
+<li>Press <strong>Open Showcase Scene</strong> on <strong>1 Setup</strong>, then enter Play Mode.</li>
+<li>Switch modules on and off in the left panel, or use <strong>Open All</strong> and <strong>Close All</strong>.</li>
+<li>Enable <strong>Play on mouse click</strong> to trigger modules with the mouse.</li>
+</ol>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#health-bar">Health Bar</a></td>
+<td>Draw a health bar above a world object, such as an enemy in a side-scrolling level.</td>
+</tr>
+<tr>
+<td><a href="#screen-health-bar">Screen Health Bar</a></td>
+<td>Show health on a Canvas, for example the player’s health in the corner of a side-scrolling game.</td>
+</tr>
+<tr>
+<td><a href="#boss-bar">Boss Bar</a></td>
+<td>Show a boss name, optional title and icon, multiple health bars or phase markers, shield, and an optional stagger meter on a Canvas.</td>
+</tr>
+<tr>
+<td><a href="#stagger-bar">Stagger Bar</a></td>
+<td>Show a break meter above a world object or on a Canvas.</td>
+</tr>
+<tr>
+<td><a href="#float-text">Float Text</a></td>
+<td>Show short messages or numbers at a fixed world position, such as damage above an enemy.</td>
+</tr>
+<tr>
+<td><a href="#hit-flash">Hit Flash</a></td>
+<td>Flash a sprite on damage, healing, or another event without changing its material.</td>
+</tr>
+<tr>
+<td><a href="#sprite-highlight">Sprite Highlight</a></td>
+<td>Draw an outline and optional fill around the renderers on an object and its children, such as a side-view door the player can use.</td>
+</tr>
+<tr>
+<td><a href="#interaction-prompt">Interaction Prompt</a></td>
+<td>Show an action label, key, optional icon and hold-progress bar above a world object, such as a door in a side-view level.</td>
+</tr>
+<tr>
+<td><a href="#ping">Ping</a></td>
+<td>Call attention to an object, screen UI element or world point.</td>
+</tr>
+<tr>
+<td><a href="#off-screen-indicator">Off-Screen Indicator</a></td>
+<td>Show markers at the screen edge for world targets, with an optional icon, name, distance, value or countdown.</td>
+</tr>
+<tr>
+<td><a href="#skill-indicator">Skill Indicator</a></td>
+<td>Show a skill's area and direction or an enemy attack warning.</td>
+</tr>
+<tr>
+<td><a href="#path-indicator">Path Indicator</a></td>
+<td>Draw a moving route along points supplied by your game or scene waypoints.</td>
+</tr>
+<tr>
+<td><a href="#trajectory-preview">Trajectory Preview</a></td>
+<td>Draw a sampled ballistic arc, such as a side-view grenade throw.</td>
+</tr>
+<tr>
+<td><a href="#targetable-and-targeting-with-targeting-rule">Targetable and Targeting (with Targeting Rule)</a></td>
+<td>Targetable marks an object that can be aimed at.</td>
+</tr>
+<tr>
+<td><a href="#target-marker">Target Marker</a></td>
+<td>Show a screen-space marker around a selected or locked enemy.</td>
+</tr>
+<tr>
+<td><a href="#crosshair">Crosshair</a></td>
+<td>Display an aim point on a screen Canvas, with optional spread, target states and hit feedback.</td>
+</tr>
+<tr>
+<td><a href="#status-effect">Status Effect</a></td>
+<td>Show buffs and debuffs as a row of icons on the HUD or above a character.</td>
+</tr>
+<tr>
+<td><a href="#cooldown">Cooldown</a></td>
+<td>Show a skill's cooldown, remaining charges, or charge progress on a UI slot.</td>
+</tr>
+<tr>
+<td><a href="#directional-threat">Directional Threat</a></td>
+<td>Show the direction of an incoming threat around the player or at the screen edge.</td>
+</tr>
+<tr>
+<td><a href="#critical-warning">Critical Warning</a></td>
+<td>Show a persistent screen-edge warning for a critical state, such as low health.</td>
+</tr>
+<tr>
+<td><a href="#screen-effect">Screen Effect</a></td>
+<td>Draw full-screen lines, edge color, blur, and picture distortion.</td>
+</tr>
+<tr>
+<td><a href="#notifications">Notifications</a></td>
+<td>Show short toast cards, larger announcements, and progress cards.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="health-bar">Health Bar</h2>
+<h3 id="what-it-is-for">What it is for</h3>
+<p>Draw a health bar above a world object, such as an enemy in a side-scrolling level. Bars sharing a style are batched. They draw in Play Mode.</p>
+<h3 id="set-up">Set up</h3>
+<p>Select the enemy. In <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>, open <strong>2 Create</strong> and press <strong>Add</strong> beside <strong>Health Bar</strong>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Health Bar</strong>. Set its offset above the sprite. Send the initial health with <code>SetValueInstant(current, max)</code>, then send changes with <code>SetValue(current, max)</code>.</p>
+<h3 id="settings">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health Bar</td>
+<td>Style</td>
+<td>Shared appearance; empty uses the built-in style.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Health Bar</td>
+<td>Offset</td>
+<td>Position relative to the object in local space.</td>
+<td>(0, 1, 0)</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Use Fade</td>
+<td>Animate show and hide.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Play On Enable</td>
+<td>Start the fade when enabled.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Hold Duration</td>
+<td>Hold seconds; zero holds until finished.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Allow Skip</td>
+<td>Allow phase skipping.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Is Debug</td>
+<td>Log phase activity.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log value changes.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets">Styles and presets</h3>
+<p>Create a style with <strong>Assets &gt; Create &gt; RuinationSchool &gt; IndicatorScape &gt; Health Bar Style</strong>, or use the <strong>Health Bar</strong> card in <strong>3 Style</strong>. The supplied assets are <code>HealthBar_Rounded</code>, <code>HealthBar_Slanted</code>, and <code>HealthBar_Ring</code>. The following are defaults for a new style, not necessarily the values in each supplied asset. Colors are RGBA.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape</td>
+<td>Shape</td>
+<td>Rectangle, Rounded, Slanted or Circle.</td>
+<td>Rounded</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Width</td>
+<td>World width.</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Height</td>
+<td>World height and reference for border and corners.</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Corner Radius</td>
+<td>Rounded corner size.</td>
+<td>0.045</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Slant</td>
+<td>Top lean in multiples of height.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Ring Thickness</td>
+<td>Ring thickness as a fraction of radius.</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Border Width</td>
+<td>Border size.</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>Segments</td>
+<td>Segment Count</td>
+<td>Number of segments.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Segments</td>
+<td>Segment Gap</td>
+<td>Gap as fraction of bar.</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Fill Color</td>
+<td>Full-health fill.</td>
+<td>(0.24, 0.94, 0.48, 1)</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Trail Color</td>
+<td>Lost-health trail.</td>
+<td>(1, 0.72, 0.22, 1)</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Background Color</td>
+<td>Empty area.</td>
+<td>(0.075, 0.09, 0.12, 0.96)</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Border Color</td>
+<td>Border.</td>
+<td>(0.78, 0.87, 0.96, 1)</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Color By Health</td>
+<td>Blend low, mid and fill colors with health.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Mid Color</td>
+<td>Middle-health color.</td>
+<td>(1, 0.78, 0.2, 1)</td>
+</tr>
+<tr>
+<td>Colors</td>
+<td>Low Color</td>
+<td>Low-health color.</td>
+<td>(0.95, 0.2, 0.18, 1)</td>
+</tr>
+<tr>
+<td>Light and Flow</td>
+<td>Shine Strength</td>
+<td>Top-to-bottom fill shading.</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Light and Flow</td>
+<td>Emission Intensity</td>
+<td>Extra fill brightness; Bloom can make it glow.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Light and Flow</td>
+<td>Flow Strength</td>
+<td>Strength of moving bands.</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Light and Flow</td>
+<td>Flow Speed</td>
+<td>Bands per second.</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Light and Flow</td>
+<td>Flow Scale</td>
+<td>Bands per bar height.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Trail</td>
+<td>Trail Delay</td>
+<td>Seconds before lost health drains.</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Trail</td>
+<td>Trail Speed</td>
+<td>Drain speed in bars per second.</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Hit Flash Color</td>
+<td>Damage flash.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Heal Flash Color</td>
+<td>Healing flash.</td>
+<td>(0.75, 1, 0.85, 1)</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Flash Duration</td>
+<td>Flash seconds; zero disables it.</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Flash Min Change</td>
+<td>Minimum normalized change that flashes.</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Low Threshold</td>
+<td>Low-health blink threshold; zero disables automatic blinking.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Low Blink Strength</td>
+<td>Blink strength.</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Low Blink Speed</td>
+<td>Blinks per second.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Highlight Color</td>
+<td>Highlight and ping color.</td>
+<td>(1, 0.95, 0.6, 1)</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Shield Color</td>
+<td>Shield overlay color.</td>
+<td>(0.55, 0.82, 1, 0.9)</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Highlight Speed</td>
+<td>Highlight pulses per second.</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Reactions</td>
+<td>Ping Duration</td>
+<td>Ping fade time in seconds.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>World Rendering</td>
+<td>Sorting Layer Name</td>
+<td>World sorting layer; missing Front falls back to Default.</td>
+<td>Front</td>
+</tr>
+<tr>
+<td>World Rendering</td>
+<td>Sorting Order</td>
+<td>World sorting order.</td>
+<td>100</td>
+</tr>
+<tr>
+<td>World Rendering</td>
+<td>Constant On Screen Size</td>
+<td>Keep a fixed pixel height using the main camera.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>World Rendering</td>
+<td>On Screen Height Pixels</td>
+<td>Fixed pixel height when enabled.</td>
+<td>14</td>
+</tr>
+<tr>
+<td>World Rendering</td>
+<td>Hide When Full</td>
+<td>Skip drawing full bars.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="use-from-scripts">Use from scripts</h3>
+<p><code>SetValue(current, max)</code> updates the fill with trail and reactions; <code>SetValueInstant(current, max)</code> skips them. <code>SetShield(current, maxHealth)</code> sets the overlay. <code>Current</code> and <code>Trail</code> are normalized; <code>style</code> and <code>offset</code> are writable. <code>Fire(id)</code> accepts <code>Ping</code>, <code>Gain</code>, and <code>Lose</code>; <code>Set(id, active)</code> accepts <code>Show</code>, <code>Highlight</code>, and <code>Low</code>. <code>IsVisibleReaction(id)</code> checks visible <code>Ping</code> or <code>Highlight</code> reactions. After changing a style from code, call <code>MarkChanged()</code> on it.</p>
+<p>With fade enabled, <code>Play()</code>, <code>Finish(immediate = false)</code>, <code>Cancel(immediate = false)</code>, <code>WaitAsync(phase)</code>, and <code>WaitAsync()</code> control or await its phase. <code>PhaseChanged</code> and <code>Ended</code> are events; <code>Phase</code>, <code>Value</code>, <code>HoldProgress</code>, <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, and <code>AllowSkip</code> expose timing state.</p>
+<h3 id="tips-and-common-problems">Tips and common problems</h3>
+<p>A maximum of zero or less produces an empty bar. The first value starts full unless explicitly initialized. World bars do not render in edit mode. If <strong>Hide When Full</strong> is on, a full bar is not drawn.</p>
+<h2 id="screen-health-bar">Screen Health Bar</h2>
+<h3 id="what-it-is-for-1">What it is for</h3>
+<p>Show health on a Canvas, for example the player’s health in the corner of a side-scrolling game. Its Rect Transform sets its size.</p>
+<h3 id="set-up-1">Set up</h3>
+<p>In <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>, open <strong>2 Create</strong> and press <strong>Create</strong> beside <strong>Player health bar</strong>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Screen Health Bar</strong> to a Canvas object. Set the Rect Transform and initialize it with <code>SetValueInstant(current, max)</code>.</p>
+<h3 id="settings-1">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health Bar</td>
+<td>Style</td>
+<td>Shared look; empty uses the built-in look.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Use Fade</td>
+<td>Animate showing and hiding.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Play On Enable</td>
+<td>Start fade on enable.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Hold Duration</td>
+<td>Hold seconds; zero holds until finished.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Allow Skip</td>
+<td>Allow phase skipping.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Is Debug</td>
+<td>Log phase activity.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Graphic</td>
+<td>Color</td>
+<td>Multiplies the bar color and alpha.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Graphic</td>
+<td>Raycast Target</td>
+<td>UI raycast participation; switched off on enable.</td>
+<td>On before enable</td>
+</tr>
+<tr>
+<td>Graphic</td>
+<td>Maskable</td>
+<td>Allow UI masks.</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-1">Styles and presets</h3>
+<p>Uses the Health Bar Style and supplied assets described in <a href="#health-bar">Health Bar</a>. Width and Height there are world dimensions; this bar uses its Rect Transform instead. World Rendering settings are for world bars.</p>
+<h3 id="use-from-scripts-1">Use from scripts</h3>
+<p><code>SetValue(current, max)</code>, <code>SetValueInstant(current, max)</code>, <code>SetShield(current, maxHealth)</code>, <code>Fire(id)</code>, and <code>Set(id, active)</code> work as described for Health Bar. <code>Current</code> returns normalized health. <code>Style</code> gets or sets the resolved style.</p>
+<h3 id="tips-and-common-problems-1">Tips and common problems</h3>
+<p>Call <code>Set(&quot;Show&quot;, true)</code> or <code>Set(&quot;Show&quot;, false)</code> to control visibility. The component enables TexCoord1 and TexCoord2 on its Canvas and disables its raycast target on enable. A maximum of zero or less shows empty health.</p>
+<h2 id="boss-bar">Boss Bar</h2>
+<h3 id="what-it-is-for-2">What it is for</h3>
+<p>Show a boss name, optional title and icon, multiple health bars or phase markers, shield, and an optional stagger meter on a Canvas.</p>
+<h3 id="set-up-2">Set up</h3>
+<p>For a single bar, select a Canvas object and use <strong>2 Create &gt; Health and Damage &gt; Add</strong> beside <strong>Boss Bar</strong>, or add <strong>RuinationSchool &gt; IndicatorScape &gt; Boss Bar</strong>. For multiple bosses, use <strong>2 Create &gt; Boss Bar view &gt; Create</strong>, then obtain a bar with <code>Get(key)</code>. Call <code>Setup(displayName, title, icon)</code>, <code>SetInstant(current, max, count)</code>, and <code>Play()</code> before updating health.</p>
+<h3 id="settings-2">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boss Bar</td>
+<td>Style</td>
+<td>Health bar appearance; empty uses built-in style.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Boss Bar</td>
+<td>Show Stagger</td>
+<td>Create the stagger bar when the view is built.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Boss Bar</td>
+<td>Max Drain Time</td>
+<td>Maximum target drain time used to calculate speed, in seconds.</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Boss Bar</td>
+<td>Marker Color</td>
+<td>Color for newly created phase markers.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Use Fade</td>
+<td>Animate visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Play On Enable</td>
+<td>Start on enable.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Timing &gt; In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Timing &gt; Hold Duration</td>
+<td>Hold seconds; zero holds until finished.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Timing &gt; Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Timing &gt; Allow Skip</td>
+<td>Allow phase skipping.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Timing &gt; Is Debug</td>
+<td>Log phase activity.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boss Bar View</strong> settings:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boss Bars</td>
+<td>Style</td>
+<td>Style assigned to created bars.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Boss Bars</td>
+<td>Bar Size</td>
+<td>Size of each created bar.</td>
+<td>(800, 90)</td>
+</tr>
+<tr>
+<td>Boss Bars</td>
+<td>Top Margin</td>
+<td>Space from the top.</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Boss Bars</td>
+<td>Spacing</td>
+<td>Space between bars.</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-2">Styles and presets</h3>
+<p>Uses the Health Bar Style and assets described in <a href="#health-bar">Health Bar</a>. Three or more visible bars in a Boss Bar View are scaled to 75%.</p>
+<h3 id="use-from-scripts-2">Use from scripts</h3>
+<p><code>Setup(displayName, title = null, icon = null)</code> sets the identity. <code>SetTotal(current, max, count)</code> displays one pool as multiple bars; <code>SetBar(current, max, index, count)</code> displays separately defined phases. <code>SetInstant(current, max, count)</code> initializes total health immediately. <code>SetShield(current, max)</code> sets shield relative to the health of one bar. <code>SetMarkers(positions)</code> places normalized phase markers. <code>BarBroken</code> invokes an integer index for each bar lost. <code>Stagger</code> returns the optional <code>StaggerBar</code> after building.</p>
+<p><code>Fire(id)</code> forwards bar reactions; <code>Ping</code> also punches the whole bar. <code>Set(&quot;Locked&quot;, active)</code> toggles its shade; other IDs are forwarded to the health bar. <code>Play()</code>, <code>Finish(immediate = false)</code>, <code>Cancel(immediate = false)</code>, <code>WaitAsync(phase)</code>, <code>WaitAsync()</code>, <code>PhaseChanged</code>, and <code>Ended</code> control or observe the fade. <code>UseFade</code>, <code>PlayOnEnable</code>, <code>Alpha</code>, <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, <code>Phase</code>, <code>Value</code>, <code>HoldProgress</code>, and <code>AllowSkip</code> expose its state. <code>BossBarView.Get(key)</code> returns or creates a bar for a key.</p>
+<h3 id="tips-and-common-problems-2">Tips and common problems</h3>
+<p>Set <strong>Show Stagger</strong> and the style before the bar builds: changing them afterward does not rebuild its children. A view-created bar has <code>PlayOnEnable</code> disabled, so call <code>Play()</code>. Large damage can break several bars in sequence and raise an event for each.</p>
+<h2 id="stagger-bar">Stagger Bar</h2>
+<h3 id="what-it-is-for-3">What it is for</h3>
+<p>Show a break meter above a world object or on a Canvas. During a break it shows remaining break time; the game decides when the break ends.</p>
+<h3 id="set-up-3">Set up</h3>
+<p>Select the object and use <strong>2 Create &gt; Health and Damage &gt; Add</strong> beside <strong>Stagger Bar</strong>, or add <strong>RuinationSchool &gt; IndicatorScape &gt; Stagger Bar</strong>. A Rect Transform makes it a screen bar; otherwise it is a world bar. Boss Bar can also create one when <strong>Show Stagger</strong> is enabled.</p>
+<h3 id="settings-3">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stagger</td>
+<td>Fill</td>
+<td>Initial value is empty for Fill Up or full for Drain.</td>
+<td>Fill Up</td>
+</tr>
+<tr>
+<td>Stagger</td>
+<td>Style</td>
+<td>Shared bar look; empty uses built-in style.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Stagger</td>
+<td>Offset</td>
+<td>Local offset for a world bar.</td>
+<td>(0, 0.8, 0)</td>
+</tr>
+<tr>
+<td>Stagger</td>
+<td>Hide When Empty After</td>
+<td>Seconds empty before hiding; zero never auto-hides.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Use Fade</td>
+<td>Animate visibility for the world visual state.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Play On Enable</td>
+<td>Start the world fade on enable.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Hold Duration</td>
+<td>Hold seconds; zero holds until finished.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Allow Skip</td>
+<td>Allow phase skipping.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Visual &gt; Timing &gt; Is Debug</td>
+<td>Log phase activity.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-3">Styles and presets</h3>
+<p>Uses the Health Bar Style and assets described in <a href="#health-bar">Health Bar</a>.</p>
+<h3 id="use-from-scripts-3">Use from scripts</h3>
+<p><code>SetValue(current, max)</code> and <code>SetValueInstant(current, max)</code> set the meter. <code>Break(duration, remaining = -1f)</code> starts the break display; <code>EndBreak()</code> ends it and restores the latest stored meter value. <code>IsBroken</code> reports the state and <code>Fill</code> is writable. <code>Fire(id)</code> and <code>Set(id, active)</code> forward the same reaction IDs as Health Bar.</p>
+<h3 id="tips-and-common-problems-3">Tips and common problems</h3>
+<p>Reaching zero remaining time does not call <code>EndBreak()</code> automatically. Values received during a break are stored for afterward. Fill controls the initial value; your game must supply later values. Screen mode creates a child Screen Health Bar with its own visual state.</p>
+<h2 id="float-text">Float Text</h2>
+<h3 id="what-it-is-for-4">What it is for</h3>
+<p>Show short messages or numbers at a fixed world position, such as damage above an enemy. Text follows camera movement, rises, and fades.</p>
+<h3 id="set-up-4">Set up</h3>
+<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>, then <strong>2 Create</strong>, and press <strong>Create</strong> beside <strong>Float Text canvas</strong>. Assign a TextMesh Pro font containing the characters you need; an empty font uses the TMP default. Assign <strong>Target Camera</strong> or leave it empty for <code>Camera.main</code>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Float Text Spawner</strong> to a Canvas.</p>
+<h3 id="settings-4">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Target Camera</td>
+<td>Projects world positions; empty uses main camera.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Font</td>
+<td>Default TMP font.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Text Color</td>
+<td>Color for messages without a known type.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Background Color</td>
+<td>Message background.</td>
+<td>(0.02, 0.025, 0.04, 0.78)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Font Size</td>
+<td>Base TMP size.</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Max Width</td>
+<td>Maximum message width.</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Capacity</td>
+<td>Maximum pooled entries.</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Types</td>
+<td>Named text looks.</td>
+<td>Damage, Heal, Mana, Energy</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Id</td>
+<td>Name passed to <code>Show</code>.</td>
+<td>Per entry</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Color</td>
+<td>Text color.</td>
+<td>Damage (1, 0.35, 0.3, 1); Heal (0.4, 1, 0.5, 1); Mana (0.4, 0.7, 1, 1); Energy (1, 0.85, 0.25, 1)</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Size Scale</td>
+<td>Multiplier for Font Size.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Font</td>
+<td>Optional type-specific TMP font.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Material Preset</td>
+<td>TMP material preset for that font.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Font Style</td>
+<td>TMP font styling.</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Start Height</td>
+<td>Initial world offset upward.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Rise Distance</td>
+<td>Additional world rise.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Fade In</td>
+<td>Fade-in seconds.</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Hold</td>
+<td>Hold seconds.</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Fade Out</td>
+<td>Fade-out seconds.</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Overlap Spacing Pixels</td>
+<td>Vertical screen spacing for nearby simultaneous messages.</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log messages and warnings.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-4">Styles and presets</h3>
+<p>The four built-in types are <strong>Damage</strong>, <strong>Heal</strong>, <strong>Mana</strong>, and <strong>Energy</strong>. Edit, rename, or add types in the list. The Inspector previews them outside Play Mode. Each type can use its own font and TMP material preset.</p>
+<h3 id="use-from-scripts-4">Use from scripts</h3>
+<p><code>Show(message, worldPosition)</code> or <code>Show(message, worldPosition, type)</code> queues text and returns false for empty text or a disabled spawner. <code>SetType(id, color, sizeScale = 1f)</code> updates or adds a type. <code>Types</code> exposes the list for reading; <code>TargetCamera</code> is writable. <code>Clear()</code> immediately removes all active messages. The constants <code>Damage</code>, <code>Heal</code>, <code>Mana</code>, and <code>Energy</code> supply the default IDs.</p>
+<h3 id="tips-and-common-problems-4">Tips and common problems</h3>
+<p>An unknown type uses Text Color. The material preset must belong to the selected font or the font’s own material is used. Messages outside the camera view are hidden. When capacity is full, the oldest message is reused. It is made for short messages, not for hundreds of numbers at once.</p>
+<h2 id="hit-flash">Hit Flash</h2>
+<h3 id="what-it-is-for-5">What it is for</h3>
+<p>Flash a sprite on damage, healing, or another event without changing its material. Multiple kinds can run together; the highest priority is shown while the others continue underneath.</p>
+<h3 id="set-up-5">Set up</h3>
+<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>. On <strong>1 Setup</strong>, press <strong>Install</strong> beside <strong>Hit Flash renderer feature</strong>. Select the object containing the renderer, then on <strong>2 Create</strong> press <strong>Add</strong> beside <strong>Hit Flash</strong>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Hit Flash</strong>. Call <code>Flash()</code> when the enemy is hit.</p>
+<h3 id="settings-5">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flash Kinds</td>
+<td>Kinds</td>
+<td>Named flashes; higher priority wins.</td>
+<td>Hit, Heal, Highlight</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Id</td>
+<td>Name used by script.</td>
+<td>Hit; Heal; Highlight</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Priority</td>
+<td>Priority when kinds overlap.</td>
+<td>30; 20; 10</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Color</td>
+<td>Flash color and opacity.</td>
+<td>Hit (1, 0.2, 0.15, 1); Heal (0.3, 1, 0.45, 0.85); Highlight (1, 0.95, 0.6, 0.4)</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Emission Intensity</td>
+<td>Extra brightness.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Duration</td>
+<td>Seconds per blink; held kinds do not use it.</td>
+<td>Hit 0.12; Heal 0.3; Highlight 0.12</td>
+</tr>
+<tr>
+<td>Flash Kinds</td>
+<td>Count</td>
+<td>Number of blinks.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log flashes.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>The renderer feature also has <strong>Flash Shader</strong>, empty by default; it finds the package shader when empty.</p>
+<h3 id="styles-and-presets-5">Styles and presets</h3>
+<p>The initial kinds are <strong>Hit</strong>, <strong>Heal</strong>, and <strong>Highlight</strong>. Edit them or add named kinds in <strong>Flash Kinds</strong>. Hit has the highest initial priority.</p>
+<h3 id="use-from-scripts-5">Use from scripts</h3>
+<p><code>Flash()</code> starts Hit; <code>Flash(id)</code> starts a named kind and returns false if it is missing or the component is disabled. <code>Hold(id, active)</code> holds or releases a kind and returns false if its ID is missing. <code>Fire(id)</code> forwards to <code>Flash(id)</code>; <code>Set(id, active)</code> forwards to <code>Hold</code>, with <code>Flash</code> as an alias for Hit. <code>Kinds</code> exposes the settings, <code>IsFlashing</code> reports whether a kind is active, and <code>Current</code> returns the highest-priority active kind or null. Constants <code>Hit</code>, <code>Heal</code>, and <code>Highlight</code> provide the initial IDs.</p>
+<h3 id="tips-and-common-problems-5">Tips and common problems</h3>
+<p>Install the feature on the 2D renderer used by the camera. The component collects active child renderers when a flash is registered; the camera must include their layers and their material must have a supported sprite pass. Sprites and tilemaps in front can cover the flash; meshes do not count as covers. Disabling the component clears its active flashes.</p>
+<h2 id="sprite-highlight">Sprite Highlight</h2>
+<h3 id="what-it-is-for-6">What it is for</h3>
+<p>Draw an outline and optional fill around the renderers on an object and its children, such as a side-view door the player can use.</p>
+<h3 id="set-up-6">Set up</h3>
+<ol>
+<li>Select a scene object with a Sprite Renderer in its hierarchy. In the window, use <strong>Sprite Highlight</strong> under <strong>Guidance and Interaction</strong>, or add <strong>RuinationSchool/IndicatorScape/Sprite Highlight</strong>.</li>
+<li>Install <strong>Sprite Highlight Feature</strong> on the active URP 2D renderer with <strong>Install Sprite Highlight Feature</strong> in the component, or <strong>Install</strong> in the window's setup checks.</li>
+<li>Adjust the outline and fill. Exclude individual renderers if needed.</li>
+</ol>
+<h3 id="settings-6">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline</td>
+<td>Color</td>
+<td>Outline colour.</td>
+<td>Yellow</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Emission Intensity</td>
+<td>Adds brightness to the outline.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Width</td>
+<td>Outline width.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Softness</td>
+<td>Softens the outline edge.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Alpha Threshold</td>
+<td>Sprite alpha used to define the outline.</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Pulse Amount</td>
+<td>Strength of the visibility pulse.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td>Pulse Speed</td>
+<td>Pulse cycles per second.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td>Fill Color</td>
+<td>Colour drawn inside the sprite.</td>
+<td>Transparent white</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td>Excluded Renderers</td>
+<td>Renderers to leave out of this group.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Use Fade</td>
+<td>Enables timed visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Play On Enable</td>
+<td>Starts the fade when enabled in Play mode.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until finished or cancelled.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Allow Skip</td>
+<td>Allows skipping phases.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Is Debug</td>
+<td>Timed-phase logging.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Is Debug</td>
+<td>Highlight logging.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>The optional <strong>Sprite Highlight Feedback</strong> component has these settings:</p>
+<table>
+<thead>
+<tr>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start Active</td>
+<td>Holds the highlight on at startup.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Ping Count</td>
+<td>Flashes per ping.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Ping Period</td>
+<td>Seconds for one on/off flash.</td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-6">Styles and presets</h3>
+<p>Set the appearance on the component; there is no style asset or preset for this tool.</p>
+<h3 id="use-from-scripts-6">Use from scripts</h3>
+<p>Call <code>Play()</code>, <code>Finish(bool immediate = false)</code> or <code>Cancel(bool immediate = false)</code> for timed visibility. Read or set <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code> and <code>AllowSkip</code>; read <code>Phase</code>, <code>Value</code> and <code>HoldProgress</code>. Subscribe to <code>PhaseChanged</code> and <code>Ended</code>, or await <code>WaitAsync(Phase phase)</code> or <code>WaitAsync()</code>. The feedback component accepts <code>Fire(string id)</code> with <code>Ping</code> and <code>Set(string id, bool active)</code> with <code>Highlight</code>.</p>
+<h3 id="tips-and-common-problems-6">Tips and common problems</h3>
+<p>The component gathers renderers in its hierarchy. The camera must render their layers and their materials must have a supported sprite pass. Sprites blurred out of focus by Z Distance Blur are not captured in the highlight mask. <strong>Play</strong> and <strong>Hide</strong> in the Inspector are available in Play mode. Before the first timed play, the highlight is visible even when Use Fade is on.</p>
+<h2 id="interaction-prompt">Interaction Prompt</h2>
+<h3 id="what-it-is-for-7">What it is for</h3>
+<p>Show an action label, key, optional icon and hold-progress bar above a world object, such as a door in a side-view level. It displays data; it does not detect distance, read input or perform the interaction.</p>
+<h3 id="set-up-7">Set up</h3>
+<ol>
+<li>Select the interactable and use <strong>Interaction Prompt</strong> under <strong>Guidance and Interaction</strong>, or add the <code>InteractionPrompt</code> component.</li>
+<li>Create <strong>Interaction Prompt view</strong> under <strong>On the Screen</strong>, or use <strong>GameObject/RuinationSchool/IndicatorScape/Interaction Prompt</strong>. This creates or reuses a Canvas and adds <code>InteractionPromptView</code>.</li>
+<li>Set the label, key and offset. Show and hide the prompt from your own proximity logic. With the default fade settings, call <code>Play()</code> to show it.</li>
+</ol>
+<h3 id="settings-7">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>Label</td>
+<td>Action or object text.</td>
+<td>Interact</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Key Text</td>
+<td>Input label supplied by you.</td>
+<td>E</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Icon</td>
+<td>Optional sprite.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>World Offset</td>
+<td>Position relative to the object.</td>
+<td>(0, 1, 0)</td>
+</tr>
+<tr>
+<td>Hold Progress</td>
+<td>Progress</td>
+<td>Fill of the progress bar; zero hides it.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Timed Fade</td>
+<td>Use Fade</td>
+<td>Use timed visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Timed Fade</td>
+<td>Play On Enable</td>
+<td>Play the fade when enabled in Play mode.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Timed Fade / Timed Phase</td>
+<td>In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Timed Fade / Timed Phase</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until finished or cancelled.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Timed Fade / Timed Phase</td>
+<td>Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Timed Fade / Timed Phase</td>
+<td>Allow Skip</td>
+<td>Allows skipping phases.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Timed Fade / Timed Phase</td>
+<td>Is Debug</td>
+<td>Timed-phase logging.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Timed Fade</td>
+<td>Normal Key Color</td>
+<td>Normal key plate colour.</td>
+<td>(0.95, 0.78, 0.34, 1)</td>
+</tr>
+<tr>
+<td>Timed Fade</td>
+<td>Highlighted Key Color</td>
+<td>Highlighted key plate colour.</td>
+<td>(1, 0.96, 0.55, 1)</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log prompt diagnostics.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>The view has no additional Inspector settings of its own.</p>
+<h3 id="styles-and-presets-7">Styles and presets</h3>
+<p>The view generates its UI; there is no prompt style asset or preset.</p>
+<h3 id="use-from-scripts-7">Use from scripts</h3>
+<p>Set <code>label</code>, <code>keyText</code>, <code>icon</code> and <code>worldOffset</code>, and call <code>SetProgress(float value)</code> with a value from 0 to 1. Call <code>Play()</code>, <code>Finish()</code>, <code>Finish(bool immediate)</code> or <code>Cancel(bool immediate = false)</code>. Timing properties are <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, <code>AllowSkip</code>, <code>Phase</code>, <code>Value</code> and <code>HoldProgress</code>; events are <code>PhaseChanged</code> and <code>Ended</code>, and awaiters are <code>WaitAsync(Phase phase)</code> and <code>WaitAsync()</code>. Feedback calls include <code>Fire(string id)</code> with <code>Ping</code> and <code>Set(string id, bool active)</code> with <code>Show</code> or <code>Highlight</code>. <code>Progress</code> and <code>IsDebug</code> are also public.</p>
+<h3 id="tips-and-common-problems-7">Tips and common problems</h3>
+<p>A prompt is hidden outside the screen or behind the camera. An overlay Canvas projects through the main camera; other Canvas modes use their world camera or the main camera. Check for a camera and a prompt view if nothing appears. With Use Fade on and Play On Enable off, the prompt starts hidden.</p>
+<h2 id="ping">Ping</h2>
+<h3 id="what-it-is-for-8">What it is for</h3>
+<p>Call attention to an object, screen UI element or world point. A marker follows the target; an off-screen target can show an edge arrow. A target with feedback can react itself, such as a side-view chest flashing.</p>
+<h3 id="set-up-8">Set up</h3>
+<p>Call the ping API from your game. A <strong>Ping View</strong> is created on the first ping in Play mode if none exists. To configure it, add <strong>RuinationSchool/IndicatorScape/Ping View</strong> to a Canvas. To find a group by your own tags, select each object and use <strong>Ping Tag</strong> in the window, or add <strong>RuinationSchool/IndicatorScape/Ping Tag</strong>. Add one or more strings to Tags. Create a style with <strong>New Ping Style</strong> in the window or <strong>Assets/Create/RuinationSchool/IndicatorScape/Ping Style</strong>.</p>
+<h3 id="settings-8">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Component or group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping Tag</td>
+<td>Tags</td>
+<td>Strings used to find this object; it may have several.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Ping View</td>
+<td>Target Camera</td>
+<td>Camera for world targets; empty uses the main camera.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Ping View</td>
+<td>Screen Margin</td>
+<td>Edge arrow margin in pixels.</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Ping View</td>
+<td>Max Visible</td>
+<td>Sets the active ping limit when the view starts.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Color</td>
+<td>Marker colour.</td>
+<td>(1, 0.82, 0.25, 1)</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Icon</td>
+<td>On-screen marker sprite; empty uses a diamond.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Size</td>
+<td>Marker size.</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Style / Timing</td>
+<td>Fade In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>Style / Timing</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until cancelled.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Style / Timing</td>
+<td>Fade Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>Style / Timing</td>
+<td>Cooldown</td>
+<td>Minimum time before pinging the same active target again.</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Style / On Screen</td>
+<td>Marker On Responder</td>
+<td>Also show a marker when a target visibly reacts.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Style / On Screen</td>
+<td>Edge Arrow</td>
+<td>Show an arrow for an off-screen target.</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-8">Styles and presets</h3>
+<p>A Ping Style controls appearance and timing. If none is supplied, the tool uses its default style. There are no named presets.</p>
+<h3 id="use-from-scripts-8">Use from scripts</h3>
+<p>Use <code>IndicatorScapePing.At(GameObject target, PingStyle style = null)</code> or <code>At(Vector3 worldPosition, PingStyle style = null)</code>. Use <code>Tag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null)</code> for Ping Tag values, or <code>UnityTag(string tag, PingStyle style = null, int nearest = 0, Vector3? origin = null)</code> for Unity tags. Zero nearest means all, up to <code>MaxActive</code>; the default origin is the main camera. <code>Cancel(GameObject target)</code> and <code>CancelAll()</code> cancel pings. Read <code>Active</code>, set <code>MaxActive</code>, or subscribe to <code>Pinged</code>. The returned <code>PingInfo</code> exposes <code>Target</code>, <code>FollowsTarget</code>, <code>Style</code>, <code>HasVisibleResponder</code>, <code>Position</code>, <code>Alpha</code> and <code>ShowsMarker(bool onScreen)</code>. <code>PingTag.Has(string tag)</code> checks its tags.</p>
+<h3 id="tips-and-common-problems-8">Tips and common problems</h3>
+<p>Only active objects can be pinged. A ping calls <code>Fire(&quot;Ping&quot;)</code> on enabled feedback components on the target itself. The oldest ping is dropped at the active limit. <code>UnityTag</code> searches the scene each call, so avoid calling it every frame. World markers need a camera.</p>
+<h2 id="off-screen-indicator">Off-Screen Indicator</h2>
+<h3 id="what-it-is-for-9">What it is for</h3>
+<p>Show markers at the screen edge for world targets, with an optional icon, name, distance, value or countdown. For a side-scrolling level, choose <strong>Left Right</strong> to keep edge markers on the horizontal sides.</p>
+<h3 id="set-up-9">Set up</h3>
+<ol>
+<li>Select each target and choose <strong>Off-Screen Target</strong> in the window, or add <code>OffscreenTarget</code>.</li>
+<li>Create <strong>Off-Screen Indicator canvas</strong> in <strong>On the Screen</strong>. Assign the camera and, if needed, a player transform on its <code>OffscreenIndicatorManager</code>.</li>
+<li>Assign a style to a target or use the default. Set its icon, name and progress as needed. Clickable markers also need a working Unity EventSystem.</li>
+</ol>
+<h3 id="settings-9">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td>Icon</td>
+<td>Marker icon.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Display Name</td>
+<td>Target name.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Tint</td>
+<td>Tints icon and progress ring.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>World Offset</td>
+<td>Projection point offset.</td>
+<td>(0, 0, 0)</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Priority</td>
+<td>Higher values win when markers are limited.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Style</td>
+<td>Shared appearance; empty uses the default.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>On Screen Mode</td>
+<td>Hide or show an overhead bar when on screen.</td>
+<td>Hide</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Overhead Offset</td>
+<td>World height of overhead display.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Number Mode</td>
+<td>None, Value or Countdown.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Value Format</td>
+<td>Current, Current Over Max or Percent.</td>
+<td>Current</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Number Placement</td>
+<td>Over Icon or Under Name.</td>
+<td>Over Icon</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Current</td>
+<td>Current value.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Max</td>
+<td>Maximum for progress.</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Countdown Seconds</td>
+<td>Remaining countdown.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Countdown Running</td>
+<td>Whether the countdown ticks.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Progress</td>
+<td>Fallback fill when maximum is zero.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Blink Below</td>
+<td>Low-progress blink threshold.</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Blink Frequency</td>
+<td>Low-progress cycles per second.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Trailing Progress</td>
+<td>Trailing ring fill.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Trail Delay</td>
+<td>Delay before the trail catches up.</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Progress &amp; Countdown</td>
+<td>Trail Speed</td>
+<td>Trail catch-up per second.</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Use Fade</td>
+<td>Fade when shown or hidden.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Fade In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until hidden.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Fade Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Audio &amp; Events</td>
+<td>Alert Audio Source</td>
+<td>Source for the alert.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Audio &amp; Events</td>
+<td>Alert Audio Clip</td>
+<td>Sound when the target first becomes off-screen.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Audio &amp; Events</td>
+<td>On Countdown Finished</td>
+<td>Invoked once when countdown reaches zero.</td>
+<td>No listeners</td>
+</tr>
+<tr>
+<td>Audio &amp; Events</td>
+<td>On Indicator Clicked</td>
+<td>Receives the clicked target.</td>
+<td>No listeners</td>
+</tr>
+<tr>
+<td>Audio &amp; Events</td>
+<td>Is Debug</td>
+<td>Target diagnostics.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Manager / Camera &amp; Time</td>
+<td>Target Camera</td>
+<td>Projection camera; empty uses Main Camera.</td>
+<td>None; canvas creation assigns Main Camera</td>
+</tr>
+<tr>
+<td>Manager / Camera &amp; Time</td>
+<td>Player</td>
+<td>Distance origin.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Manager / Camera &amp; Time</td>
+<td>Distance From Camera</td>
+<td>Measure from the camera.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Manager / Camera &amp; Time</td>
+<td>Use Unscaled Time</td>
+<td>Use unscaled time for target timers.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Screen Margin</td>
+<td>Additional safe-area margin in pixels.</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Respect Safe Area</td>
+<td>Keep markers inside the safe area.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Edge Mode</td>
+<td>All edges or Left Right.</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Edge Hysteresis</td>
+<td>Distance before changing on-screen state.</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Overlap Spacing</td>
+<td>Desired marker spacing in UI units.</td>
+<td>52</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Max Visible Count</td>
+<td>Marker limit; zero means unlimited.</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Max Show Distance</td>
+<td>Distance limit; zero means unlimited.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Group Same Direction</td>
+<td>Collapse targets in similar directions.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Group Direction Threshold</td>
+<td>Direction similarity threshold.</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>View Prefab</td>
+<td>Optional custom marker view.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Manager / Layout &amp; Limits</td>
+<td>Is Debug</td>
+<td>Manager diagnostics.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Style / Content</td>
+<td>Show Icon</td>
+<td>Show icon.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Style / Content</td>
+<td>Show Name</td>
+<td>Show name.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Style / Content</td>
+<td>Show Distance</td>
+<td>Show distance.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Style / Ring and Colors</td>
+<td>Ring Width</td>
+<td>Ring thickness in pixels.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Style / Ring and Colors</td>
+<td>Low Progress Color</td>
+<td>Ring colour at zero.</td>
+<td>Red</td>
+</tr>
+<tr>
+<td>Style / Ring and Colors</td>
+<td>Full Progress Color</td>
+<td>Ring colour at full progress.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Style / Ring and Colors</td>
+<td>Disc Color</td>
+<td>Icon background colour.</td>
+<td>Black, alpha 0.65</td>
+</tr>
+<tr>
+<td>Style / Ring and Colors</td>
+<td>Text Color</td>
+<td>Label colour.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Style / Size by Distance</td>
+<td>Min Size</td>
+<td>Lower size bound.</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Style / Size by Distance</td>
+<td>Max Size</td>
+<td>Upper size bound.</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Style / Size by Distance</td>
+<td>Near Distance</td>
+<td>Near distance for the size curve.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Style / Size by Distance</td>
+<td>Far Distance</td>
+<td>Far distance for the size curve.</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Style / Size by Distance</td>
+<td>Size Curve</td>
+<td>Maps normalized distance to size.</td>
+<td>Ease from 1 at near to 0 at far</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Root</td>
+<td>Marker root Rect Transform.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Arrow</td>
+<td>Arrow image.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Icon Image</td>
+<td>Icon image.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Ring</td>
+<td>Progress ring image.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Name Label</td>
+<td>Name text.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Distance Label</td>
+<td>Distance text.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Number Label</td>
+<td>Value or countdown text.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Custom view</td>
+<td>Number Min Size</td>
+<td>Minimum size for displaying a number.</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Off-Screen Target Feedback</td>
+<td>Ping Duration</td>
+<td>Blink duration for a feedback ping.</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-9">Styles and presets</h3>
+<p>Create a style through <strong>Assets/Create/RuinationSchool/Off-Screen Indicator/Style</strong>. The window offers <strong>Enemy</strong>, <strong>Quest</strong> and <strong>Item</strong> style presets. Assign the resulting asset to a target. The default size curve makes the marker larger near the origin and smaller far away.</p>
+<h3 id="use-from-scripts-9">Use from scripts</h3>
+<p>Call <code>SetProgress(float value, float maximum)</code>, <code>StartCountdown(float seconds)</code>, <code>StopCountdown()</code>, <code>NotifyHit(float duration = .18f)</code>, <code>Play()</code> and <code>Hide()</code> on <code>OffscreenTarget</code>. Read <code>Current</code>, <code>Max</code>, <code>CountdownSeconds</code>, <code>CountdownRunning</code>, <code>Progress</code>, <code>TrailingProgress</code>, <code>Alpha</code>, <code>Blink</code> and <code>IsPlaying</code>. Subscribe to <code>onCountdownFinished</code> and <code>onIndicatorClicked</code>. <code>OffscreenIndicatorManager.Pause()</code> and <code>Resume()</code> control its timers. <code>OffscreenIndicatorStyle.EvaluateSize(float distance)</code> evaluates the style. The optional feedback component accepts <code>Fire(string id)</code> with <code>Ping</code> and <code>Set(string id, bool active)</code> with <code>Show</code>.</p>
+<h3 id="tips-and-common-problems-9">Tips and common problems</h3>
+<p>Assign a camera if no marker appears. The manager orders candidates by priority and then distance, and grouping can combine targets pointing in similar directions. <strong>Play Preview</strong> on the manager plays all scene targets in Play mode; the target also has <strong>Play</strong> and <strong>Hide</strong> buttons. A target may use <strong>Overhead</strong> while visible or <strong>Hide</strong> to show only at the edge.</p>
+<h2 id="skill-indicator">Skill Indicator</h2>
+<h3 id="what-it-is-for-10">What it is for</h3>
+<p>Show a skill's area and direction or an enemy attack warning. It is visual only: your game must detect hits and time attacks.</p>
+<h3 id="set-up-10">Set up</h3>
+<p>Select the caster or warning object and use <strong>Skill Indicator</strong> in the window, or add <strong>RuinationSchool/IndicatorScape/Skill Indicator</strong>. For a side view, keep <strong>Plane</strong> set to <strong>Screen</strong> (XY). Pick the shape and size, then set its direction and charge from your game.</p>
+<h3 id="settings-10">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fade</td>
+<td>Use Fade</td>
+<td>Enables timed visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Play On Enable</td>
+<td>Starts visibility on enable in Play mode.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until finished or cancelled.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Allow Skip</td>
+<td>Allows skipping phases.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Is Debug</td>
+<td>Timed-phase logging.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Shape</td>
+<td>Circle, Ring, Cone or Box.</td>
+<td>Circle</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Plane</td>
+<td>Screen (XY) or Ground (XZ).</td>
+<td>Screen</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Radius</td>
+<td>Circle, ring or cone radius.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Inner Radius</td>
+<td>Ring inner radius.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Angle</td>
+<td>Cone angle in degrees.</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Length</td>
+<td>Box length.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Width</td>
+<td>Box width.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Color</td>
+<td>Area colour.</td>
+<td>(1, 0.35, 0.2, 0.9)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Emission Intensity</td>
+<td>Extra brightness.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Dashed Edge</td>
+<td>Break the outline into dashes.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Sorting Layer</td>
+<td>Render sorting layer.</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Sorting Order</td>
+<td>Order within the sorting layer.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Direction and Charge</td>
+<td>Direction</td>
+<td>Direction on the chosen plane.</td>
+<td>(1, 0)</td>
+</tr>
+<tr>
+<td>Direction and Charge</td>
+<td>Progress</td>
+<td>Charge from 0 to 1.</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-10">Styles and presets</h3>
+<p>Appearance is set on the component. There is no style asset or preset.</p>
+<h3 id="use-from-scripts-10">Use from scripts</h3>
+<p>Call <code>SetDirection(Vector3 value)</code> and <code>SetProgress(float value)</code>; a zero direction leaves the previous direction. Use <code>Play()</code>, <code>Finish(bool immediate = false)</code> and <code>Cancel(bool immediate = false)</code>. The inherited properties include <code>UseFade</code>, <code>PlayOnEnable</code>, <code>Alpha</code>, <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, <code>AllowSkip</code>, <code>Phase</code>, <code>Value</code> and <code>HoldProgress</code>; subscribe to <code>PhaseChanged</code> or <code>Ended</code>, or await <code>WaitAsync(Phase phase)</code> or <code>WaitAsync()</code>. Feedback supports <code>Fire(string id)</code> with <code>Ping</code>, and <code>Set(string id, bool active)</code> with <code>Highlight</code> or <code>Show</code>.</p>
+<h3 id="tips-and-common-problems-10">Tips and common problems</h3>
+<p>The indicator uses its GameObject's layer and the configured sorting layer and order. Make sure the appropriate camera renders that layer. Use a dashed edge to distinguish warnings by more than colour.</p>
+<h2 id="path-indicator">Path Indicator</h2>
+<h3 id="what-it-is-for-11">What it is for</h3>
+<p>Draw a moving route along points supplied by your game or scene waypoints. For example, show a route through a side-view level. It does not calculate the route itself.</p>
+<h3 id="set-up-11">Set up</h3>
+<p>Select a scene object and use <strong>Path Indicator</strong> in the window, or add <strong>RuinationSchool/IndicatorScape/Path Indicator</strong>. Set at least two waypoint transforms or supply points from a script. For a side view keep <strong>Plane</strong> as <strong>Screen</strong> (XY). Optionally assign the moving character as <strong>Follower</strong> to trim the passed part.</p>
+<h3 id="settings-11">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fade</td>
+<td>Use Fade</td>
+<td>Enables timed visibility.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade</td>
+<td>Play On Enable</td>
+<td>Starts visibility on enable in Play mode.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>In Duration</td>
+<td>Fade-in seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Hold Duration</td>
+<td>Hold seconds; zero holds until finished or cancelled.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Out Duration</td>
+<td>Fade-out seconds.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Allow Skip</td>
+<td>Allows skipping phases.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Fade / Timing</td>
+<td>Is Debug</td>
+<td>Timed-phase logging.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Waypoints</td>
+<td>Scene transforms used when no points were supplied from code.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Follower</td>
+<td>Object whose passed route is cut off.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Smooth</td>
+<td>Smooth bends between points.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Plane</td>
+<td>Screen (XY) or Ground (XZ).</td>
+<td>Screen</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Pattern</td>
+<td>Arrows, Dots or Beam.</td>
+<td>Arrows</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Color</td>
+<td>Route colour.</td>
+<td>(0.3, 0.9, 1, 0.95)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Emission Intensity</td>
+<td>Extra brightness.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Width</td>
+<td>Route width in world units.</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Spacing</td>
+<td>Pattern spacing.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Speed</td>
+<td>Pattern movement speed.</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Fade Length</td>
+<td>Fade length along the route.</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Sorting Layer</td>
+<td>Render sorting layer.</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Sorting Order</td>
+<td>Order within the sorting layer.</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-11">Styles and presets</h3>
+<p>Appearance is set on the component. There is no style asset or preset.</p>
+<h3 id="use-from-scripts-11">Use from scripts</h3>
+<p>Call <code>SetPoints(IReadOnlyList&lt;Vector3&gt; points)</code> for world positions, or <code>SetWaypoints(Transform[] points)</code> to switch back to transforms. Both reset the follower trim. Use <code>Play()</code>, <code>Finish(bool immediate = false)</code> and <code>Cancel(bool immediate = false)</code>. The inherited properties include <code>UseFade</code>, <code>PlayOnEnable</code>, <code>Alpha</code>, <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, <code>AllowSkip</code>, <code>Phase</code>, <code>Value</code> and <code>HoldProgress</code>; subscribe to <code>PhaseChanged</code> or <code>Ended</code>, or await <code>WaitAsync(Phase phase)</code> or <code>WaitAsync()</code>. Feedback supports <code>Fire(string id)</code> with <code>Ping</code>, and <code>Set(string id, bool active)</code> with <code>Highlight</code> or <code>Show</code>.</p>
+<h3 id="tips-and-common-problems-11">Tips and common problems</h3>
+<p>A route needs at least two distinct points. The follower trim only moves forward; supply the route again to reset it. The route uses the component object's GameObject layer and configured sorting layer and order, so make sure the camera can render them.</p>
+<h2 id="trajectory-preview">Trajectory Preview</h2>
+<h3 id="what-it-is-for-12">What it is for</h3>
+<p>Draw a sampled ballistic arc, such as a side-view grenade throw. The line stops at the first collision; it does not move the projectile.</p>
+<h3 id="set-up-12">Set up</h3>
+<p>Select the throwing object and use <strong>Aim and Skills &gt; Trajectory Preview</strong> in the IndicatorScape window, or add <strong>RuinationSchool/IndicatorScape/Trajectory Preview</strong>. A Line Renderer is required. Call <code>Show(launchOrigin, launchVelocity)</code> with world-space values. For a side-view game, use Two Dimensional physics and a collision mask containing the surfaces to hit.</p>
+<h3 id="settings-12">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trajectory</td>
+<td>Physics Mode</td>
+<td>Selects 2D or 3D gravity and raycasts.</td>
+<td>Two Dimensional</td>
+</tr>
+<tr>
+<td>Trajectory</td>
+<td>Collision Mask</td>
+<td>Layers checked along each sampled segment.</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>Trajectory</td>
+<td>Gravity Scale</td>
+<td>Multiplies the selected physics world's gravity.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Trajectory</td>
+<td>Max Time</td>
+<td>Time span sampled in seconds.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Trajectory</td>
+<td>Point Count</td>
+<td>Number of sample points, from 2 to 512.</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Line Material</td>
+<td>Optional material for the Line Renderer.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Color</td>
+<td>Line tint.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Width</td>
+<td>Line width.</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Phase</td>
+<td>Controls the in, hold and out timing.</td>
+<td>0.15, 0, 0.15 seconds</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Enables diagnostic messages.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-12">Styles and presets</h3>
+<p>There is no style asset or preset. Without a Line Material, the component uses its built-in dotted line shader. A custom material must read vertex colour for the fade to appear.</p>
+<h3 id="use-from-scripts-12">Use from scripts</h3>
+<p><code>Show(launchOrigin, launchVelocity)</code> stores a launch and starts the phase. <code>Play()</code> replays the stored launch; it does nothing before <code>Show</code>. <code>Finish(immediate)</code> and <code>Cancel(immediate)</code> end it. <code>HasHit</code> and <code>HitPoint</code> report the latest sample. <code>Fire(id)</code> responds to <code>Ping</code>; <code>Set(id, active)</code> responds to <code>Show</code>. Phase properties include <code>InDuration</code>, <code>HoldDuration</code>, <code>OutDuration</code>, <code>Phase</code>, <code>Value</code>, <code>HoldProgress</code> and <code>AllowSkip</code>; <code>PhaseChanged</code> and <code>Ended</code> report changes. <code>WaitAsync(target)</code> and <code>WaitAsync()</code> await a phase or result.</p>
+<h3 id="tips-and-common-problems-12">Tips and common problems</h3>
+<p>The curve is continuous and uses raycasts between samples. A Rigidbody's discrete simulation or a projectile with width can land elsewhere. The Line Renderer controls sorting. If the built-in line shader is missing, enable Is Debug to see its warning.</p>
+<h2 id="targetable-and-targeting-with-targeting-rule">Targetable and Targeting (with Targeting Rule)</h2>
+<h3 id="what-it-is-for-13">What it is for</h3>
+<p>Targetable marks an object that can be aimed at. Targeting finds, selects, locks and switches targets for a character. It does not read player input or apply attacks. Distances use the XY plane.</p>
+<h3 id="set-up-13">Set up</h3>
+<p>On an enemy, use <strong>Aim and Skills &gt; Targetable</strong> or add <strong>RuinationSchool/IndicatorScape/Targetable</strong>. On the aiming character, use <strong>Aim and Skills &gt; Targeting</strong> or add <strong>RuinationSchool/IndicatorScape/Targeting</strong>. Create a rule through <strong>Assets &gt; Create &gt; RuinationSchool &gt; IndicatorScape &gt; Targeting Rule</strong>, or the window's <strong>Style &gt; Targeting Rule</strong> creation control, and assign it. Optionally assign a Target Marker. Pass the player's aim and selection commands from your own scripts.</p>
+<h3 id="settings-13">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Component / group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Targetable / Targetable</td>
+<td>Aim Point</td>
+<td>Transform to aim at; empty uses this object.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Targetable / Targetable</td>
+<td>Is Available</td>
+<td>Whether this object can be targeted.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Targeting / Targeting</td>
+<td>Rule</td>
+<td>Search and loss settings; an in-memory default is used when empty.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Targeting / Targeting</td>
+<td>Marker</td>
+<td>Optional marker controlled by selection and lock changes.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Targeting / Debug</td>
+<td>Is Debug</td>
+<td>Logs target changes.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Targeting Rule / Search</td>
+<td>Search Range</td>
+<td>Maximum distance for a new target.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Targeting Rule / Search</td>
+<td>Lose Range</td>
+<td>Maximum distance for the current target; never effectively smaller than Search Range.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Targeting Rule / Search</td>
+<td>Aim Angle</td>
+<td>Maximum angle to either side of the aim direction.</td>
+<td>180 degrees</td>
+</tr>
+<tr>
+<td>Targeting Rule / Search</td>
+<td>Target Layers</td>
+<td>Layers eligible for targeting.</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>Targeting Rule / Sight</td>
+<td>Blocking Layers</td>
+<td>Layers tested for line of sight.</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Targeting Rule / Sight</td>
+<td>Blocked Grace</td>
+<td>Time a current target can remain blocked before it is lost.</td>
+<td>0.5 seconds</td>
+</tr>
+<tr>
+<td>Targeting Rule / Behaviour</td>
+<td>Retarget When Lost</td>
+<td>Finds another target after losing one.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Targeting Rule / Behaviour</td>
+<td>Check Interval</td>
+<td>Interval between current-target checks.</td>
+<td>0.1 seconds</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-13">Styles and presets</h3>
+<p>Targeting Rule is an editable asset; it has no named presets. With no assigned rule, Targeting uses default rule values.</p>
+<h3 id="use-from-scripts-13">Use from scripts</h3>
+<p>Set <code>Targetable.AimPoint</code> and <code>Targetable.IsAvailable</code> as needed. On Targeting, <code>TryFindBest(aim, out target)</code> searches without changing the current target; a zero aim finds the nearest. <code>TrySelect(target)</code>, <code>TryLock(target)</code>, <code>TryLockBest(aim)</code>, <code>TrySwitch(direction)</code> and <code>Release()</code> control selection. <code>IsValidTarget(target)</code> checks search range and sight. Read <code>Current</code>, <code>Target</code> and <code>IsLocked</code>; set <code>Rule</code>, <code>Marker</code> or <code>Filter</code>. <code>Changed</code> supplies <code>Current</code>, <code>IsLocked</code> and <code>Reason</code>; <code>TargetChanged</code> signals a change. Rule <code>LoseRange</code> gives the effective loss range.</p>
+<h3 id="tips-and-common-problems-13">Tips and common problems</h3>
+<p>A target must be enabled, available, in the target layers and pass the optional filter. Sight checks use both 2D and 3D linecasts. A locked target is checked periodically using play time. Validate a target again before applying an attack; selection alone does not guarantee it is still valid.</p>
+<h2 id="target-marker">Target Marker</h2>
+<h3 id="what-it-is-for-14">What it is for</h3>
+<p>Show a screen-space marker around a selected or locked enemy. It follows the target and can show a lost-target animation.</p>
+<h3 id="set-up-14">Set up</h3>
+<p>Use <strong>Target Marker view</strong> in the window's screen-view controls, or add <strong>RuinationSchool/IndicatorScape/Target Marker View</strong> to a Canvas. Add <strong>RuinationSchool/IndicatorScape/Target Marker</strong> for a single marker, or use the view to obtain markers by key. Assign a marker to Targeting for automatic selection updates. Optionally add <strong>RuinationSchool/IndicatorScape/Target Marker Anchor</strong> to the target transform to override the measured centre and size.</p>
+<h3 id="settings-14">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Component / group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target Marker / Target Marker</td>
+<td>Style</td>
+<td>Marker appearance.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target Marker / Target Marker</td>
+<td>Target Camera</td>
+<td>Camera used for projection; empty uses Main Camera.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target Marker / Target Marker</td>
+<td>Highlight Target</td>
+<td>Sends <code>Set(&quot;Highlight&quot;, active)</code> to feedback components on the target.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Target Marker View / Markers</td>
+<td>Style</td>
+<td>Style assigned to newly created markers.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target Marker View / Markers</td>
+<td>Target Camera</td>
+<td>Camera assigned to newly created markers.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Target Marker Anchor / Anchor</td>
+<td>Offset</td>
+<td>Local offset of marker centre.</td>
+<td>(0, 0, 0)</td>
+</tr>
+<tr>
+<td>Target Marker Anchor / Anchor</td>
+<td>Size</td>
+<td>Target size in world units.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Selected Shape</td>
+<td>Shape while selected.</td>
+<td>Thin Ring</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Locked Shape</td>
+<td>Shape while locked.</td>
+<td>Brackets</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Icon</td>
+<td>Optional sprite above the frame.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Style / Size</td>
+<td>Min Size</td>
+<td>Minimum screen size in pixels.</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Style / Size</td>
+<td>Max Size</td>
+<td>Maximum screen size in pixels.</td>
+<td>320</td>
+</tr>
+<tr>
+<td>Style / Size</td>
+<td>Size Scale</td>
+<td>Multiplier for projected target size.</td>
+<td>1.15</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Selected Color</td>
+<td>Selected tint.</td>
+<td>(1, 1, 1, 0.85)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Locked Color</td>
+<td>Locked tint.</td>
+<td>(1, 0.82, 0.25, 1)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Lost Color</td>
+<td>Lost tint.</td>
+<td>(1, 0.3, 0.25, 1)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Spin Speed</td>
+<td>Locked-frame rotation speed.</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Sparks</td>
+<td>Enables lock and loss bursts.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Style / Transition</td>
+<td>Transition</td>
+<td>Slide, Fade or Instant between targets.</td>
+<td>Slide</td>
+</tr>
+<tr>
+<td>Style / Transition</td>
+<td>Transition Time</td>
+<td>Target transition duration.</td>
+<td>0.18 seconds</td>
+</tr>
+<tr>
+<td>Style / Transition</td>
+<td>Lost Time</td>
+<td>Loss or hide fade duration.</td>
+<td>0.3 seconds</td>
+</tr>
+<tr>
+<td>Style / Debug</td>
+<td>Is Debug</td>
+<td>Logs state changes.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-14">Styles and presets</h3>
+<p>Create <strong>RuinationSchool/IndicatorScape/Target Marker Style</strong>, or use <strong>Style &gt; Target Marker</strong> in the window. Presets are <strong>CleanRing</strong>, <strong>CornerBrackets</strong> and <strong>ArcaneCircle</strong>. Applying a preset changes only the fields defined by that preset.</p>
+<h3 id="use-from-scripts-14">Use from scripts</h3>
+<p>Call <code>Select(target)</code>, <code>Lock(target)</code>, <code>Lose()</code> or <code>Hide(immediate)</code>. Read <code>Target</code> and <code>State</code>, and subscribe to <code>StateChanged</code>. <code>Fire(id)</code> responds to <code>Ping</code> with a size punch. <code>TargetMarkerView.Ensure()</code> finds or creates a view; <code>Get(key)</code> returns a marker for a key and can reuse hidden markers. <code>TargetMarkerStyle.Apply(preset)</code> applies a preset.</p>
+<h3 id="tips-and-common-problems-14">Tips and common problems</h3>
+<p>The marker hides when the target is off screen and plays Lost when the target is destroyed or disabled. Without an anchor it measures enabled child renderers; without renderers it uses a one-unit fallback. An empty style uses default values. Highlight feedback is sent to components on the exact target transform.</p>
+<h2 id="crosshair">Crosshair</h2>
+<h3 id="what-it-is-for-15">What it is for</h3>
+<p>Display an aim point on a screen Canvas, with optional spread, target states and hit feedback. It does not read input or hide the system cursor.</p>
+<h3 id="set-up-15">Set up</h3>
+<p>Use <strong>Crosshair</strong> in the window's screen-view controls, or add <strong>RuinationSchool/IndicatorScape/Crosshair</strong> to a UI object under a Canvas. Drive the position from your mouse, stick or keys in your own script. Optionally assign its <code>Source</code> from a Targeting component.</p>
+<h3 id="settings-15">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Component / group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crosshair / Crosshair</td>
+<td>Style</td>
+<td>Crosshair appearance.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Crosshair / Crosshair</td>
+<td>Target Camera</td>
+<td>Camera for world projection; empty uses Main Camera.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Crosshair / Crosshair</td>
+<td>Plane Z</td>
+<td>Depth of the plane used for screen-to-world projection.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Shape</td>
+<td>Built-in shape.</td>
+<td>Cross</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Sprite</td>
+<td>Optional sprite replacing the shape.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Size</td>
+<td>Base size in pixels.</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Color</td>
+<td>Normal tint.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Style / Spread</td>
+<td>Spread Size</td>
+<td>Extra size at full spread.</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Over Target Color</td>
+<td>Tint when over a target.</td>
+<td>(1, 0.35, 0.3, 1)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Blocked Color</td>
+<td>Blocked tint.</td>
+<td>(1, 0.7, 0.2, 0.9)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Disabled Color</td>
+<td>Disabled tint.</td>
+<td>(0.6, 0.6, 0.6, 0.5)</td>
+</tr>
+<tr>
+<td>Style / States</td>
+<td>Locked Alpha</td>
+<td>Alpha multiplier when the source is locked.</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Style / Hit Feedback</td>
+<td>Hit Color</td>
+<td>Hit marker tint.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Style / Hit Feedback</td>
+<td>Critical Color</td>
+<td>Critical marker tint.</td>
+<td>(1, 0.82, 0.2, 1)</td>
+</tr>
+<tr>
+<td>Style / Hit Feedback</td>
+<td>Kill Color</td>
+<td>Kill marker tint.</td>
+<td>(1, 0.25, 0.2, 1)</td>
+</tr>
+<tr>
+<td>Style / Hit Feedback</td>
+<td>Hit Time</td>
+<td>Feedback duration.</td>
+<td>0.2 seconds</td>
+</tr>
+<tr>
+<td>Style / Debug</td>
+<td>Is Debug</td>
+<td>Logs hit feedback.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-15">Styles and presets</h3>
+<p>Create <strong>RuinationSchool/IndicatorScape/Crosshair Style</strong>, or use <strong>Style &gt; Crosshair</strong> in the window. Presets are <strong>Dot</strong>, <strong>Cross</strong> and <strong>ArrowRing</strong>. A sprite overrides the selected shape.</p>
+<h3 id="use-from-scripts-15">Use from scripts</h3>
+<p><code>SetScreenPosition(pixels)</code> uses screen coordinates. <code>SetAim(origin, direction, distance)</code> projects a world-space aim; a zero direction keeps the previous direction. <code>TryGetWorldPoint(out point)</code> projects the current screen position onto Plane Z; <code>TryProject(camera, screenPoint, planeZ, out point)</code> does the same for an explicit point. Use <code>SetSpread(amount)</code>, <code>SetState(value)</code>, <code>Show()</code> and <code>Hide(immediate)</code>. Set <code>Source</code>, <code>TargetCamera</code> and <code>PlaneZ</code> as needed. <code>Fire(id)</code> accepts <code>Hit</code>, <code>Critical</code>, <code>Kill</code> and <code>Denied</code>. <code>CrosshairStyle.Apply(preset)</code> applies a preset.</p>
+<h3 id="tips-and-common-problems-15">Tips and common problems</h3>
+<p>The crosshair needs a parent Canvas. A source automatically changes Normal to OverTarget when it has a target, and reduces alpha while locked. Projection fails if there is no camera, the ray is parallel to the plane, or the plane is behind the ray. Multiple hits in one frame show the strongest feedback.</p>
+<h2 id="status-effect">Status Effect</h2>
+<h3 id="what-it-is-for-16">What it is for</h3>
+<p>Show buffs and debuffs as a row of icons on the HUD or above a character. The bar displays status data supplied by the game; it does not apply gameplay effects.</p>
+<h3 id="set-up-16">Set up</h3>
+<p>Use <strong>Status effect bar</strong> in the window's screen-view controls, or add <strong>RuinationSchool/IndicatorScape/Status Effect Bar</strong> to a UI object under a Canvas. Create a <strong>RuinationSchool/IndicatorScape/Status Effect Style</strong> asset, or use <strong>Style &gt; Status Effect</strong> in the window. Call <code>Set</code> for each effect. For a row under a boss bar, call <code>AttachBelow</code> with its RectTransform.</p>
+<h3 id="settings-16">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Component / group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status Effect Bar / Layout</td>
+<td>Icon Size</td>
+<td>Size of each icon.</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Layout</td>
+<td>Spacing</td>
+<td>Space between icons.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Layout</td>
+<td>Max Visible</td>
+<td>Maximum displayed cells, including the overflow count.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Fade</td>
+<td>Fade In Duration</td>
+<td>Time for an icon to appear.</td>
+<td>0.3 seconds</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Fade</td>
+<td>Fade Out Duration</td>
+<td>Time for a removed icon to leave.</td>
+<td>0.45 seconds</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Follow</td>
+<td>Follow</td>
+<td>Optional world object to follow; empty leaves the bar on the HUD.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Follow</td>
+<td>Follow Offset</td>
+<td>World offset from the followed object.</td>
+<td>(0, 1.5, 0)</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Follow</td>
+<td>Show Numbers</td>
+<td>Show remaining seconds on eligible HUD icons.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Follow</td>
+<td>Centered</td>
+<td>Centre the row; following rows are always centred.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Status Effect Bar / Feedback</td>
+<td>Sparks</td>
+<td>Emit sparks for new or increased stacks on the HUD.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Icon</td>
+<td>Effect sprite.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Kind</td>
+<td>Debuff, Buff or Neutral; also selects frame shape and ordering.</td>
+<td>Debuff</td>
+</tr>
+<tr>
+<td>Style / Look</td>
+<td>Frame Color</td>
+<td>Frame tint.</td>
+<td>(0.85, 0.3, 0.35, 1)</td>
+</tr>
+<tr>
+<td>Style / Order</td>
+<td>Priority</td>
+<td>Higher priorities appear first within a kind.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Style / Time</td>
+<td>Time Display</td>
+<td>None, Ring or Bar countdown overlay.</td>
+<td>Ring</td>
+</tr>
+<tr>
+<td>Style / Time</td>
+<td>Show Number</td>
+<td>Allow the HUD to show seconds for this effect.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Style / Time</td>
+<td>Warn Seconds</td>
+<td>Threshold for the Expiring event.</td>
+<td>3 seconds</td>
+</tr>
+<tr>
+<td>Style / Debug</td>
+<td>Is Debug</td>
+<td>Debug flag; this style does not currently use it.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-16">Styles and presets</h3>
+<p>Each Status Effect Style describes one effect's icon and display. There are no named presets. Debuffs sort before buffs, then neutral effects; priority and arrival order break ties.</p>
+<h3 id="use-from-scripts-16">Use from scripts</h3>
+<p><code>Set(id, style, stacks, remaining, duration)</code> adds or updates an effect; defaults are 1 stack and zero times. A duration of 0 means no time limit, and a nonpositive remaining value starts at duration. <code>SetInstant(id, style, stacks, remaining, duration)</code> skips the arrival animation. <code>Remove(id)</code> removes one effect and returns whether it existed; <code>Clear()</code> removes all. <code>AttachBelow(host, gap)</code> parents and centres the bar below a UI element; the default gap is 4. Subscribe to <code>Expiring</code> for an effect ID. <code>Fire(id)</code> accepts <code>Ping:&lt;id&gt;</code> to bump an icon.</p>
+<h3 id="tips-and-common-problems-16">Tips and common problems</h3>
+<p>Timed entries count down but remain in the list at zero: call <code>Remove(id)</code> when the game ends the effect. Remaining-time numbers are hidden on following bars. A following bar uses Main Camera, fades off screen, and is destroyed if its followed object is destroyed. Overflow uses a <code>+N</code> cell when effects exceed Max Visible.</p>
+<h2 id="cooldown">Cooldown</h2>
+<h3 id="what-it-is-for-17">What it is for</h3>
+<p>Show a skill's cooldown, remaining charges, or charge progress on a UI slot. Your game controls readiness; the indicator does not read input or decide when a skill is ready.</p>
+<h3 id="set-up-17">Set up</h3>
+<p>In the IndicatorScape window, use <strong>Create</strong> beside <strong>Cooldown slot</strong>, or add <strong>RuinationSchool/IndicatorScape/Cooldown Indicator</strong> to a UI object. Set its icon or place it over a button. Drive it from your skill logic.</p>
+<h3 id="settings-17">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look</td>
+<td>Icon</td>
+<td>Optional sprite shown in the slot.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Fill</td>
+<td>Shade shape: Radial, Bar, or Fill Icon.</td>
+<td>Radial</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Clockwise</td>
+<td>Controls radial charge direction; cooldown runs in the opposite direction.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Shade Color</td>
+<td>Cooldown shade color.</td>
+<td>(0, 0, 0, 0.65)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Charge Color</td>
+<td>Charge shade color.</td>
+<td>(1, 0.8, 0.25, 0.8)</td>
+</tr>
+<tr>
+<td>Time Text</td>
+<td>Show Time</td>
+<td>Show remaining cooldown time.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Time Text</td>
+<td>Decimal Below</td>
+<td>Below this number of seconds, show one decimal.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Time Text</td>
+<td>Text Size</td>
+<td>Size of the time text.</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Ready Feedback</td>
+<td>Ready Color</td>
+<td>Color of the ready glow and sparks.</td>
+<td>(1, 0.95, 0.6, 1)</td>
+</tr>
+<tr>
+<td>Ready Feedback</td>
+<td>Sparks</td>
+<td>Emit sparks for ready and full-charge feedback.</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Ready Feedback</td>
+<td>Sparks Min Duration</td>
+<td>Minimum cooldown duration for ready sparks.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log cooldown starts.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-17">Styles and presets</h3>
+<p>The component has no style asset or presets. Choose the fill and colors on the component.</p>
+<h3 id="use-from-scripts-17">Use from scripts</h3>
+<p>Call <code>StartCooldown(float duration, float remaining = -1f)</code> to start, and <code>SetRemaining(float remaining)</code> to correct the displayed time. Call <code>SetReady(bool silent = false)</code> when your game decides the skill is ready. <code>SetCharges(int current, int max)</code> shows a count when the maximum exceeds one. <code>SetCharge(float progress)</code> sets charge progress from 0 to 1; <code>EndCharge(bool released)</code> ends it. Read <code>State</code> and subscribe to <code>BecameReady</code> or <code>ChargeFull</code>. <code>Fire(string id)</code> accepts <code>Denied</code> and <code>Ping</code>; <code>Set(string id, bool active)</code> accepts <code>Highlight</code>.</p>
+<h3 id="tips-and-common-problems-17">Tips and common problems</h3>
+<p>The display counts down using PlayClock, but reaching zero does not make it ready. Call <code>SetReady</code> yourself. Use <code>silent: true</code> when restoring state without ready feedback. The time and burst elements are built when the component initializes.</p>
+<h2 id="directional-threat">Directional Threat</h2>
+<h3 id="what-it-is-for-18">What it is for</h3>
+<p>Show the direction of an incoming threat around the player or at the screen edge. For example, warn that an enemy attack is coming from the left.</p>
+<h3 id="set-up-18">Set up</h3>
+<p>In the window, use <strong>Create</strong> beside <strong>Threat view</strong>, or add <strong>RuinationSchool/IndicatorScape/Threat View</strong> to a Canvas. Set Reference to the player and Target Camera to the camera if needed. A view is also created automatically on the first call if none exists. Create a style with <strong>Assets &gt; Create &gt; RuinationSchool &gt; IndicatorScape &gt; Threat Style</strong>, or use the Threat presets in the window's Style tab.</p>
+<h3 id="settings-18">Settings</h3>
+<p>Threat View:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threats</td>
+<td>Layout</td>
+<td>Places markers in a Ring or at Screen Edge.</td>
+<td>Ring</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Reference</td>
+<td>Center of the ring and direction calculation; empty uses screen center.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Target Camera</td>
+<td>Camera used to project world positions; empty uses the main camera.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Default Style</td>
+<td>Style used when a call supplies none.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Max Visible</td>
+<td>Maximum simultaneous threats.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Follow Source</td>
+<td>Update direction as a Transform source moves.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Threats</td>
+<td>Edge Glow</td>
+<td>Also play a screen-edge effect.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Threat Style:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look</td>
+<td>Shape</td>
+<td>Built-in marker shape.</td>
+<td>Arc</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Sprite</td>
+<td>Optional replacement sprite, pointing up.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Color</td>
+<td>Marker color.</td>
+<td>(1, 0.2, 0.15, 0.9)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Min Size</td>
+<td>Marker size at zero strength.</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Max Size</td>
+<td>Marker size at full strength.</td>
+<td>220</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Radius</td>
+<td>Ring distance from the reference, in pixels at 1080p.</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Margin</td>
+<td>Screen-edge distance from the edge.</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>In Duration</td>
+<td>Fade-in duration.</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Hold Duration</td>
+<td>Hold duration.</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Out Duration</td>
+<td>Fade-out duration.</td>
+<td>0.4</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Merge Angle</td>
+<td>Maximum angle for merging threats of the same style.</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Sparks</td>
+<td>Emit sparks for qualifying new directional threats.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Spark Strength</td>
+<td>Minimum strength for sparks.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log threat angle and strength.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-18">Styles and presets</h3>
+<p>The Threat presets are <strong>Slash</strong>, <strong>SoftArc</strong>, and <strong>WarningArrow</strong>. A call can supply its own style; otherwise the view uses Default Style, or an in-memory default if it is empty.</p>
+<h3 id="use-from-scripts-18">Use from scripts</h3>
+<p>Call <code>Threats.ShowFrom(Transform source, float strength = 1f, ThreatStyle style = null)</code>, <code>Threats.ShowFrom(Vector3 worldPosition, float strength = 1f, ThreatStyle style = null)</code>, or <code>Threats.ShowDirection(Vector2 screenDirection, float strength = 1f, ThreatStyle style = null)</code>. Use <code>Threats.HideAll(bool immediate = false)</code> to clear markers. Subscribe to <code>Threats.Shown</code> for <code>ThreatInfo</code> containing <code>Angle</code>, <code>Strength</code>, and <code>Style</code>. <code>ThreatStyle.Apply(ThreatPreset preset)</code> applies a preset.</p>
+<h3 id="tips-and-common-problems-18">Tips and common problems</h3>
+<p>World-position calls need a camera to resolve a direction. A zero direction displays a ring around the reference. Follow Source only follows a Transform, not a supplied position. Nearby threats using the same style merge. Edge Glow needs a working Screen Effect view and renderer feature.</p>
+<h2 id="critical-warning">Critical Warning</h2>
+<h3 id="what-it-is-for-19">What it is for</h3>
+<p>Show a persistent screen-edge warning for a critical state, such as low health. Your game decides when to show and hide it.</p>
+<h3 id="set-up-19">Set up</h3>
+<p>Set up Screen Effect first. Create a style with <strong>Assets &gt; Create &gt; RuinationSchool &gt; IndicatorScape &gt; Critical Warning Style</strong>, or use a Critical Warning preset in the window's Style tab. Call the API, or add <strong>RuinationSchool/IndicatorScape/Critical Warning Trigger</strong> and invoke its methods from a UnityEvent.</p>
+<h3 id="settings-19">Settings</h3>
+<p>Critical Warning Trigger:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warning</td>
+<td>Id</td>
+<td>Identifies this warning.</td>
+<td>health</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Style</td>
+<td>Appearance and priority; empty uses an in-memory default.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Severity</td>
+<td>Strength and pulse-rate input from 0 to 1.</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Critical Warning Style:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look</td>
+<td>Screen Effect</td>
+<td>Base effect; empty uses Danger Edge.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Color</td>
+<td>Warning color.</td>
+<td>(0.85, 0.05, 0.05, 0.85)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Min Strength</td>
+<td>Effect strength at zero severity.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Max Strength</td>
+<td>Effect strength at full severity.</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>Pulse</td>
+<td>Heartbeat, Soft, or Steady.</td>
+<td>Heartbeat</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>Min Rate</td>
+<td>Beats per second at zero severity.</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Pulse</td>
+<td>Max Rate</td>
+<td>Beats per second at full severity.</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Priority</td>
+<td>Higher priority wins when warnings overlap.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Debug flag; no logging is implemented in this style.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-19">Styles and presets</h3>
+<p>Presets are <strong>LowHealth</strong>, <strong>LowOxygen</strong>, and <strong>DangerZone</strong>. <code>CriticalWarningStyle.Apply(CriticalWarningPreset preset)</code> applies one.</p>
+<h3 id="use-from-scripts-19">Use from scripts</h3>
+<p>Use <code>CriticalWarnings.Show(string id, CriticalWarningStyle style = null, float severity = 1f)</code>, <code>CriticalWarnings.SetSeverity(string id, float severity)</code>, <code>CriticalWarnings.Hide(string id, bool immediate = false)</code>, and <code>CriticalWarnings.HideAll(bool immediate = false)</code>. Subscribe to <code>CriticalWarnings.Pulsed</code> for the warning ID at each beat. A trigger exposes <code>Show()</code>, <code>Hide()</code>, <code>SetSeverity(float value)</code>, and <code>Set(string feedback, bool active)</code> with the ID <code>Critical</code>.</p>
+<h3 id="tips-and-common-problems-19">Tips and common problems</h3>
+<p>Only the highest-priority warning is shown; severity breaks equal-priority ties. Hide warnings on a scene change. The trigger hides its warning when disabled. Reduced flashing makes the visual steady. Use different health thresholds for showing and hiding to avoid rapid switching.</p>
+<h2 id="screen-effect">Screen Effect</h2>
+<h3 id="what-it-is-for-20">What it is for</h3>
+<p>Draw full-screen lines, edge color, blur, and picture distortion. For example, add directional lines when a side-scrolling character dashes right.</p>
+<h3 id="set-up-20">Set up</h3>
+<p>On the window's Setup tab, <strong>Install</strong> the <strong>Screen Effect renderer feature</strong> and keep it last in the renderer feature list. Select the last game camera that should be covered and use <strong>Add</strong> beside <strong>Screen Effect View</strong>, or add <strong>RuinationSchool/IndicatorScape/Screen Effect View</strong>. Create a style using <strong>Assets &gt; Create &gt; RuinationSchool &gt; IndicatorScape &gt; Screen Effect Style</strong> or a preset on the Style tab. Play it from a script or add <strong>RuinationSchool/IndicatorScape/Screen Effect Player</strong> and assign the style.</p>
+<h3 id="settings-20">Settings</h3>
+<p>Screen Effect View:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixing</td>
+<td>Max Coverage</td>
+<td>Limits combined overlay opacity; lower priorities are reduced first.</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+<p>Screen Effect Player:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effect</td>
+<td>Style</td>
+<td>Effect to play.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Effect</td>
+<td>Center</td>
+<td>Optional transform for the center of radial effects.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Effect</td>
+<td>Play On Enable</td>
+<td>Play when enabled.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Screen Effect Style:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look</td>
+<td>Kind</td>
+<td>Radial Lines, Directional Lines, Edge, Blur Edge, Blur Radial, or Blur Directional.</td>
+<td>Radial Lines</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Material</td>
+<td>Optional custom material; empty uses the built-in shader.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Color</td>
+<td>Effect color.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Emission Intensity</td>
+<td>Emission intensity.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Clear Radius</td>
+<td>Size of the clear center.</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Softness</td>
+<td>Edge softness.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Density</td>
+<td>Line density.</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Length</td>
+<td>Line length.</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Thickness</td>
+<td>Line thickness.</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Specks</td>
+<td>Speck amount.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Stretch</td>
+<td>Line effects drag the picture at the edge.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Warp</td>
+<td>Line effects bend the picture at the edge.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Swirl</td>
+<td>Line effects twist the edge; sign sets direction.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Speed</td>
+<td>Motion speed.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Change Rate</td>
+<td>Rate of pattern change.</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Seed</td>
+<td>Pattern seed.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Blur</td>
+<td>Blur Radius</td>
+<td>Blur radius in pixels at 1080 screen height.</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Blur</td>
+<td>Quality</td>
+<td>Blur sample quality.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>In Duration</td>
+<td>Fade-in duration.</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Hold Duration</td>
+<td>Hold duration; zero holds until finished.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Out Duration</td>
+<td>Fade-out duration.</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Mixing</td>
+<td>Channel</td>
+<td>A new effect on the same nonempty channel finishes the previous one.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Mixing</td>
+<td>Priority</td>
+<td>Draw and mixing priority.</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log effect plays.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>The style Inspector also has preset buttons and a preview with <strong>Fade</strong> and <strong>Animate</strong> controls. Click the preview to move its focus.</p>
+<h3 id="styles-and-presets-20">Styles and presets</h3>
+<p>Presets: <strong>Zoom Focus</strong>, <strong>Dash Lines</strong>, <strong>Falling Lines</strong>, <strong>Story Vignette</strong>, <strong>Story Blur</strong>, and <strong>Danger Edge</strong>. The Inspector preset buttons replace the style's values.</p>
+<h3 id="use-from-scripts-20">Use from scripts</h3>
+<p><code>ScreenEffects.Play(ScreenEffectStyle style)</code> returns a handle; <code>ScreenEffects.CancelAll(bool immediate = false)</code> cancels all. Configure <code>ScreenEffects.Intensity</code>, <code>ReduceMotion</code>, and <code>ReduceFlashing</code>; <code>Active</code> lists playing handles. A handle exposes <code>Style</code>, <code>Strength</code>, <code>Direction</code>, <code>SetCenter(Transform target)</code>, <code>SetCenter(Vector3 worldPosition)</code>, <code>SetCenterViewport(Vector2 position)</code>, <code>SetDirection(Vector2 screenDirection)</code>, <code>CenterFor(Camera camera)</code>, <code>Play()</code>, <code>Finish(bool immediate = false)</code>, and <code>Cancel(bool immediate = false)</code>. It exposes <code>Phase</code>, <code>Value</code>, <code>HoldProgress</code>, durations, <code>AllowSkip</code>, <code>PhaseChanged</code>, <code>Ended</code>, and <code>WaitAsync()</code> or <code>WaitAsync(Phase phase)</code>. The player exposes the same timing information, events and waits, plus <code>Play()</code>, <code>Finish(bool immediate = false)</code>, <code>Cancel(bool immediate = false)</code>, <code>Fire(string id)</code> with <code>Play</code>, and <code>Set(string id, bool active)</code> with <code>Active</code>. <code>ScreenEffectStyle.CreatePreset(ScreenEffectPreset preset)</code> creates an in-memory preset; <code>Apply(ScreenEffectPreset preset)</code> applies its changes.</p>
+<h3 id="tips-and-common-problems-20">Tips and common problems</h3>
+<p>A handle can run even if the renderer feature or camera view is missing, but nothing is drawn. In a camera stack put the view on the highest game camera the effect should cover. Only the highest-priority blur is drawn. Blur and picture distortion need a readable camera color target; they cannot read the back buffer. Reduce Motion disables stretch, warp and swirl.</p>
+<h2 id="notifications">Notifications</h2>
+<h3 id="what-it-is-for-21">What it is for</h3>
+<p>Show short toast cards, larger announcements, and progress cards. For example, show a toast when the player picks up an item, or a progress card when a side-scrolling quest advances.</p>
+<h3 id="set-up-21">Set up</h3>
+<p>Add <strong>Notify View</strong> to a scene object before sending requests. It creates its own screen-space overlay Canvas and three lanes. A root-level view persists across scene loads. Send notifications through <code>Notify</code>; the view listens while enabled. For clickable cards and feed entries, provide a working Unity EventSystem.</p>
+<h3 id="settings-21">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Inspector field</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Max Toasts</td>
+<td>Maximum visible toast cards. Big and Progress each have a separate limit of one.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Queue Max Age</td>
+<td>Discard queued Toast and Progress requests older than this many seconds; zero disables expiry. Big requests do not expire.</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Hold</td>
+<td>Time each card remains visible.</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Progress Animation</td>
+<td>Time to animate the progress value.</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Motion</td>
+<td>Card motion asset; empty uses fade and scale.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Progress As Percent</td>
+<td>Show percentage instead of current and target values.</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Styles</td>
+<td>List of styles matched by style ID.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Display / Styles</td>
+<td>Style Id</td>
+<td>ID matched against a request's style ID.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>Display / Styles</td>
+<td>Background</td>
+<td>Card background color.</td>
+<td>(0.12, 0.14, 0.18, 0.95)</td>
+</tr>
+<tr>
+<td>Display / Styles</td>
+<td>Accent</td>
+<td>Accent and progress bar color.</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Display / Styles</td>
+<td>Frame</td>
+<td>Optional sliced background sprite.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Max History</td>
+<td>Maximum saved history records; zero disables history.</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Is Debug</td>
+<td>Log queued notifications.</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="styles-and-presets-21">Styles and presets</h3>
+<p>Styles are entries on the view, matched by <code>styleId</code>. Without a matching entry, built-in accent IDs are <code>Item.Uncommon</code>, <code>Item.Rare</code>, <code>Item.Epic</code>, <code>Item.Legendary</code>, and <code>Warning</code>; other IDs use white. The background uses the default dark color. There are no preset assets for this view.</p>
+<h3 id="use-from-scripts-21">Use from scripts</h3>
+<p>Use <code>Notify.Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast, string mergeKey = null, int amount = 0)</code>, <code>Notify.Progress(string message, float from, float to, float target, string mergeKey = null)</code>, or <code>Notify.Show(NotifyRequest request)</code>. A request exposes <code>message</code>, <code>icon</code>, <code>kind</code>, <code>mergeKey</code>, <code>amount</code>, <code>styleId</code>, <code>onClick</code>, <code>from</code>, <code>to</code>, and <code>target</code>. Use <code>Notify.Hold()</code> and dispose its token to release queued requests; nested holds release when the last token is disposed. <code>Notify.Shown</code> publishes requests. On the view, read <code>History</code> and <code>IsFeedOpen</code>, and call <code>ShowFeed()</code>, <code>HideFeed()</code>, <code>ToggleFeed()</code>, or <code>ClearHistory()</code>. History records expose <code>Request</code> and <code>Time</code>.</p>
+<h3 id="tips-and-common-problems-21">Tips and common problems</h3>
+<p>Requests with the same nonempty merge key and kind merge in an active or queued card; amounts add and progress updates its destination. Use stable keys rather than translated message text. Cards use unscaled time, and their timers pause while hovered or selected. Disabling the view clears its visible and queued cards. Requests sent while no view is listening are not displayed.</p>
 <h2 id="drawing-order-and-layers">Drawing order and layers</h2>
 <table>
 <thead>
@@ -210,79 +3534,84 @@ Focus preset and set the player's focus to the character. <strong>Stretch</stron
 </thead>
 <tbody>
 <tr>
-<td>Health Bar, Stagger Bar (world)</td>
+<td>Health Bar and Stagger Bar in the world</td>
 <td><code>Front</code>, order 100</td>
 <td><code>HUD</code> if the project has it</td>
-<td>drawn by the HUD camera, over the whole world</td>
+<td>Drawn by the HUD camera over the world</td>
 </tr>
 <tr>
-<td>Skill Indicator, Path Indicator</td>
-<td><code>Default</code> (set on the component)</td>
-<td>the same as the object's</td>
-<td>drawn with the group the object is in</td>
+<td>Skill Indicator and Path Indicator</td>
+<td><code>Default</code>, configurable on the component</td>
+<td>Same as the object</td>
+<td>Drawn with the object's group</td>
 </tr>
 <tr>
 <td>Trajectory Preview</td>
-<td>the object's Line Renderer</td>
-<td>the object's</td>
-<td>drawn with the group the object is in</td>
+<td>The object's Line Renderer</td>
+<td>Same as the object</td>
+<td>Drawn with the object's group</td>
 </tr>
 <tr>
-<td>Hit Flash, Sprite Highlight</td>
-<td>the sprite's</td>
-<td>the sprite's</td>
-<td>drawn by the camera that draws the sprite</td>
+<td>Hit Flash and Sprite Highlight</td>
+<td>The sprite's</td>
+<td>The sprite's</td>
+<td>Drawn by the camera that draws the sprite</td>
 </tr>
 <tr>
-<td>Damage Number, Ping, Interaction Prompt, Target Marker, Crosshair, Status Effect, Cooldown, Boss Bar, Screen Health Bar, Off-Screen Indicator, Directional Threat, Notifications</td>
-<td>screen canvas</td>
-<td>not used</td>
-<td>over every camera</td>
+<td>Float Text, Ping, Interaction Prompt, Target Marker, Crosshair, Status Effect, Cooldown, Boss Bar, Screen Health Bar, Off-Screen Indicator, Directional Threat and Notifications</td>
+<td>Screen canvas</td>
+<td>Not used</td>
+<td>Over the cameras</td>
 </tr>
 <tr>
-<td>Screen Effect, Critical Warning</td>
-<td>none</td>
-<td>none</td>
-<td>covers the camera that has Screen Effect View and the cameras under it</td>
+<td>Screen Effect and Critical Warning</td>
+<td>None</td>
+<td>None</td>
+<td>Covers the camera with Screen Effect View and cameras below it</td>
 </tr>
 </tbody>
 </table>
-<p>A canvas that covers the screen is ordered by its sorting order: indicators 50 to 90, below Core windows (CutIn 100 and
-up); notifications 450. A project without the <code>Front</code> or <code>HUD</code> layer draws world bars on <code>Default</code>.</p>
-<p>A camera stack needs <strong>Screen Effect View</strong> on the highest camera the effect should cover. On the base camera it only
-covers the farthest layer.</p>
-<h2 id="action-flow">Action Flow</h2>
-<p>With the Action Flow package installed, Flow Sequence gets actions that show a notification, show a number, send
-feedback to an object, play a screen effect and show a warning. Each one holds its place in the queue for the time
-you set. In the showcase scene, <strong>ActionRunner Queue</strong> shows which action is running and which are waiting.</p>
+<p>Screen canvases use sorting order: indicators use 50 to 90, while notifications use 450. Without the <code>Front</code> or <code>HUD</code> layer, world bars draw on <code>Default</code>. In a camera stack, place Screen Effect View on the highest camera the effect should cover. On the base camera it covers only the farthest layer.</p>
+<p>Sprites and tilemaps in front of an object cover its Hit Flash and Highlight. Meshes do not count. Over SideScape
+water both effects stay visible on the parts of a sprite that are under it, on purpose: the player has to see them.
+In a camera stack each camera draws the effects of the sprites it renders.</p>
+<h2 id="pausing-and-time">Pausing and time</h2>
+<p><code>PlayClock.Pause()</code> and <code>PlayClock.Resume()</code> pause and resume the package clock without changing Unity's time scale. <code>PlayClock.IsPaused</code> also reflects the shared GameClock pause state. While paused, <code>PlayClock.DeltaTime</code> and <code>PlayClock.UnscaledDeltaTime</code> are zero. <code>PlayClock.PausedChanged</code> reports pause changes. <code>PlayClock.Time</code> and <code>PlayClock.TimeAsDouble</code> expose game time; <code>PlayClock.PhaseClock</code> supplies a clock for timed phases. Set <code>PlayClock.IsDebug</code> to enable its pause and resume logs.</p>
+<h2 id="action-flow-actions">Action Flow actions</h2>
+<p>With Action Flow installed, IndicatorScape provides <strong>Show Notice</strong>, <strong>Ping Action</strong>, <strong>Show Number</strong>, <strong>Fire Feedback</strong>, <strong>Play Screen Effect</strong>, <strong>Stop Screen Effect</strong>, <strong>Show Warning</strong>, <strong>Hide Warning</strong>, <strong>Show Threat</strong>, and <strong>Set Target</strong>. Their <strong>Seconds</strong> setting controls how long each action holds its place in the queue. The showcase includes <strong>ActionRunner Queue</strong> to show the running and waiting actions.</p>
 <h2 id="your-own-materials">Your own materials</h2>
 <table>
 <thead>
 <tr>
 <th>Where</th>
 <th>Slot</th>
-<th>What the material needs</th>
+<th>Requirement</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Screen Effect</td>
-<td>Style &gt; Material</td>
-<td>a full screen shader that multiplies its alpha by <code>_Strength</code>; start from a copy of the Screen Overlay shader</td>
+<td>Style &gt; Look &gt; Material</td>
+<td>A full-screen shader must multiply its output alpha by <code>_Strength</code> for fading.</td>
 </tr>
 <tr>
 <td>Trajectory Preview</td>
 <td>Line Material</td>
-<td>reads vertex colour, or the line does not fade</td>
+<td>The shader must read vertex colour for line colour and fading. Set the material before Play Mode; it is read once.</td>
 </tr>
 <tr>
 <td>Float Text</td>
 <td>Types &gt; Material Preset</td>
-<td>a TextMeshPro preset of the same font</td>
+<td>Use a TextMeshPro material preset made from the same font asset.</td>
+</tr>
+<tr>
+<td>Hit Flash and Sprite Highlight</td>
+<td>The sprite's own material</td>
+<td>The first material needs a suitable rendering pass and alpha that matches the sprite shape.</td>
 </tr>
 </tbody>
 </table>
-<p>The full list of shader values is in <code>CustomMaterials.md</code> inside the package.</p>
+<p>For Screen Effect materials, the package supplies <code>_Strength</code>, <code>_Center</code>, <code>_Direction</code>, <code>_Aspect</code>, <code>_PlayTime</code>, <code>_Color</code>, <code>_EmissionIntensity</code>, <code>_Seed</code>, <code>_TimeOffset</code>, <code>_EffectKind</code>, <code>_EffectShape</code>, <code>_EffectLine</code>, and <code>_EffectMotion</code>. Blur kinds also receive <code>_EffectSource</code>. Stretch, Warp and Swirl use the built-in shader even when the style has a custom material.</p>
 
 </article>
 
