@@ -299,6 +299,14 @@ scene.</p>
 <td>Hide Letterbox</td>
 <td>slides the bars out</td>
 </tr>
+<tr>
+<td>Camera Frame</td>
+<td>keeps up to four objects in view</td>
+</tr>
+<tr>
+<td>Camera Unframe</td>
+<td>ends Camera Frame</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Continue When</strong> on Camera Focus decides when the next step starts: when the camera has <strong>Returned</strong>, when it has
@@ -310,6 +318,66 @@ scene.</p>
 <li>Wait Seconds: 1.5</li>
 <li>Camera Release</li>
 </ol>
+<h2 id="following">Following</h2>
+<ul>
+<li><strong>Dead Zone:</strong> a box the target moves in without moving the camera. Drag its red dots in the Scene View.</li>
+<li><strong>Look Ahead:</strong> the camera looks past the target on the side it walks to.</li>
+<li><strong>Zoom Smooth Time:</strong> how long a zoom or a change of framing takes to settle.</li>
+</ul>
+<h2 id="who-gets-the-camera">Who gets the camera</h2>
+<p>Several systems can ask for a shot at the same time, such as a cutscene, a line of dialogue and a door that shows itself.
+Every shot has a <strong>Priority</strong> to settle it:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ambient</td>
+<td>a hint the player may miss, such as a view of something far away</td>
+</tr>
+<tr>
+<td>Gameplay</td>
+<td>a door or switch that shows what it did. This is the default</td>
+</tr>
+<tr>
+<td>Dialogue</td>
+<td>looking at the speaker. Dialogue camera cues already use it</td>
+</tr>
+<tr>
+<td>Cutscene</td>
+<td>a scripted scene that nothing else should interrupt</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A higher priority has the view, whichever started first.</li>
+<li>With the same priority, the latest shot has the view.</li>
+<li>A shot that is covered waits, keeps its hold time and comes back when the one above it ends.</li>
+<li>Shake is not a shot: it is added on top of any view.</li>
+</ul>
+<p>Choose it from the list on a <strong>Camera Focus</strong> action or a <strong>Camera Focus Point</strong>. From code:</p>
+<pre><code class="lang-csharp">CameraDirector.Current.Focus(boss, priority: CameraPriority.Cutscene);
+</code></pre>
+<h2 id="keys-and-testing">Keys and testing</h2>
+<ul>
+<li><strong>Camera Player Input</strong> lets you choose the four pan keys and a <strong>Return Key</strong>. The <strong>On Key</strong> return mode brings the
+camera back only when that key is pressed.</li>
+<li>In Play Mode the Camera Director Inspector has <strong>Focus</strong>, <strong>Shake</strong>, <strong>Release</strong> and <strong>Cancel All</strong> buttons and shows
+the running shot.</li>
+<li>On a Camera Zone, pick a Blockout and press <strong>Use Blockout Outline</strong> to give the room the same shape.</li>
+</ul>
+<h2 id="recording-a-video">Recording a video</h2>
+<p>In Play Mode, press <strong>Record Game View</strong> in the Camera Director Inspector, then <strong>Stop</strong>. The MP4 is saved to the
+<code>Recordings</code> folder of the project and <strong>Show File</strong> opens it.</p>
+<ul>
+<li>It records what the Game view shows, letterbox and UI included, at the size of the Game view. Set that size first.</li>
+<li>The frame rate is 30 or 60. The game may run slower while recording, but the video plays at normal speed.</li>
+<li>There is no sound. Use Unity Recorder when you need sound or other formats.</li>
+</ul>
 <h2 id="letterbox">Letterbox</h2>
 <p>The black bars are drawn on the screen, so zooming the camera does not move them. They sit on the <strong>CutIn</strong> window layer:
 over the HUD, under dialogue boxes and windows. Show Letterbox makes the bars when the scene has none. To change their

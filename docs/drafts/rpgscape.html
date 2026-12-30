@@ -549,7 +549,9 @@ public interface ICharacterMotionState
     public void SetTarget(Transform target, float duration = 0f);
     public void SetZone(CameraZone zone);
     public CameraShot Focus(Transform point, float moveDuration = 1f, float holdDuration = 0f,
-        float returnDuration = 0.8f, float zoom = 0f, bool ignoreZone = false);
+        float returnDuration = 0.8f, float zoom = 0f, bool ignoreZone = false,
+        CameraPriority priority = CameraPriority.Gameplay);
+    public CameraShot TopShotUpTo(CameraPriority priority);
     public void Shake(float strength, float duration = 0.3f, float frequency = 25f);
     public void Frame(IReadOnlyList&lt;Transform&gt; targets, float padding = 1f, float maxSize = 0f);
     public void Unframe();
@@ -560,8 +562,11 @@ public interface ICharacterMotionState
     public void CancelShots();
 }
 
+public enum CameraPriority { Ambient, Gameplay, Dialogue, Cutscene }
+
 public sealed class CameraShot : ITimedPhase
 {
+    public CameraPriority Priority { get; }
     public void Release();   // start the return
     public Awaitable WaitArrivedAsync(CancellationToken cancel = default);
     public Awaitable WaitReturnedAsync(CancellationToken cancel = default);
