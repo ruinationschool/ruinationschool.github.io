@@ -88,6 +88,18 @@
 <h1 id="indicatorscape-manual-coming-soon">IndicatorScape manual (coming soon)</h1>
 
 <p>IndicatorScape provides feedback such as health bars, numbers, targeting and warnings for a side-scrolling 2D game. The package is not released yet.</p>
+<p>See <a href="packages.html">How the Packages Connect</a> for what this package needs and works with.</p>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<p>Your game says what happened, and IndicatorScape shows it. It does not change health or decide hits.</p>
+<pre><code class="lang-mermaid">flowchart LR
+    Game[&quot;Your game&quot;]
+    Game -- &quot;health changed&quot; --&gt; Health[&quot;Health bars, boss bar,&lt;br/&gt;stagger bar, hit flash&quot;]
+    Game -- &quot;something happened&quot; --&gt; Text[&quot;Float text,&lt;br/&gt;notifications&quot;]
+    Game -- &quot;aiming&quot; --&gt; Aim[&quot;Targeting, target marker,&lt;br/&gt;crosshair, trajectory&quot;]
+    Game -- &quot;attack coming&quot; --&gt; Warn[&quot;Skill indicator, directional threat,&lt;br/&gt;critical warning, screen effect&quot;]
+    Game -- &quot;go here, use this&quot; --&gt; Guide[&quot;Off-screen indicator, path,&lt;br/&gt;ping, interaction prompt&quot;]
+    Game -- &quot;buffs and waiting&quot; --&gt; Status[&quot;Status effects,&lt;br/&gt;cooldown&quot;]
+</code></pre>
 <h2 id="requirements">Requirements</h2>
 <p>Use Unity 6000.3 with the Universal Render Pipeline and a 2D Renderer. The package declares URP 17.3.0, Unity UI 2.0.0 and RuinationSchool Core 0.1.0 as dependencies. Import TextMesh Pro essential resources when the Setup tab reports they are missing.</p>
 <h2 id="quick-start">Quick start</h2>

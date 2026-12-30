@@ -93,6 +93,16 @@
 <h5>Important</h5>
 <p>Back up your project before setup. The Sorting Layer installer changes the draw order of the whole project, and renderer features change your Renderer Data asset.</p>
 </div>
+<p>See <a href="packages.html">How the Packages Connect</a> for what this package needs and works with.</p>
+<h2 id="how-the-parts-fit-together">How the parts fit together</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    Sprites[&quot;Your sprites&quot;] --&gt; Setup[&quot;1 Setup&lt;br/&gt;layers and materials&quot;]
+    Setup --&gt; Level[&quot;2 Level design&lt;br/&gt;2.5D Placement and blockout&quot;]
+    Level --&gt; Motion[&quot;Motion&lt;br/&gt;sway, wind, flow&quot;]
+    Level --&gt; Water[&quot;Water&lt;br/&gt;surface, reflection&quot;]
+    Level --&gt; Air[&quot;Depth and light&lt;br/&gt;fog, blur, sun rays&quot;]
+    Level --&gt; Show[&quot;UI effects and Cut In&quot;]
+</code></pre>
 <h2 id="1-setup">1 Setup</h2>
 <ol>
 <li>Choose the <strong>URP 2D Renderer Data</strong> your camera uses.</li>

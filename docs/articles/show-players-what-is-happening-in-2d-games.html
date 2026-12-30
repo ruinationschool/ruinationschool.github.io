@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How to Show Players What Is Happening in a 2D Game | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How to Show Players What Is Happening in a 2D Game | Ruination School Docs ">
+      
+      <meta name="description" content="Make health, damage, targets and warnings readable in your Unity 2D game without hiding your art.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/show-players-what-is-happening-in-2d-games.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/show-players-what-is-happening-in-2d-games.html", "headline": "How to Show Players What Is Happening in a 2D Game", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Make health, damage, targets and warnings readable in your Unity 2D game without hiding your art.", "datePublished": "2026-12-29"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-to-show-players-what-is-happening-in-a-2d-game">How to Show Players What Is Happening in a 2D Game</h1>
+
+<p><em>Your art can set the mood and still give players the information they need.</em></p>
+<p>You have painted a lovely enemy, animated an attack and built a room around them. In play, a friend gets hit and asks, “What happened?” The answer is not necessarily more effects. It is a clearer connection between an event, the place it happened and the player's next decision.</p>
+<p>Start with one encounter. Watch someone play without explaining it. Can they find the enemy, notice an attack, tell whether their own hit landed and understand when they are in danger? Add a cue only where an answer is unclear. You can make these choices with your own sprites and Unity UI; a programmer can help connect the visuals to game events.</p>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>A useful place to start</th>
+<th>What the player learns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enemy health</td>
+<td>A small bar near that enemy</td>
+<td>Which opponent is close to defeat</td>
+</tr>
+<tr>
+<td>Damage</td>
+<td>A brief number near the impact</td>
+<td>How much that hit did</td>
+</tr>
+<tr>
+<td>Target or interaction</td>
+<td>An outline or prompt near the object</td>
+<td>What can be selected or used</td>
+</tr>
+<tr>
+<td>Incoming danger</td>
+<td>A shape in the world or a screen-edge cue</td>
+<td>Where to move or look</td>
+</tr>
+<tr>
+<td>Player health</td>
+<td>A consistent screen position</td>
+<td>How much danger the player is in</td>
+</tr>
+</tbody>
+</table>
+<h2 id="should-a-health-bar-live-in-the-world-or-on-the-screen">Should a health bar live in the world or on the screen?</h2>
+<p>Put information near an object when the player needs to connect it to that object. A health bar over an enemy works because the player can see whose health is changing without looking across the screen. Place it above the silhouette, leave a small gap, and test it against both light and dark backgrounds. A dark backing and a distinct fill are often easier to read than a thin line alone.</p>
+<p>Keep information about the player, the current objective or a major boss in a stable screen position when it needs to remain visible as the camera moves. A boss bar can be large enough to read without covering the fight. Leave room around screen edges for important action and warnings.</p>
+<p><strong>What to do:</strong> In Unity, try a world-space Canvas for a bar attached to an enemy and a screen-space Canvas for persistent information. Move the camera and resize the Game view. Check whether each bar stays connected to the right character and remains readable at the size people will actually play. A bar that appears only after damage or while an enemy is relevant can reduce clutter.</p>
+<h2 id="how-do-i-make-damage-numbers-useful">How do I make damage numbers useful?</h2>
+<p>Damage numbers answer “how much?” A hit flash or reaction answers “did that connect?” They can work together: briefly change the enemy's appearance on impact, then show a number close enough to associate with it. Give healing a different word, symbol or colour so it cannot be mistaken for damage.</p>
+<p>Keep the number visible long enough to read, then let it disappear. If several hits land in a small area, offset successive numbers or combine repeated small hits into one total. Save the largest type and strongest motion for unusually important hits. Test over busy backgrounds and make the text shape readable without relying on colour alone.</p>
+<h2 id="how-can-a-player-tell-what-they-can-target-or-interact-with">How can a player tell what they can target or interact with?</h2>
+<p>An outline around a sprite can separate a selected target from similar objects. Use it consistently: for example, one treatment for the current target and another for something in reach. Check the outline against the character's existing silhouette and background; a thin pale edge can vanish against snow, while a thick one may hide delicate art.</p>
+<p>An interaction prompt should appear close to the relevant object and say what will happen, such as “Open” or “Talk.” Show the correct input for the controls your game uses. Hide the prompt when the action is no longer available, and choose one prompt when several objects are close together. Otherwise the player has to guess which door will open.</p>
+<p><strong>What to do:</strong> Place two interactable objects next to each other in a test room. Walk between them and check that the highlighted object, prompt and resulting action always agree. Do the same with overlapping enemies. A cue is only helpful if it points to the thing that will actually receive the action.</p>
+<h2 id="how-do-i-show-an-off-screen-target-or-an-incoming-attack">How do I show an off-screen target or an incoming attack?</h2>
+<p>An off-screen arrow can point toward an objective or important threat when it leaves the camera view. Keep it inside the visible screen edge and make its direction unambiguous. When the target returns to view, remove or change the arrow so the player is not given two competing directions. If several targets are nearby, prioritise the current objective or the most urgent threat instead of filling every edge with arrows.</p>
+<p>For an attack, show the danger before it lands. A ground shape can communicate the area to leave; an edge cue can suggest the direction of a threat outside the view. Give players enough time to see and respond, and make the displayed danger area match the area that can actually hit them. Test the cue beneath characters, particles and bright scenery, not only in an empty scene.</p>
+<p>Use shape, position and timing as well as colour. A red circle may look dramatic, but a player also needs to know when it becomes dangerous and where its boundary lies. A simple fill or change in shape can communicate that countdown.</p>
+<h2 id="what-if-everything-appears-at-once">What if everything appears at once?</h2>
+<p>Decide which information wins. Immediate danger and the player's condition usually deserve more attention than a routine pickup. Give each kind of cue a consistent size, location and visual rhythm. Reserve the brightest contrast and longest duration for moments that really need a response.</p>
+<p>Try a crowded encounter with the maximum number of enemies you expect. Temporarily remove damage numbers, then add them back and see whether they improve decisions. Suppress repeated minor messages, combine similar events, and let low-priority cues finish quickly. If an important warning overlaps a bar or prompt, move or simplify one of them.</p>
+<h2 id="how-do-i-keep-indicators-affordable">How do I keep indicators affordable?</h2>
+<p>Start with a small number of visible cues and measure a crowded scene using Unity's Profiler. Compare the same encounter with and without the indicators to find their actual cost. Reuse frequently appearing elements such as damage numbers instead of repeatedly creating and discarding them, and avoid updating information that has not changed.</p>
+<p>Keep text and effects modest, hide indicators that are not relevant, and check whether many overlapping transparent elements make the scene expensive to draw. Change one thing at a time and measure again. A quiet, readable cue can be both more useful and less expensive than a large animated one.</p>
+<h2 id="how-indicatorscape-does-it">How IndicatorScape does it</h2>
+<p>IndicatorScape is coming soon. As an artist, you can open its showcase scene and try its modules before adding any to your own scenes. Its window follows the work from Setup through Create and Style to Check: select an object and use an Add button, then use Check to see what the open scene is missing. You can bring in your own icons, sprites, fonts and colours through style assets and module settings, and several styles have presets to start from.</p>
+<p>The modules cover cues such as health bars, floating numbers, hit flashes, sprite outlines, interaction prompts and off-screen arrows. A little scripting, or a programmer, connects game values and events to the visuals: for example, a health bar needs the enemy's current and maximum health. See the <a href="../manual/indicatorscape.html">IndicatorScape manual</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

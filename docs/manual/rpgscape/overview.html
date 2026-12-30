@@ -90,6 +90,24 @@
 <p>RPGScape is a set of game systems for RPG-style games. It is still in development and not released, so names and
 steps in this manual can change.</p>
 <p>Requires Unity 6 (6000.3).</p>
+<p>See <a href="../packages.html">How the Packages Connect</a> for what this package needs and works with.</p>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    Data[&quot;Game Database&lt;br/&gt;characters, items, skills, stats&quot;]
+    Tags[&quot;Game Tags&quot;] --&gt; Data
+    Data --&gt; Bag[&quot;Inventory and equipment&quot;]
+    Data --&gt; Fight[&quot;Combat, status, bosses&quot;]
+    Bag -- &quot;gear changes stats&quot; --&gt; Fight
+    Stage[&quot;Stages&quot;] -- &quot;sets the scene&quot; --&gt; Talk[&quot;Dialogue and quests&quot;]
+    Stage --&gt; Fight
+    Fight -- &quot;enemies beaten&quot; --&gt; Talk
+    Talk -- &quot;rewards&quot; --&gt; Bag
+    Camera[&quot;RPG Camera&quot;] -- &quot;shots and shake&quot; --&gt; Stage
+    Audio[&quot;Audio&quot;] --&gt; Stage
+    Bag --&gt; Save[&quot;Save&quot;]
+    Talk --&gt; Save
+    Stage --&gt; Save
+</code></pre>
 <h2 id="sections">Sections</h2>
 <table>
 <thead>
@@ -138,78 +156,7 @@ steps in this manual can change.</p>
 </tbody>
 </table>
 <h2 id="start-quickly">Start quickly</h2>
-<p>Open <strong>Tools &gt; RuinationSchool &gt; RPGScape</strong> and stay on the Setup tab.</p>
-<table>
-<thead>
-<tr>
-<th>Button</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Create Game Database</td>
-<td>an empty database in the folder the game loads from</td>
-</tr>
-<tr>
-<td>Add Camera To The Scene</td>
-<td>the Camera Director on the main camera; the selected object becomes its target</td>
-</tr>
-<tr>
-<td>Add A Camera Zone</td>
-<td>a room the camera stays inside</td>
-</tr>
-<tr>
-<td>Set Up Selected Object As A Character</td>
-<td>stats, a bag and both of their save links</td>
-</tr>
-<tr>
-<td>Create Save Slot Screen</td>
-<td>a screen with save and load buttons, saved as a prefab</td>
-</tr>
-<tr>
-<td>Create Sample Scene</td>
-<td>a small playable scene that uses the systems together</td>
-</tr>
-</tbody>
-</table>
-<h2 id="the-sample-scene">The sample scene</h2>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>W A S D</td>
-<td>walk</td>
-</tr>
-<tr>
-<td>I</td>
-<td>get a potion</td>
-</tr>
-<tr>
-<td>U</td>
-<td>use a potion</td>
-</tr>
-<tr>
-<td>E</td>
-<td>put the sword on or take it off</td>
-</tr>
-<tr>
-<td>K</td>
-<td>get hurt and shake the camera</td>
-</tr>
-<tr>
-<td>F</td>
-<td>look at the door</td>
-</tr>
-</tbody>
-</table>
-<p>The window has four more tabs: Database, CSV, Stats and Check. A switch in its bottom left corner shows or hides the
-outlines RPGScape draws in the Scene View.</p>
+<p>See <a href="getting-started.html">Getting Started</a>.</p>
 
 </article>
 

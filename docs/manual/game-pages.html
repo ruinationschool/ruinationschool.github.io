@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Game Pages (coming soon) | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Game Pages (coming soon) | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="game-pages-coming-soon">Game Pages (coming soon)</h1>
+
+<p>Ready made menus and screens that you edit into your own: main menu, settings, HUD, inventory, co-op lobby, character
+creation, chapter select and more. Game Pages are part of Core and are not released yet, so names and steps here can
+still change.</p>
+<p>Requires Unity 6 (6000.3). The number keys, Esc and page shortcuts need the Input System package.</p>
+<h2 id="make-your-first-menu">Make your first menu</h2>
+<ol>
+<li>Open the scene the menu belongs in.</li>
+<li>Open <strong>Tools &gt; RuinationSchool &gt; Core</strong> and pick the <strong>Game Pages</strong> tab.</li>
+<li>Under <strong>Add a Ready Made Page</strong>, add <strong>Main Menu</strong>, then <strong>Settings</strong>.</li>
+<li>Press Play. The main menu opens, and its <strong>Settings</strong> button opens the settings page.</li>
+</ol>
+<p>In the Hierarchy the pages go under <strong>UI</strong>, one child for each group, with the Event System and Window Input under
+<strong>Systems</strong>. For pages already loose in a scene, open <strong>Draw Order and Checks</strong> and press <strong>Group Pages in Hierarchy</strong>.</p>
+<p>A placed page is named with what it is, such as <code>Settings (Page)</code> or <code>Error (Popup)</code>. You can rename it.</p>
+<table>
+<thead>
+<tr>
+<th>In the name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>A whole screen; a pause menu is one too, framed over the game</td>
+</tr>
+<tr>
+<td>Popup</td>
+<td>A short question or message; nothing under it can be clicked</td>
+</tr>
+<tr>
+<td>Float</td>
+<td>A window that stays open while you keep playing or use other windows</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>Always on screen over the game</td>
+</tr>
+</tbody>
+</table>
+<p>Each page is saved as a prefab in <code>Assets/GameUI</code> (<strong>Change</strong> picks another folder) and placed in the scene. Buttons
+find their target by the page's id, so a page you have not added yet cannot be opened: add it too.</p>
+<h2 id="make-it-yours">Make it yours</h2>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other colours, pictures, fonts or layout</td>
+<td><strong>Edit</strong> on the page under <strong>Your Pages</strong>, and change the prefab as any uGUI object</td>
+</tr>
+<tr>
+<td>A button that opens another page</td>
+<td>Add a Button with <strong>Menu Button</strong>, choose Open Page, type the target page's id</td>
+</tr>
+<tr>
+<td>A button your code handles</td>
+<td>On <strong>Menu Button</strong> choose Raise and give it a word; listen to <code>MenuButton.Raised</code></td>
+</tr>
+<tr>
+<td>A page of your own</td>
+<td><strong>Add Your Own Page</strong>: name it and choose Full screen, Popup or On the HUD</td>
+</tr>
+<tr>
+<td>A second shop, lobby and so on</td>
+<td><strong>Copy</strong> on the page; the copy has its own id</td>
+</tr>
+<tr>
+<td>Your own yes or no box</td>
+<td>Add the <strong>Confirm</strong> page; <code>UI.Confirm</code> then uses it</td>
+</tr>
+</tbody>
+</table>
+<p>Full screen pages cover the game. <strong>Main Menu</strong> has a scene behind it and its buttons on the left: replace the
+shapes under <strong>Background</strong> with your own picture. Popups are for a short question or message, and the Pause Menu frames itself over
+the dimmed game.</p>
+<p>A page's id is its name in lower case without spaces: &quot;Pause Menu&quot; is <code>pausemenu</code>. <strong>Draw Order and Checks</strong> lists ids
+typed wrong.</p>
+<h2 id="show-your-games-data">Show your game's data</h2>
+<table>
+<thead>
+<tr>
+<th>From your code</th>
+<th>Component on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PageValue.Set(&quot;hp&quot;, &quot;50&quot;, 0.5f)</code></td>
+<td>Page Value: a label or a bar</td>
+</tr>
+<tr>
+<td><code>pageList.SetEntries(entries)</code></td>
+<td>Page List: title, detail, picture, count, locked</td>
+</tr>
+<tr>
+<td><code>pageList.Picked += entry =&gt; ...</code></td>
+<td>Page List: what the player chose</td>
+</tr>
+<tr>
+<td><code>PageInput.Get(&quot;room-code&quot;)</code></td>
+<td>Page Input: a text field</td>
+</tr>
+</tbody>
+</table>
+<p>With RPGScape installed, pages such as Inventory, Quest Log, Skill Tree and Save Slots read the game by themselves.
+Put the system they read from in the scene.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Reads from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventory, Equipment, Storage, Hotbar</td>
+<td>Inventory</td>
+</tr>
+<tr>
+<td>Quest Log, Chapter Quests</td>
+<td>Quest Journal</td>
+</tr>
+<tr>
+<td>Achievement</td>
+<td>Registered achievements</td>
+</tr>
+<tr>
+<td>Daily Reward</td>
+<td>Daily Reward</td>
+</tr>
+<tr>
+<td>Skill Tree</td>
+<td>The Skill Tree asset set on the page</td>
+</tr>
+<tr>
+<td>Level Select, Campaign Path</td>
+<td>The Stage Catalog set on the page</td>
+</tr>
+<tr>
+<td>Save Slots</td>
+<td>Game Save</td>
+</tr>
+<tr>
+<td>Stats</td>
+<td>Game Actor</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>Game Database and the bag</td>
+</tr>
+<tr>
+<td>Class Select</td>
+<td>Game Database characters that have a class</td>
+</tr>
+<tr>
+<td>Farm Calendar, Farm Seeds</td>
+<td>World Clock, the bag</td>
+</tr>
+</tbody>
+</table>
+<h2 id="page-transitions">Page transitions</h2>
+<p>Set <strong>Transition of all</strong> under <strong>Your Pages</strong>, choose per page in the list, or use <strong>Animation Style</strong> on the page's
+Window component.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fade</td>
+<td>Soft fade in and out</td>
+</tr>
+<tr>
+<td>Dissolve</td>
+<td>A noise pattern eats the page in and out</td>
+</tr>
+<tr>
+<td>Slide Left, Right, Up, Down</td>
+<td>The panel comes from that side and leaves to it</td>
+</tr>
+<tr>
+<td>Bounce Left, Right, Up, Down</td>
+<td>The same, going a little past and settling</td>
+</tr>
+<tr>
+<td>From Button</td>
+<td>Grows out of the button that was clicked; opened by a key it grows where it stands</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In Duration</strong> and <strong>Out Duration</strong> under Transition set the times. With <strong>Reduce Motion</strong> on in the settings, every
+page only fades. HUD pages are always on screen and have no transition.</p>
+<h2 id="drop-downs">Drop downs</h2>
+<p>Add one with <strong>GameObject &gt; RuinationSchool &gt; UI &gt; Icon Dropdown</strong> (Below, Center Popup or Multi Select).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choices</td>
+<td>The entries, each with an optional picture</td>
+</tr>
+<tr>
+<td>Open As</td>
+<td>The list opens under the button, or in the middle of the screen</td>
+</tr>
+<tr>
+<td>Rows Shown</td>
+<td>A longer list scrolls</td>
+</tr>
+<tr>
+<td>Multiple</td>
+<td>Several entries can be ticked. The button shows up to two names, then a count</td>
+</tr>
+</tbody>
+</table>
+<p>Your code reads <code>Value</code> and <code>Changed</code>, or with Multiple <code>Selected</code> and <code>SelectionChanged</code>. To show a saved choice use
+<code>SetValueWithoutNotify</code> or <code>SetSelectionWithoutNotify</code>.</p>
+<h2 id="pictures-that-zoom-on-hover">Pictures that zoom on hover</h2>
+<p>Add <strong>Hover Zoom</strong> to a card or button with a picture inside, and a <strong>Rect Mask 2D</strong> on the same object so the picture
+stays in its frame. Set <strong>Picture</strong> and <strong>Zoom</strong>. It also works when the object is selected with a keyboard or gamepad,
+and does nothing while Reduce Motion is on. The <strong>Gallery</strong> page is an example.</p>
+<h2 id="tooltips">Tooltips</h2>
+<p>A box with a name and a short text that appears when the pointer rests on something. It is drawn above every window and
+never blocks a click.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventory, Equipment, Storage, Hotbar</td>
+<td>Nothing: the item's name and description are shown</td>
+</tr>
+<tr>
+<td>Page lists</td>
+<td>Nothing: an entry with a detail shows it. Untick <strong>Tooltips</strong> on Page List to turn it off</td>
+</tr>
+<tr>
+<td>Any button or picture</td>
+<td>Add <strong>Tooltip Target</strong> and fill Title, Text and Icon</td>
+</tr>
+<tr>
+<td>An object in the scene</td>
+<td>Add <strong>Tooltip Target</strong> and a Collider2D</td>
+</tr>
+</tbody>
+</table>
+<p>From code: <code>TooltipTarget.On(thing, &quot;Potion&quot;, &quot;Restores health.&quot;)</code>, or <code>target.Set(...)</code> to change it.
+<code>Tooltip.Delay</code> sets how long the pointer rests first. With a keyboard or gamepad it shows beside the selected object.</p>
+<h2 id="card-lists">Card lists</h2>
+<p>Lists and grids of items are Card Lists.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge Softness</td>
+<td>Cards fade out where more of the list is hidden. 0 cuts them off sharply</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>Nothing scrolls or slides, for an item bar at the bottom of the screen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-pages">The pages</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Flow</td>
+<td>Main Menu, Pause Menu, Settings, Graphics, Accessibility, Loading, Confirm, Error, Game Over, Stage Clear, Results</td>
+</tr>
+<tr>
+<td>Character</td>
+<td>Create Character, Class Select, Hero Select, Customize Character</td>
+</tr>
+<tr>
+<td>Chapters and Campaign</td>
+<td>Chapter Select, Chapter Quests, Chapter Complete, Campaign Path, Stage Hub, Stage Briefing</td>
+</tr>
+<tr>
+<td>HUD and Items</td>
+<td>HUD, Hotbar, Inventory, Equipment, Storage, Shop, Reward, Craft</td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>Quest Log, Achievement, Daily Reward, Skill Tree, Level Select, Stats, Collection, Save Slots</td>
+</tr>
+<tr>
+<td>Story, Help and Options</td>
+<td>Splash, Title, Gallery, Credits, Difficulty, Dialogue, Toast, Tutorial, Map, Controls, Language</td>
+</tr>
+<tr>
+<td>Co-op Multiplayer</td>
+<td>Multiplayer, Create Room, Room List, Join With Code, Room Password, Lobby, Character Pick, Waiting For Host, Join Request, Invite, Friends, Finding Match, Match Found, Ready Check, Connecting, Waiting For Players, Reconnecting, Disconnected, Join Failed, Request Declined, Host Left, Kicked, Player Left, Player Options, Chat, Vote, Team HUD, Downed, Team Results</td>
+</tr>
+<tr>
+<td>By Genre</td>
+<td>Farm Calendar, Farm Seeds, Tower Build, Upgrade Pick, Run Summary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="character-creation">Character creation</h3>
+<p><strong>Create Character</strong> leads to <strong>Class Select</strong> (characters tied to a class or job), <strong>Hero Select</strong> (characters that
+differ only in looks) and <strong>Customize Character</strong> (name, hair style, hair colour, outfit). The preview is made of plain
+shapes: give each choice your own sprite on <strong>Character Look</strong>. Read what the player chose with
+<code>CharacterChoice.Get(&quot;class&quot;)</code>, <code>&quot;character&quot;</code>, <code>&quot;name&quot;</code>, <code>&quot;hair&quot;</code>, <code>&quot;hair-color&quot;</code> and <code>&quot;outfit&quot;</code>.</p>
+<h3 id="chapters-or-campaign">Chapters or campaign</h3>
+<table>
+<thead>
+<tr>
+<th>Your game</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quest chapters: a chapter is finished by quests on several maps</td>
+<td>Chapter Select, Chapter Quests, Chapter Complete</td>
+</tr>
+<tr>
+<td>Campaign: stages in order, with a hub to prepare in</td>
+<td>Campaign Path, Stage Hub, Stage Briefing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Map</strong> works with both.</p>
+<h2 id="what-your-game-still-has-to-do">What your game still has to do</h2>
+<ul>
+<li><strong>Co-op:</strong> the pages have no network. Your networking decides who may host or join and what the lists show.</li>
+<li><strong>Shop, Craft, Tower Build, Upgrade Pick:</strong> they show sample entries and tell you what was picked. The rules are yours.</li>
+<li><strong>Chapter Select:</strong> quests are not grouped into chapters, so your game fills the chapter list.</li>
+<li><strong>Settings:</strong> volumes, screen and effect choices are saved and applied; language and difficulty are only saved.</li>
+<li><strong>Controls:</strong> shows the keys and does not rebind them.</li>
+</ul>
+<h2 id="if-something-does-not-work">If something does not work</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A button does nothing</td>
+<td>The target page is in the scene, and its id is typed right</td>
+</tr>
+<tr>
+<td>Keys do nothing</td>
+<td>The Input System package is installed and a Window Input is in the scene</td>
+</tr>
+<tr>
+<td>Buttons cannot be clicked</td>
+<td>The scene has one Event System</td>
+</tr>
+<tr>
+<td>A list is empty</td>
+<td>The system the page reads from is in the scene and has data</td>
+</tr>
+<tr>
+<td>A page I changed looks old</td>
+<td>Edit the prefab, not only the copy in the scene</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

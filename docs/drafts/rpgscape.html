@@ -194,26 +194,48 @@ public interface IUnlockCost { }
 public interface IUnlockStore { }
 </code></pre>
 <h3 id="achievements-and-skill-trees">Achievements and Skill Trees</h3>
-<p>Design direction: optional achievements and list or tree views of skill progression. Integration and persistence contracts remain open.</p>
-<pre><code class="lang-csharp">// Design sketch; no callable API yet.
-// Define an achievement and its conditions.
-// Observe confirmed game events.
-// Track completion and optional rewards.
-// View a character's skills as a list or tree.
-// Check prerequisites and claim costs.
-// Read progression from the unlock system.
-// Save and module integration is pending.
+<p>Achievements count events for each player. Skill trees show Unlock definitions as nodes; prices and prerequisites stay in Unlock.</p>
+<pre><code class="lang-csharp">public static class Achievements
+{
+    public static bool Register(AchievementData data);
+    public static void Load(IAchievementStore store);
+    public static bool Report(string id, int amount = 1);   // true when it finishes now
+    public static int Count(string id);
+    public static bool IsDone(string id);
+    public static event Action&lt;int, AchievementData&gt; Completed;   // player, achievement
+    public static event Action Changed;
+}
+
+public sealed class SkillTreeData : ScriptableObject
+{
+    public void Register();
+    public SkillTreeNode Find(string id);
+    public SkillNodeState State(SkillTreeNode node);   // Locked, CannotPay, CanBuy, Unlocked
+    public bool TryBuy(SkillTreeNode node);
+}
 </code></pre>
 <h3 id="random-and-rewards">Random and Rewards</h3>
-<p>Design direction: a shared random service may support rewards, gacha, enemy drops, and shops. Selection and granting are separate operations.</p>
-<pre><code class="lang-csharp">// Design sketch; no callable API yet.
-// Read entries from the game database.
-// Validate selection rules and weights.
-// Select results using a random context.
-// Validate eligibility and costs.
-// Commit rewards through the owning system.
-// Report success or rejection.
-// Retry and persistence rules remain open.
+<p>Daily rewards are in code: a table of days, claimed once per day. A shared random service for gacha, drops and shops is still a design direction.</p>
+<pre><code class="lang-csharp">public sealed class DailyRewardTable : ScriptableObject
+{
+    public List&lt;DailyRewardDay&gt; days;
+}
+
+public sealed class DailyReward : MonoBehaviour
+{
+    public DailyRewardTable Table { get; set; }
+    public ITrustedTime Time { get; set; }      // device clock unless you set your own
+    public DailyClaimStatus Check(out DailyRewardDay day);
+    public DailyClaimStatus Claim();
+    public event Action&lt;DailyRewardDay&gt; Claimed;
+}
+
+public interface IDailyReward
+{
+    bool TryGive(GameObject receiver);
+}
+
+// Random selection, gacha and drops: no callable API yet.
 </code></pre>
 <h2 id="combat-systems">Combat systems</h2>
 <h3 id="combat">Combat</h3>
@@ -311,32 +333,25 @@ public readonly struct AttackArea
 }
 </code></pre>
 <h3 id="gameplay-status">Gameplay Status</h3>
-<p>Proposed timed statuses on an actor, which can restrict single actions or change stats. Stacking and save rules remain open.</p>
-<pre><code class="lang-csharp">public sealed class ActorStatuses : MonoBehaviour
+<p>Timed statuses on an actor, with stacking and save.</p>
+<pre><code class="lang-csharp">public enum StatusStacking { ProjectDefault, Refresh, AddStack, PerSource, Custom }
+public enum StatusRemoveReason { Expired, Removed, ActorGone }
+
+public sealed class ActorStatuses : MonoBehaviour
 {
     public IReadOnlyList&lt;StatusInstance&gt; Active { get; }
-    public bool Has(StatusRef status);
-    public bool TryApply(StatusRef status, GameActor source, out StatusInstance instance);
+    public bool Has(StatusEntry status);
+    public bool TryApply(StatusEntry status, GameActor source, out StatusInstance instance);
     public bool Remove(ulong instanceId);
-    public int RemoveAll(StatusRef status);
+    public int RemoveAll(StatusEntry status);
+    public void ClearForStageExit();
+    public StatusSnapshot Capture();
+    public void Restore(StatusSnapshot snapshot);
     public event Action&lt;StatusInstance&gt; Added;
     public event Action&lt;StatusInstance&gt; Updated;
-    public event Action&lt;StatusInstance, StatusRemoveReason&gt; Removed;
     public event Action&lt;StatusInstance&gt; Ticked;
-    public event Action Restored;
+    public event Action&lt;StatusInstance, StatusRemoveReason&gt; Removed;
 }
-
-public sealed class StatusInstance
-{
-    public ulong InstanceId { get; }
-    public StatusRef Status { get; }
-    public GameActor Source { get; }
-    public int Stacks { get; }
-    public float Remaining { get; }
-    public float Duration { get; }   // 0 = no time limit
-}
-
-public enum StatusRemoveReason { Expired, Removed, ActorGone }
 </code></pre>
 <h2 id="story-and-stages-systems">Story and Stages systems</h2>
 <h3 id="quest">Quest</h3>
@@ -452,18 +467,12 @@ public sealed class MiniGameResultCondition : FlowCondition
 }
 </code></pre>
 <h3 id="chapter-and-stage">Chapter and Stage</h3>
-<p>Design direction: play stages in order or from a hub, with completion, return and continue. A draft with no released API.</p>
-<pre><code class="lang-csharp">// Design sketch: proposed names, not built yet.
-public sealed class StageCatalog : ScriptableObject
-{
-    public IReadOnlyList&lt;ChapterAsset&gt; Chapters { get; }
-    public bool TryFind(string stageId, out StageAsset stage);
-}
-
-public static class Stages
+<p>Stages played in order or from a hub, with completion, return, continue and respawn.</p>
+<pre><code class="lang-csharp">public static class Stages
 {
     public static StageAsset Current { get; }
     public static bool CanEnter(StageAsset stage);
+    public static bool IsCompleted(StageAsset stage);
     public static Awaitable&lt;StageEnterResult&gt; EnterAsync(StageAsset stage, string spawnId = null, string returnSpawnId = null);
     public static void Complete();
     public static void Fail();
@@ -471,50 +480,119 @@ public static class Stages
     public static Awaitable&lt;StageEnterResult&gt; ExitAsync();       // back to the hub
     public static Awaitable&lt;StageEnterResult&gt; ContinueAsync();   // hub or next stage
     public static IDisposable Hold();                            // wait for a victory scene
-    public static event Action&lt;StageAsset&gt; Entered;
     public static event Action&lt;StageAsset&gt; Completed;
     public static event Action&lt;StageOutcome&gt; Returned;
 }
+
+public enum RespawnMode { KeepStage, ResetStage }
+
+public sealed class StageRespawn : MonoBehaviour     // on the player
+{
+    public StageSpawn Spawn { get; set; }            // set it from a checkpoint
+    public Awaitable&lt;bool&gt; RespawnAsync(RespawnMode how);
+}
+</code></pre>
+<h2 id="level-building-systems">Level Building systems</h2>
+<h3 id="level-props">Level Props</h3>
+<p>Ready made stage pieces: hazards, launchers, platforms, wind, crates, plates and doors.</p>
+<pre><code class="lang-csharp">public sealed class HazardArea : MonoBehaviour
+{
+    public bool IsActive { get; set; }
+    public event Action&lt;GameActor&gt; Hurt;
+}
+
+public sealed class PressurePlate : MonoBehaviour
+{
+    public bool IsPressed { get; }
+    public UnityEvent Pressed { get; }
+    public UnityEvent Released { get; }
+}
+
+public sealed class LevelDoor : MonoBehaviour
+{
+    public bool IsOpen { get; }
+    public void Open();
+    public void Close();
+    public event Action&lt;bool&gt; Changed;
+}
+
+// Also: PopUpSpikes, ProjectileLauncher, MovingPlatform, WindArea, PushCrate
+</code></pre>
+<h3 id="level-generator">Level Generator</h3>
+<p>An editor tool that builds a platformer blockout your character can finish, then lets you edit and lock parts.</p>
+<pre><code class="lang-csharp">public sealed class LevelSettings
+{
+    public GameObject character;          // jump and dash are read from it
+    public float width, height;
+    public Direction direction;
+    public float targetSeconds;
+    public Difficulty difficulty;
+    public int seed;
+    public List&lt;TraversalElement&gt; traversal;   // bridges, ladders, vines, sliders, your own
+}
+
+public static class LevelBuilder            // Editor
+{
+    public static ILevelBlocks Blocks { get; set; }
+    public static event Action&lt;GeneratedLevel&gt; Built;
+    public static GeneratedLevel Build(GeneratedLevel level, LevelSettings settings, List&lt;string&gt; errors = null);
+}
 </code></pre>
 <h2 id="character-systems">Character systems</h2>
+<h3 id="character-controller">Character Controller</h3>
+<p>A side scrolling character body: walk, jump, double jump, dash and climb, on 2D physics.</p>
+<pre><code class="lang-csharp">public sealed class CharacterMotor2D : MonoBehaviour, ICharacterMotionState, ICharacterMotionEvents
+{
+    public MotorSettings Settings { get; }
+    public CommandBuffer Commands { get; }
+    public void SetSource(ICharacterCommandSource next);
+    public AbilityAvailability GetAvailability(string abilityId);
+    public event Action&lt;CharacterAction&gt; ActionRequested;   // Interact and Attack are yours
+}
+
+public sealed class ClimbArea2D : MonoBehaviour             // ladders and walls
+</code></pre>
 <h3 id="character-input">Character Input</h3>
-<p>Proposed player, bot, and custom input commands; acceptance is decided by the controller.</p>
-<pre><code class="lang-csharp">public struct CharacterCommandState
+<p>Player, bot and your own code drive a character through the same commands. The controller decides what is accepted.</p>
+<pre><code class="lang-csharp">public enum CharacterAction { Jump, Dash, Interact, Attack }
+
+public struct CharacterCommandState
 {
     public Vector2 Move;
     public Vector2 Aim;
     public bool JumpHeld;
 }
 
-public enum CharacterAction { Jump, Dash, Interact, Attack }
-
 public interface ICharacterCommandSink
 {
     void SetState(CharacterCommandState state);
-    void Request(CharacterAction action);
+    void Request(CharacterAction action);       // one press
+}
+
+public interface ICharacterCommandSource      // input, AI or your own
+{
+    void Connect(ICharacterCommandSink sink);
+    void Disconnect();
 }
 </code></pre>
 <h3 id="character-abilities">Character Abilities</h3>
-<p>Proposed ability availability and progression gates for the controller integration.</p>
-<pre><code class="lang-csharp">public enum AbilityAvailability
+<p>Each movement can be turned off, held behind an Unlock or blocked for a while by a status.</p>
+<pre><code class="lang-csharp">public static class MotorAbilities
 {
-    Available, Unsupported, Disabled, Locked, Suspended, Unknown
+    public const string Walk = &quot;movement.walk&quot;;
+    public const string Jump = &quot;movement.jump&quot;;
+    public const string DoubleJump = &quot;movement.jump.double&quot;;
+    public const string Dash = &quot;movement.dash&quot;;
+    public const string Climb = &quot;movement.climb&quot;;
 }
 
-public interface ICharacterAbilityAccess
-{
-    AbilityAvailability GetAvailability(string abilityId);
-    event Action&lt;string, AbilityAvailability&gt; AvailabilityChanged;
-}
+public enum AbilityAvailability { Available, Disabled, Locked, Suspended, Unknown }
 
-public interface IAbilityProgressionGate
-{
-    AbilityGateState Check(string abilityId);
-    event Action&lt;string&gt; Changed;
-}
+// On CharacterMotor2D
+public AbilityAvailability GetAvailability(string abilityId);
 </code></pre>
 <h3 id="character-motion-events">Character Motion Events</h3>
-<p>Proposed motion events and snapshots for buyer-written combat and skills.</p>
+<p>Events and a snapshot of the body, for the picture, sounds and your own skills.</p>
 <pre><code class="lang-csharp">public interface ICharacterMotionEvents
 {
     event Action&lt;JumpStarted&gt; JumpStarted;
@@ -526,6 +604,79 @@ public interface IAbilityProgressionGate
 public interface ICharacterMotionState
 {
     CharacterMotionSnapshot Snapshot { get; }
+}
+
+public struct CharacterMotionSnapshot
+{
+    public GameObject Actor;
+    public bool IsGrounded, IsClimbing, IsDashing;
+    public Vector2 Velocity, Position;
+    public int JumpIndex;
+    public int Facing;                        // 1 right, -1 left
+}
+</code></pre>
+<h3 id="auto-play-bot">Auto Play Bot</h3>
+<p>A command source that plays by itself. Each mechanic is one skill, and your game adds its own.</p>
+<pre><code class="lang-csharp">public sealed class BotCommandSource : MonoBehaviour, ICharacterCommandSource
+{
+    public bool AutoPlay { get; set; }
+    public Transform Goal { get; set; }
+    public BotSkill Current { get; }
+    public event Action Stuck;
+    public void Refresh();                    // after adding a skill in play
+}
+
+public abstract class BotSkill : MonoBehaviour
+{
+    public abstract int Priority { get; }     // higher is asked first
+    public abstract bool Control(BotContext bot);
+}
+
+public sealed class BotRoute : MonoBehaviour   // starts when the bot walks into its box
+{
+    public int Tries { get; }
+}
+
+public abstract class BotStep : MonoBehaviour  // children of a route, run in order
+{
+    public float Timeout { get; }
+    public virtual void Begin(BotContext bot);
+    public abstract bool Run(BotContext bot);  // true when done
+}
+
+public sealed class BotContext
+{
+    public bool Grounded { get; }
+    public int Direction { get; }             // 1 right, -1 left
+    public void Move(float x, float y = 0f);
+    public bool MoveTo(float x, float tolerance = 0.15f);
+    public void Jump();
+    public void JumpNow();                   // also in the air or on a vine
+    public void Attack();
+    public void Interact();
+}
+</code></pre>
+<h2 id="monsters-systems">Monsters systems</h2>
+<h3 id="monster-ai">Monster AI</h3>
+<p>Monsters that patrol, chase, attack and flee, driving the same controller as the player.</p>
+<pre><code class="lang-csharp">public sealed class BrainAsset : ScriptableObject
+{
+    public BrainSettings settings;    // sight, lose range, attack range, flee, arrive
+}
+
+public sealed class AIAgent : MonoBehaviour
+{
+    public int team;
+    public BrainAsset brain;          // empty: seen by others but not moved
+    public float patrolDistance;
+    public float Health { get; set; } // 0 to 1, write it from your health system
+    public AIState State { get; }     // Idle, MoveToGoal, Chase, Attack, Flee
+    public AIAgent Target { get; }
+}
+
+public sealed class AIDirector : MonoBehaviour   // one in a scene
+{
+    public void Step();               // one decision for every agent, now
 }
 </code></pre>
 <h3 id="bot-perception">Bot Perception</h3>

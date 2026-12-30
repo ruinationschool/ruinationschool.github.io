@@ -256,9 +256,82 @@ in the same channel starts after all of them.</p>
 <td>Set Variable Action, Jump, Stop, Log</td>
 <td>Count, move to a label, end the flow, or write to the Console.</td>
 </tr>
+<tr>
+<td>Screen Fade Action</td>
+<td>Fades to black, runs the actions inside, fades back. From RPGScape.</td>
+</tr>
+<tr>
+<td>Respawn Action, Teleport Action</td>
+<td>Bring a character back to a spawn, or move it to another place. From RPGScape.</td>
+</tr>
 </tbody>
 </table>
 <p>RPGScape adds actions for dialogue, quests, stages, boss fights and the camera zone. IndicatorScape adds notifications, damage numbers, screen effects, warnings and pings, all with the IndicatorScape icon.</p>
+<h2 id="common-cases-in-a-side-scrolling-game">Common cases in a side scrolling game</h2>
+<p>Read each row from left to right. Braces hold the actions that go inside the one before them. Every name is an action,
+so <strong>Set Active</strong> is Set Active Action.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Actions in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Death and respawn</td>
+<td>Play Animation (death) → Play Sound → Respawn</td>
+</tr>
+<tr>
+<td>Show the stage before play</td>
+<td>Pause Stage { Show Letterbox → Camera Focus (the goal) → Wait Seconds → Camera Release → Hide Letterbox }</td>
+</tr>
+<tr>
+<td>Enter a boss room</td>
+<td>Screen Fade { Set Active (shut the door) → Set Active (show the boss) } → Camera Frame → Camera Shake → Play Music → Camera Unframe</td>
+</tr>
+<tr>
+<td>Boss defeated</td>
+<td>Camera Shake → Wait Seconds → Stop Music → Add Item → Request Auto Save → Complete Stage</td>
+</tr>
+<tr>
+<td>Time passes, or the room changes</td>
+<td>Screen Fade { Set Active (old objects off) → Set Active (new objects on) }</td>
+</tr>
+<tr>
+<td>A lever opens the way</td>
+<td>Camera Focus (the gate) → Play Animation → Play Sound → Camera Release</td>
+</tr>
+<tr>
+<td>A door to another part of the stage</td>
+<td>Play Sound → Teleport</td>
+</tr>
+<tr>
+<td>A quest or an item from a character</td>
+<td>Accept Quest → Add Item → Ping</td>
+</tr>
+<tr>
+<td>Waves of enemies</td>
+<td>Spawn Group → Wait Until (Group Gone) → Spawn Group → Wait Until (Group Gone) → Set Active (open the exit)</td>
+</tr>
+<tr>
+<td>Leave the stage</td>
+<td>Play Animation → Enter Stage</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fades:</strong> Screen Fade turns the screen black, runs what is inside, then opens it. With nothing inside, put it last
+in a flow for a short fade at the end. Teleport, Respawn, Enter Stage and Leave Stage fade by themselves, so put
+them after a Screen Fade, not inside it.</li>
+<li><strong>Respawn:</strong> the character needs a <strong>Stage Respawn</strong> component. Its <strong>Mode</strong> keeps the stage as it is or starts the
+stage again, and the action can choose either one.</li>
+<li><strong>Teleport:</strong> bind <strong>Destination</strong> to an object at the place to arrive. Turn <strong>Snap Camera</strong> off when you move
+something the camera does not follow.</li>
+<li><strong>A stage opening:</strong> the <strong>Stage Intro</strong> component pauses the stage and, by default, plays only on the first visit.</li>
+<li><strong>Where the actions come from:</strong> camera, sound, stage, quest, item and save actions come with RPGScape, and Ping
+with IndicatorScape. Spawn Group and Group Gone are in the ActionFlow sample.</li>
+</ul>
 <h2 id="a-boss-fight-with-two-endings">A boss fight with two endings</h2>
 <ol>
 <li>Put the Flow Sequence on the object that has the boss.</li>

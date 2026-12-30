@@ -90,6 +90,16 @@
 <p>Core holds the parts that more than one Ruination School package uses. It is not released yet, so names and steps
 here can still change.</p>
 <p>Requires Unity 6 (6000.3).</p>
+<p>See <a href="packages.html">How the Packages Connect</a> for what this package needs and works with.</p>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    Boot[&quot;Game starts&lt;br/&gt;(Game Boot)&quot;] --&gt; Pages[&quot;Menus and screens&lt;br/&gt;(Game Pages, Windows)&quot;]
+    Pages -- &quot;start or change level&quot; --&gt; Transition[&quot;Scene Transition&quot;]
+    Pages -- &quot;pause, slow motion&quot; --&gt; Clock[&quot;Game Clock&quot;]
+    Tags[&quot;Game Tags&lt;br/&gt;what a thing is&quot;] --&gt; Unlocks[&quot;Unlocks&lt;br/&gt;what the player has opened&quot;]
+    Unlocks -- &quot;lock and open&quot; --&gt; Pages
+    Unlocks -. &quot;your game can tell the player&quot; .-&gt; Notify[&quot;Notifications&quot;]
+</code></pre>
 <h2 id="what-is-in-core">What is in Core</h2>
 <table>
 <thead>
@@ -117,7 +127,11 @@ here can still change.</p>
 </tr>
 <tr>
 <td>Card List</td>
-<td>places cards as a grid or a list, with its own scrolling and motion</td>
+<td>places cards as a grid or a list, with its own scrolling, motion and soft edges</td>
+</tr>
+<tr>
+<td>Game Pages</td>
+<td>ready made menus and screens to edit into your own, see <a href="game-pages.html">Game Pages</a></td>
 </tr>
 <tr>
 <td>Notifications</td>
@@ -152,8 +166,8 @@ here can still change.</p>
 <td>play from the boot scene, create the boot and transition samples</td>
 </tr>
 <tr>
-<td>Windows</td>
-<td>make window prefabs, arrange layers and check window IDs</td>
+<td>Game Pages</td>
+<td>add menus and screens, choose their transitions, check draw order and window IDs</td>
 </tr>
 <tr>
 <td>Tags</td>

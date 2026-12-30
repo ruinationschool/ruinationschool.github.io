@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How to Plan the Systems of a 2D Story RPG | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How to Plan the Systems of a 2D Story RPG | Ruination School Docs ">
+      
+      <meta name="description" content="Plan stages, dialogue, quests, inventory, combat and saving for a chapter-based 2D RPG, one playable step at a time.">
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/plan-the-systems-of-a-2d-story-rpg.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/plan-the-systems-of-a-2d-story-rpg.html", "headline": "How to Plan the Systems of a 2D Story RPG", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}, "description": "Plan stages, dialogue, quests, inventory, combat and saving for a chapter-based 2D RPG, one playable step at a time.", "datePublished": "2026-12-29"}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-to-plan-the-systems-of-a-2d-story-rpg">How to Plan the Systems of a 2D Story RPG</h1>
+
+<p><em>Turn your characters and story into one small playable chapter before building the whole adventure.</em></p>
+<p>You have character portraits, a setting and a story you want someone to experience. Then you open Unity and wonder what needs to exist behind the art: dialogue, battles, items, quests, a way to move between stages and somewhere to save progress. You do not need to solve the entire game at once.</p>
+<p>Start with a short chapter that has a beginning, a goal and an ending. The player enters a stage, talks to someone, faces an obstacle, receives a result and continues or tries again. Use temporary art and a written checklist where necessary. Once that loop works, replace or extend one piece at a time. A solo artist can prepare the content and decisions; a programmer can help connect them into a playable game.</p>
+<table>
+<thead>
+<tr>
+<th>Build order</th>
+<th>Make one example work</th>
+<th>Why it comes here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Stage loop</td>
+<td>Enter, finish, fail and retry a small stage</td>
+<td>Gives the rest a place and purpose</td>
+</tr>
+<tr>
+<td>2. Game data</td>
+<td>Define one character and one item with stable IDs</td>
+<td>Gives content a consistent identity</td>
+</tr>
+<tr>
+<td>3. Interaction and dialogue</td>
+<td>Meet a character and advance a conversation</td>
+<td>Lets the story respond to the player</td>
+</tr>
+<tr>
+<td>4. Inventory and quest</td>
+<td>Receive an item and complete one goal</td>
+<td>Connects a story objective to a result</td>
+</tr>
+<tr>
+<td>5. Combat</td>
+<td>Resolve one encounter and its outcome</td>
+<td>Tests the danger and reward loop</td>
+</tr>
+<tr>
+<td>6. Save and restore</td>
+<td>Leave and return to the same meaningful progress</td>
+<td>Proves the pieces agree across sessions</td>
+</tr>
+</tbody>
+</table>
+<p>This is an order for learning, not a rule that saving can wait until the end of production. Decide what must be saved early, then test a small save as soon as there is progress worth keeping.</p>
+<h2 id="what-should-a-chapter-and-stage-actually-do">What should a chapter and stage actually do?</h2>
+<p>A chapter can group a part of your story; a stage is a playable section with its own entry and outcome. Write down what the player must do to finish the first stage, what failure means, and where the player goes after either result. Decide whether a completed stage can be replayed and whether its rewards can be earned again.</p>
+<p><strong>What to do:</strong> Make a paper flow from the chapter selection or starting scene to the stage, then to success, failure, retry and the next destination. Walk through it with one character and one objective. Include what happens if the player leaves halfway through. You can build these transitions with your own scene and UI setup in Unity; the important first step is to agree on the rules.</p>
+<p>Keep a stage's presentation separate from the decision that marks it complete. A victory animation can play after the result is decided, making it easier to change or skip later.</p>
+<h2 id="where-should-character-and-item-information-live">Where should character and item information live?</h2>
+<p>Separate the definition of a thing from the player's changing progress. An item definition describes what an item is and which icon represents it. The player's inventory records whether they have it and how many. A character definition can hold a name and portrait; the current state records things such as remaining health.</p>
+<p>In Unity, data assets can hold reusable content that you edit in the Inspector. Give each important entry a stable ID: a permanent identifier that stays the same even if you change its display name or artwork. Use different IDs for different entries and keep a record of them. A save that refers to a renamed character can then still find the intended entry, provided its ID remains unchanged.</p>
+<p><strong>What to do:</strong> Rename an item and swap its icon while keeping its ID. Check that the game still finds it. Plan how to handle removed entries in older saves.</p>
+<h2 id="how-do-dialogue-and-quests-stay-separate">How do dialogue and quests stay separate?</h2>
+<p>Dialogue presents the conversation; a quest records an objective and its progress. They can inform each other without becoming the same thing. For example, a villager asks for a herb, the quest becomes active, and a later conversation changes when the player has it. The words can be rewritten without changing what counts as finding the herb.</p>
+<p>Write a small table for each quest: how it starts, what counts as progress, what completes it, and what the player receives. Give each conversation a clear entry and exit, including the result of any choice. Decide what happens if the player talks again, leaves the room or already has the requested item.</p>
+<p><strong>What to do:</strong> Test the herb quest in different orders: pick it up first, start the quest first, and speak to the villager twice after completion. Agree on each outcome.</p>
+<h2 id="when-do-inventory-and-combat-join-the-story">When do inventory and combat join the story?</h2>
+<p>Add the smallest inventory that serves your first stage: pick up one item, show it in a list and use or hand it over. Decide whether items stack, whether a key item can be discarded and whether a quest consumes it. Keep the display separate from the record of ownership so changing an icon or menu does not change what the player owns.</p>
+<p>For combat, start with one player, one opponent and a clear win or loss. Decide what an attack can affect, how damage is communicated and what happens when health reaches zero. The story may react to the outcome, but a dialogue line should not be the only record that the enemy was defeated.</p>
+<p>Agree on who grants a dropped item and when, so a combat result and quest reward do not grant it twice. Test retries and repeated conversations.</p>
+<h2 id="what-needs-to-be-saved-and-when">What needs to be saved, and when?</h2>
+<p>List the facts the game needs to restore: current chapter or stage, completed stages, quest states, inventory, character progression and any choices that change later scenes. Decide whether health and the player's exact position persist, or whether loading returns them to a checkpoint with a defined state. Write the answer down for each kind of progress.</p>
+<p>Choose safe moments to save, such as after a reward is granted or at a stage transition. A save taken halfway through giving a reward can otherwise record completion without the item, or allow the reward twice. Test by saving, closing the session, loading and checking both the visible scene and the underlying progress. Also test a failure and retry after loading.</p>
+<h2 id="what-does-pause-mean-for-a-story-game">What does pause mean for a story game?</h2>
+<p>Decide separately what pauses during a menu, dialogue or cutscene. Perhaps enemies and combat timers stop while dialogue advances and its UI remains responsive. A pause menu might stop both gameplay and dialogue until it closes. Write down who can open each screen and how control returns when it closes.</p>
+<p>Test nested situations: open a pause menu during a conversation, close it, then finish the conversation. The world should resume only when all reasons to pause have ended. Agree on these rules with your programmer early; otherwise each system may pause or resume a different part of the game.</p>
+<h2 id="how-rpgscape-does-it">How RPGScape does it</h2>
+<p>RPGScape is in development. An artist can prepare characters, items, skills, dialogue, quests, chapters and stages as data assets, adding their own icons, portraits, backgrounds and voice clips. A database list collects content; names and descriptions can be edited in a spreadsheet through CSV, and the list can be checked for missing or duplicate IDs. This lets an artist prepare content while a programmer connects gameplay.</p>
+<p>Your programmer connects that content to the game's movement, rules and presentation. For the current technical overview, see the <a href="../drafts/rpgscape.html">RPGScape draft API</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

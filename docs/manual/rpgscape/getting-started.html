@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting Started | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting Started | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting Started</h1>
+
+<p><em>Part of RPGScape (coming soon). Names and steps can change before release.</em></p>
+<p>RPGScape needs Unity 6 (6000.3) and the RuinationSchool Core package. Walking and jumping characters also need the
+Character Controller.</p>
+<p>Open <strong>Tools → RuinationSchool → RPGScape</strong>. The list on the left goes in the order you work.</p>
+<h2 id="1-create-the-database">1 Create the database</h2>
+<p>On the <strong>Home</strong> page press <strong>Create Game Database</strong>. It is made in a <code>Resources/GameDatabase</code> folder, which the game
+loads from.</p>
+<h2 id="2-look-at-a-sample">2 Look at a sample</h2>
+<p>Under <strong>Quick Setup And Samples</strong> on the Home page, press <strong>Create</strong> next to a sample scene, then press Play.
+The small sample that uses the systems together has these keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W A S D</td>
+<td>walk</td>
+</tr>
+<tr>
+<td>I</td>
+<td>get a potion</td>
+</tr>
+<tr>
+<td>U</td>
+<td>use a potion</td>
+</tr>
+<tr>
+<td>E</td>
+<td>put the sword on or take it off</td>
+</tr>
+<tr>
+<td>K</td>
+<td>get hurt and shake the camera</td>
+</tr>
+<tr>
+<td>F</td>
+<td>look at the door</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-build-a-level-of-your-own">3 Build a level of your own</h2>
+<p>RPGScape levels are seen from the side. The first three rows need the Character Controller.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Make it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor</td>
+<td><code>GameObject/RuinationSchool/Controller/Ground</code></td>
+</tr>
+<tr>
+<td>Ladder or vine</td>
+<td><code>GameObject/RuinationSchool/Controller/Climb Area</code></td>
+</tr>
+<tr>
+<td>Player</td>
+<td><code>GameObject/RuinationSchool/Controller/Player Character</code></td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>select the player, then <code>GameObject/RuinationSchool/RPGScape/Camera</code></td>
+</tr>
+<tr>
+<td>Camera bounds</td>
+<td><code>GameObject/RuinationSchool/RPGScape/Camera Zone</code></td>
+</tr>
+<tr>
+<td>Spikes, platforms, crates, doors</td>
+<td><code>GameObject/RuinationSchool/RPGScape/Level Props</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Scene Setup</strong> page of the window adds RPGScape parts to the open scene, and <strong>Level Objects</strong> lists the things
+you can place.</p>
+<h2 id="4-add-characters-and-combat">4 Add characters and combat</h2>
+<p>Make the data in this order: <strong>Stats</strong>, then <strong>Characters</strong> and <strong>Items</strong>, then <strong>Skills</strong> and <strong>Damage Formulas</strong>.</p>
+<p>Attack and Interact only report that the button was pressed. Your game decides what happens: listen to
+<code>ActionRequested</code> on the Character Motor 2D.</p>
+<h2 id="5-check">5 Check</h2>
+<p>Open the <strong>Problems</strong> page. It lists what is missing or would fail in the game.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="game-database.html">Game Database</a> to balance items, skills and characters.</li>
+<li><a href="camera.html">RPG Camera</a> for rooms, shots and shake.</li>
+<li><a href="../character-bot.html">Auto Play Bot</a> to let a level play itself.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

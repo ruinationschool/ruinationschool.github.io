@@ -73,71 +73,146 @@
         <article data-uid="">
 <h1 id="documentation">Documentation</h1>
 
-<h2 id="api-drafts">API drafts</h2>
-<ul>
-<li><a href="drafts/indicatorscape.html">IndicatorScape API draft</a></li>
-<li><a href="drafts/rpgscape.html">RPGScape API draft</a></li>
-</ul>
-<h2 id="core-coming-soon">Core (coming soon)</h2>
-<ul>
-<li><a href="manual/core.html">Overview</a>: the parts that the packs share.</li>
-</ul>
-<h2 id="indicatorscape-coming-soon">IndicatorScape (coming soon)</h2>
-<ul>
-<li><a href="manual/indicatorscape.html">Manual</a>: the pack window, the modules and your own materials.</li>
-<li><a href="manual/indicatorscape-performance.html">Performance test results</a></li>
-</ul>
-<h2 id="rpgscape-coming-soon">RPGScape (coming soon)</h2>
-<ul>
-<li><a href="manual/actionflow.html">ActionFlow manual</a>: arrange what happens in a scene, one step after another or together.</li>
-</ul>
+<p>Start with <a href="manual/packages.html">How the Packages Connect</a> to see which package does what. The sections below follow its
+layers, from the scene up. Every package needs Unity 6 (6000.3).</p>
+<div class="doc-home">
 <h2 id="25d-placement">2.5D Placement</h2>
-<ul>
-<li><a href="manual/placement-guide.html">Manual</a>: how to use the Placement window.</li>
-<li><a class="xref" href="api/RuinationSchool.SideScape.html">Scripting API</a>: public types for your own scripts.</li>
-</ul>
-<h2 id="sidescape--living-scene-toolkit-coming-soon">SideScape – Living Scene Toolkit (coming soon)</h2>
-<p>Start with <a href="manual/getting-started.html">Getting Started</a>. The <a class="xref" href="api/RuinationSchool.SideScape.html">Scripting API</a> lists the public types, and <a href="manual/environment/pause.html">Pausing Effects</a> covers pause menus.</p>
+<p>Scene layer. Arranges a side view scene: cameras, sort layers and placing by depth.</p>
 <table>
 <thead>
 <tr>
-<th>Group</th>
-<th>Systems</th>
+<th>Topic</th>
+<th>Pages</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/placement-guide.html">Manual</a></td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><a class="xref" href="api/RuinationSchool.SideScape.html">Scripting API</a>, <a href="manual/placement-performance.html">Performance tests</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sidescape--living-scene-toolkit-coming-soon">SideScape – Living Scene Toolkit (coming soon)</h2>
+<p>Scene layer. Dresses the scene with water, wind, fog, light and effects.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/getting-started.html">Getting Started</a>, <a href="manual/environment/prepare-sprite.html">Prepare Sprites</a></td>
+</tr>
 <tr>
 <td>Water</td>
 <td><a href="manual/environment/water-surface.html">Water Surface</a>, <a href="manual/environment/water-reflection.html">2D Reflection</a></td>
 </tr>
 <tr>
 <td>Motion</td>
-<td><a href="manual/environment/sway.html">Sway &amp; Wind</a>, <a href="manual/environment/flipbook-distort.html">Flipbook Distort</a>, <a href="manual/environment/environment-forces.html">Environment Forces</a></td>
+<td><a href="manual/environment/sway.html">Sway &amp; Wind</a>, <a href="manual/environment/flipbook-distort.html">Flipbook Distort</a>, <a href="manual/environment/environment-forces.html">Environment Forces</a>, <a href="manual/environment/occlusion-fade.html">Player Occlusion Fade</a></td>
 </tr>
 <tr>
-<td>Depth &amp; Atmosphere</td>
-<td><a href="manual/environment/depth-fog.html">Z Depth Fog</a>, <a href="manual/environment/zdistance-blur.html">ZDistance Blur</a>, <a href="manual/environment/atmosphere.html">Atmosphere</a>, <a href="manual/environment/sunray.html">SunRay</a></td>
-</tr>
-<tr>
-<td>Scene Control</td>
-<td><a href="manual/environment/color-areas.html">Color and Areas</a>, <a href="manual/environment/occlusion-fade.html">Player Occlusion Fade</a></td>
+<td>Depth and atmosphere</td>
+<td><a href="manual/environment/depth-fog.html">Z Depth Fog</a>, <a href="manual/environment/zdistance-blur.html">ZDistance Blur</a>, <a href="manual/environment/sunray.html">SunRay</a>, <a href="manual/environment/atmosphere.html">Atmosphere &amp; Light Rays</a>, <a href="manual/environment/color-areas.html">Color and Areas</a></td>
 </tr>
 <tr>
 <td>Effects</td>
 <td><a href="manual/environment/flowify.html">Flowify</a>, <a href="manual/environment/blur-distort-area.html">Blur &amp; Distort Area</a>, <a href="manual/environment/ghostrail.html">Ghostrail</a>, <a href="manual/environment/per-object-seed.html">Per Object Seed</a></td>
 </tr>
 <tr>
-<td>UI</td>
-<td><a href="manual/environment/blur-distort-area.html#blurred-ui-panel">Blurred UI panel</a>, <a href="manual/environment/flowify.html#on-canvas-ui">Flowify (UI version)</a>, <a href="manual/environment/flipbook-distort.html">Flipbook Distort (UI version)</a></td>
+<td>UI and cutscenes</td>
+<td><a href="manual/environment/ui-effects.html">UI Effects</a>, <a href="manual/environment/cut-in.html">Cut In</a></td>
 </tr>
 <tr>
-<td>Level Building</td>
-<td><a href="manual/placement-guide.html">Placement &amp; Blockout</a>, <a href="manual/environment/prepare-sprite.html">Prepare Sprites</a></td>
+<td>Reference</td>
+<td><a class="xref" href="api/RuinationSchool.SideScape.html">Scripting API</a>, <a href="manual/environment/pause.html">Pausing Effects</a>, <a href="manual/environment/fades.html">Fading from Scripts</a>, <a href="manual/performance.html">Performance tests</a></td>
 </tr>
 </tbody>
 </table>
-<p><a href="manual/performance.html">Performance test results</a></p>
-<p>Requires Unity 6 (6000.3) with Universal Render Pipeline 17.3 and the 2D Renderer.</p>
+<h2 id="rpgscape-coming-soon">RPGScape (coming soon)</h2>
+<p>Mechanics layer. Combat, items, story and saving. The Character Controller and Monster AI belong to this layer too.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/rpgscape/getting-started.html">Getting Started</a>, <a href="manual/rpgscape/overview.html">Overview</a></td>
+</tr>
+<tr>
+<td>Game data</td>
+<td><a href="manual/rpgscape/game-database.html">Game Database</a>, <a href="manual/rpgscape/game-tags.html">Game Tags</a>, <a href="manual/rpgscape/inventory.html">Inventory</a></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><a href="manual/rpgscape/save.html">Save</a>, <a href="manual/rpgscape/audio.html">Audio</a></td>
+</tr>
+<tr>
+<td>Camera and character</td>
+<td><a href="manual/rpgscape/camera.html">RPG Camera</a>, <a href="manual/character-bot.html">Auto Play Bot</a></td>
+</tr>
+<tr>
+<td>Story and flow</td>
+<td><a href="manual/actionflow.html">ActionFlow</a></td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><a href="drafts/rpgscape.html">API draft</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="indicatorscape-coming-soon">IndicatorScape (coming soon)</h2>
+<p>HUD and feedback layer. Health bars, numbers, targeting and warnings.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/indicatorscape.html">Manual</a></td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><a href="drafts/indicatorscape.html">API draft</a>, <a href="manual/indicatorscape-performance.html">Performance tests</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="core-coming-soon">Core (coming soon)</h2>
+<p>Shared by the mechanics and HUD layers. Menus, pause, unlocks and tags.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/core.html">Overview</a></td>
+</tr>
+<tr>
+<td>Menus</td>
+<td><a href="manual/game-pages.html">Game Pages</a></td>
+</tr>
+</tbody>
+</table>
+</div>
 
 </article>
 

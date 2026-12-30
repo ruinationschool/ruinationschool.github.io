@@ -135,11 +135,14 @@
 <url><loc>https://ruinationschool.github.io/docs/articles/how-to-level-design.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/articles/krita-light-mask-map-for-2d-games.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/articles/make-2d-plants-sway-and-react-in-unity.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/articles/plan-the-systems-of-a-2d-story-rpg.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/articles/show-players-what-is-happening-in-2d-games.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/articles/work-with-sidescape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/drafts/indicatorscape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/drafts/rpgscape.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/index.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/actionflow.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/character-bot.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/core.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/atmosphere.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/blur-distort-area.html</loc></url>
@@ -161,9 +164,11 @@
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/water-reflection.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/water-surface.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/environment/zdistance-blur.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/game-pages.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/getting-started.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/indicatorscape-performance.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/indicatorscape.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/packages.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/performance.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/placement-guide.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/placement-performance.html</loc></url>
@@ -171,6 +176,7 @@
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/camera.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/game-database.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/game-tags.html</loc></url>
+<url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/getting-started.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/inventory.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/overview.html</loc></url>
 <url><loc>https://ruinationschool.github.io/docs/manual/rpgscape/save.html</loc></url>

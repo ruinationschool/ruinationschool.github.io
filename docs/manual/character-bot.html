@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Auto Play Bot | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Auto Play Bot | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="auto-play-bot">Auto Play Bot</h1>
+
+<p>The bot plays the character by itself. It sends the same commands a player sends, so abilities, unlocks and statuses
+apply to it too. It needs the Character Controller and works in side scrolling levels.</p>
+<h2 id="set-up">Set up</h2>
+<ol>
+<li>Select a character that has a <strong>Character Motor 2D</strong>.</li>
+<li>Choose <code>GameObject/RuinationSchool/Controller/Bot (Auto Play)</code>.</li>
+<li>Press Play.</li>
+</ol>
+<p>Untick <strong>Auto Play</strong> on the <strong>Bot Command Source</strong> to take the character back, also during play.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto Play</td>
+<td>the bot drives the character</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>where to go; when empty it keeps going one way</td>
+</tr>
+<tr>
+<td>Go Right</td>
+<td>the way it keeps going without a goal</td>
+</tr>
+<tr>
+<td>Is Debug</td>
+<td>writes to the Console which skill steers and when it jumps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-does">What it does</h2>
+<p>Each mechanic is its own component, called a skill. Remove one and the bot no longer does that.</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>What the bot does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route</td>
+<td>plays the moves you set up for a hard spot</td>
+</tr>
+<tr>
+<td>Fight</td>
+<td>walks to an <strong>Attack Target</strong> of another team and presses Attack</td>
+</tr>
+<tr>
+<td>Crate And Plate</td>
+<td>pushes a crate onto a pressure plate to open a door, or stands on the plate</td>
+</tr>
+<tr>
+<td>Avoid Hazards</td>
+<td>jumps over spikes and shots, waits for wide pop-up spikes</td>
+</tr>
+<tr>
+<td>Climb</td>
+<td>uses a ladder or vine where the wall is too high to jump</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td>jumps into wind to float over a wide gap</td>
+</tr>
+<tr>
+<td>Moving Platform</td>
+<td>waits for a platform or lift, rides it and gets off</td>
+</tr>
+<tr>
+<td>Walk And Jump</td>
+<td>walks, jumps up steps and over gaps, drops down, waits where it cannot go on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-you-rely-on-it">Before you rely on it</h2>
+<ul>
+<li>Fight only presses Attack. What an attack does is your game's code: listen to <code>ActionRequested</code> on the motor.</li>
+<li>On its own it does not use double jump or dash, and it does not work out a chain of moves. Set those up as a route.</li>
+<li>It does not search for a route. A level that makes the player turn back needs a Goal you move, or a skill of your own.</li>
+</ul>
+<h2 id="routes-for-hard-spots">Routes for hard spots</h2>
+<p>A route is a box where it starts and a list of steps to play there, such as jump, wait until falling, dash, hold up.</p>
+<ol>
+<li>Choose <code>GameObject/RuinationSchool/Controller/Bot Route</code> and move it to where the sequence starts.</li>
+<li>With the route selected, add steps from <code>GameObject/RuinationSchool/Controller/Bot Step</code>. Steps run in child order.</li>
+<li>Drag each step to its place. For <strong>Move</strong>, <strong>Push Crate</strong> and some <strong>Wait</strong> conditions the step's position is the target.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move To Here</td>
+<td>walks to the step, then stops or runs through</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td>presses jump once, also in the air or on a vine</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td>dashes left or right</td>
+</tr>
+<tr>
+<td>Hold Stick</td>
+<td>holds a new direction, such as up to grab a vine</td>
+</tr>
+<tr>
+<td>Wait Until</td>
+<td>seconds, landed, falling, climbing, above a height, past a point, a target near, a door open</td>
+</tr>
+<tr>
+<td>Push Crate To Here</td>
+<td>pushes the chosen crate to the step</td>
+</tr>
+<tr>
+<td>Interact</td>
+<td>presses interact once</td>
+</tr>
+</tbody>
+</table>
+<p>The stick stays as one step left it until another changes it, so a jump keeps its run. A step that takes longer than
+its <strong>Timeout</strong> fails the route: the bot walks back to the start and tries again, up to <strong>Tries</strong> times.</p>
+<p>For a jump, dash and vine grab: Move To Here (run through), Jump, Wait Until falling, Dash, Hold Stick up, Wait Until
+climbing.</p>
+<p>A new kind of step is a class that derives from <code>BotStep</code>. A bot made earlier needs the menu run once more to get the
+Route skill.</p>
+<h2 id="teach-it-a-new-mechanic">Teach it a new mechanic</h2>
+<p>Add a class that derives from <code>BotSkill</code> and put it on the character. The bot is not edited. Each physics step the
+skills are asked from the highest <code>Priority</code> down, until one returns true.</p>
+<pre><code class="lang-csharp">using RuinationSchool.Controller;
+
+public sealed class BotLeverSkill : BotSkill
+{
+    public Transform lever;
+    private bool pulled;
+
+    public override int Priority =&gt; 450;
+
+    public override bool Control(BotContext bot)
+    {
+        if (pulled || !lever) return false;
+        if (bot.MoveTo(lever.position.x)) { bot.Interact(); pulled = true; }
+        return true;
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Fight</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Crate And Plate</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Avoid Hazards</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Climb</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Moving Platform</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Walk And Jump</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><code>BotContext</code> gives a skill what it may see (<code>Grounded</code>, <code>Feet</code>, <code>Direction</code>, <code>Ground</code>, <code>Find</code>, <code>WallAhead</code>, <code>Landing</code>)
+and what it may do (<code>Move</code>, <code>MoveTo</code>, <code>Forward</code>, <code>Stop</code>, <code>Jump</code>, <code>JumpNow</code>, <code>Attack</code>, <code>Interact</code>, <code>Dash</code>). Call <code>Refresh()</code> on the
+Bot Command Source after adding or removing a skill during play.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
