@@ -291,6 +291,14 @@ scene.</p>
 <td>Set Camera Zone</td>
 <td>puts the camera in a room, or frees it</td>
 </tr>
+<tr>
+<td>Show Letterbox</td>
+<td>slides black bars in at the top and bottom; tick <strong>Wait</strong> to hold the next step until they are in</td>
+</tr>
+<tr>
+<td>Hide Letterbox</td>
+<td>slides the bars out</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Continue When</strong> on Camera Focus decides when the next step starts: when the camera has <strong>Returned</strong>, when it has
@@ -302,6 +310,11 @@ scene.</p>
 <li>Wait Seconds: 1.5</li>
 <li>Camera Release</li>
 </ol>
+<h2 id="letterbox">Letterbox</h2>
+<p>The black bars are drawn on the screen, so zooming the camera does not move them. They sit on the <strong>CutIn</strong> window layer:
+over the HUD, under dialogue boxes and windows. Show Letterbox makes the bars when the scene has none. To change their
+height, colour or speed, add a <strong>Camera Letterbox</strong> component to an object in the scene.</p>
+<p>If a flow can be cancelled while the bars are in, hide them when it ends.</p>
 <p>For a shake during another step, put both in a <strong>Parallel</strong> action.</p>
 <p>When the player skips a flow, the shots end and the camera returns to its target. Camera Release, Camera Set Target and
 Set Camera Zone still run, so the scene ends in the right state.</p>
