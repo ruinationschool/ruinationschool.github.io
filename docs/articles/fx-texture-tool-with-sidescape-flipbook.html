@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Make a Flipbook for SideScape with FX Texture Tool | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Make a Flipbook for SideScape with FX Texture Tool | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/fx-texture-tool-with-sidescape-flipbook.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/fx-texture-tool-with-sidescape-flipbook.html", "headline": "Make a Flipbook for SideScape with FX Texture Tool", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="make-a-flipbook-for-sidescape-with-fx-texture-tool">Make a Flipbook for SideScape with FX Texture Tool</h1>
+
+<p><a href="https://github.com/DOYOBI1125/fx-texture-tool">FX Texture Tool</a> is a Photoshop plugin for creating VFX textures. Its Frame Sequence tools can arrange animation frames into a sheet that you can export and use with SideScape's Flipbook Distort shader in Unity.</p>
+<blockquote>
+<p>SideScape is coming soon. This workflow is based on the tools' documentation; the complete export and playback process has not yet been tested with an actual FX Texture Tool sheet.</p>
+</blockquote>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Photoshop 26.0 or later and an RGB document in 8-bit or 16-bit mode.</li>
+<li>FX Texture Tool installed from its CCX file through Adobe Creative Cloud. Open it from <strong>Plugins &gt; FX Texture Tool</strong>. Follow the <a href="https://github.com/DOYOBI1125/fx-texture-tool/blob/main/README.en.md">plugin's installation instructions</a>.</li>
+<li>A Unity project with SideScape and its Flipbook Distort shader.</li>
+</ul>
+<h2 id="draw-the-frames">Draw the frames</h2>
+<p>Use <strong>Frame Sequence</strong> in FX Texture Tool to prepare the animation. When the document has no existing animation, the tool creates four initial frames and opens the Timeline. Draw your effect on each frame and use <strong>Add Next Frame</strong> to add more. For example, draw an impact ring that starts small, expands, and fades away.</p>
+<p>Keep the canvas size and the effect's center consistent across frames so the animation does not jump. For a looping effect, check the transition from the last frame back to the first.</p>
+<h2 id="create-and-check-the-sheet">Create and check the sheet</h2>
+<p>Select <strong>Create Frame Sheet</strong> to arrange the frames into a square grid on a new layer. Export the sheet as an image Unity can read, such as PNG, and note the number of columns and rows.</p>
+<p>Before importing the image, check the exported file:</p>
+<ul>
+<li><strong>Transparency:</strong> The plugin's README says unused grid cells are black. Check the alpha channel and adjust the image if necessary; do not assume black areas are transparent.</li>
+<li><strong>Frame order:</strong> SideScape reads cells from left to right, starting at the top row, then continues on the next row. Make sure the exported sheet follows that order.</li>
+<li><strong>Empty cells:</strong> The shader plays every cell in the grid. Fill the grid with suitable frames, or empty cells can introduce a pause or a black frame.</li>
+<li><strong>Edges:</strong> Leave room around the effect within each cell to reduce clipping and neighboring-frame bleed.</li>
+</ul>
+<p>Check the exported file itself: the plugin's documentation does not establish the alpha and frame order for this particular workflow.</p>
+<h2 id="set-up-flipbook-distort-in-unity">Set up Flipbook Distort in Unity</h2>
+<ol>
+<li>Import the sheet as <strong>Sprite (2D and UI)</strong>, with Sprite Mode set to <strong>Single</strong> and Mesh Type set to <strong>Full Rect</strong>. Keep it outside any Sprite Atlas.</li>
+<li>Add a Sprite Renderer and assign the whole sheet to its Sprite field.</li>
+<li>Assign a material using the <strong>RuinationSchool/Flow/Flipbook Distort/SpriteRenderer</strong> shader. The included <strong>FlowFlipbookDistort_Example</strong> material is a starting point.</li>
+<li>Enable <strong>Flipbook</strong>, then set <strong>Columns</strong>, <strong>Rows</strong>, and <strong>Frames Per Second</strong> to match your sheet. For example, a 4 × 4 sheet at 12 FPS takes approximately 1.33 seconds per loop.</li>
+<li>Preview the result and check the order, transparency, and loop timing. Adjust the FPS to suit the animation.</li>
+</ol>
+<p>For Canvas UI, use the <strong>UI</strong> variant of the shader on a RawImage, or on an Image with a Full Rect sprite. The included <strong>FlowFlipbookDistort_UI_Example</strong> is a starting point. See the <a href="../manual/environment/flipbook-distort.html">Flipbook Distort manual</a> for details.</p>
+<h2 id="add-motion-and-glow">Add motion and glow</h2>
+<p>Once the frames play correctly, try a <strong>Distort Map</strong> with low Strength and Velocity to bend the image, or use <strong>Flow Speed</strong> and <strong>Flow Direction</strong> to make it flow. A distortion map changes how the existing picture is sampled; it does not create the effect's shape by itself.</p>
+<p>For a glow, adjust the Emission Map, Color, and Strength and use Bloom in the scene. Choose a blend mode that suits the artwork and inspect the edges in context. Additive blending can work for light effects, but it does not replace a suitable alpha channel in every effect.</p>
+<p>For a one-shot impact or burst, add <strong>Flipbook Once Player</strong> to the object with the Sprite Renderer and trigger it to play one pass. Looping effects can use the shader's regular playback.</p>
+<h2 id="other-fx-texture-tool-features">Other FX Texture Tool features</h2>
+<p>FX Texture Tool also includes Dissolve and Flowmap tools. Their output serves a different purpose from a frame sheet. Before using a flow map as a SideScape distortion map, check its encoding and test the visual result; do not assume the formats match. <strong>Copy Unreal Material</strong> is intended for an Unreal workflow and is not needed here.</p>
+<p>Check the rights for the plugin and any third-party assets before distributing them. The <a href="https://github.com/DOYOBI1125/fx-texture-tool">repository</a> and its <a href="https://github.com/DOYOBI1125/fx-texture-tool/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a> provide starting points for that review.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
