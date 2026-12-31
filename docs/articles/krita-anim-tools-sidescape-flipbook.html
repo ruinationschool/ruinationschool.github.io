@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Create a Krita Flipbook for SideScape with hun0 Anim Tools | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Create a Krita Flipbook for SideScape with hun0 Anim Tools | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <link rel="canonical" href="https://ruinationschool.github.io/docs/articles/krita-anim-tools-sidescape-flipbook.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "mainEntityOfPage": "https://ruinationschool.github.io/docs/articles/krita-anim-tools-sidescape-flipbook.html", "headline": "Create a Krita Flipbook for SideScape with hun0 Anim Tools", "author": {"@type": "Organization", "name": "Ruination School", "url": "https://ruinationschool.github.io/"}, "publisher": {"@type": "Organization", "name": "Ruination School", "logo": {"@type": "ImageObject", "url": "https://ruinationschool.github.io/img/logo.png"}}}</script>
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="create-a-krita-flipbook-for-sidescape-with-hun0-anim-tools">Create a Krita Flipbook for SideScape with hun0 Anim Tools</h1>
+
+<p>Hand-drawn fire, magic, smoke, and impact effects can give a side-scrolling scene its own character. <a href="https://hun0fx.itch.io/anim-tools">hun0 Anim Tools</a> helps prepare frame-by-frame FX in Krita and export them as a sprite sheet. SideScape's Flipbook Distort shader can then play that sheet in Unity and add flow, distortion, and glow.</p>
+<blockquote>
+<p>SideScape is coming soon. This guide is based on the tools' published descriptions and the SideScape manual. The complete Krita-to-Unity workflow has not yet been tested with an actual hun0 Anim Tools export.</p>
+</blockquote>
+<h2 id="what-each-tool-does">What each tool does</h2>
+<p>In Krita, draw the effect's individual frames and use hun0 Anim Tools to export a selected frame range as a sprite sheet. In Unity, Flipbook Distort reads the sheet as a grid and plays its cells in order. You can adjust playback speed and add shader effects without redrawing the frames.</p>
+<p>The plugin also provides front onion skin, line-to-fill and fill-to-line conversion, recoloring, highlights, and glow tools. Its creator also offers a separate Windows app that can work with PNG sequences or existing sheets from other drawing programs.</p>
+<h2 id="1-draw-the-effect-in-krita">1. Draw the effect in Krita</h2>
+<p>Create a frame-by-frame animation on a transparent background. For a side-view landing impact, you might draw a small burst at ground level, expand it along the floor, and let the final shapes fade away. Keep a consistent canvas and anchor point so the effect stays in place as its shape changes.</p>
+<p>Use the plugin's <strong>Front onion skin</strong> to see the previous and next keyframes over the current drawing. Its silhouette and outline modes can help compare the shape and spacing between frames. Preview the animation in Krita and adjust the timing and drawings before exporting.</p>
+<h2 id="2-export-a-sprite-sheet">2. Export a sprite sheet</h2>
+<p>Use hun0 Anim Tools' sprite-sheet export for the frame range you want. The creator lists settings for columns, spacing, automatic cropping, power-of-two sizing, and engine order. Choose a regular grid of equal-sized cells and note its column and row counts.</p>
+<p>Flipbook Distort divides the entire image uniformly, so start with no spacing between cells and avoid outer padding or sizing options that shift the grid away from equal divisions. Leave empty space <em>inside</em> each frame around the artwork when it needs room to expand. If automatic crop changes the alignment or dimensions, adjust the export settings and check the result.</p>
+<p>Before importing, inspect the exported image:</p>
+<ul>
+<li><strong>Frame order:</strong> SideScape reads left to right, from the top row down. Check the exported order and change it if needed.</li>
+<li><strong>Transparency:</strong> Check that the background and soft edges have the intended alpha in the exported image.</li>
+<li><strong>Grid and unused cells:</strong> The shader plays every cell in the grid. Fill or arrange the grid deliberately so unused cells do not add an unwanted pause or image.</li>
+<li><strong>Edges:</strong> Check that effects do not touch or bleed into neighboring cells, especially when using filtering or distortion.</li>
+</ul>
+<p>For example, a sheet of 16 frames in a 4 × 4 grid at 12 frames per second plays one cycle in about 1.33 seconds.</p>
+<h2 id="3-play-the-sheet-with-sidescape">3. Play the sheet with SideScape</h2>
+<ol>
+<li>Import the image into Unity as <strong>Sprite (2D and UI)</strong>, set Sprite Mode to <strong>Single</strong> and Mesh Type to <strong>Full Rect</strong>, and keep it outside a Sprite Atlas.</li>
+<li>Add a Sprite Renderer and assign the entire sheet to its Sprite field.</li>
+<li>Assign a material using <strong>RuinationSchool/Flow/Flipbook Distort/SpriteRenderer</strong>. The included <strong>FlowFlipbookDistort_Example</strong> material is a starting point.</li>
+<li>Enable the flipbook and set <strong>Columns</strong>, <strong>Rows</strong>, and <strong>Frames Per Second</strong> to match the export.</li>
+<li>Preview the effect in Unity. Check its alignment, alpha, frame order, timing, and appearance against the game background.</li>
+</ol>
+<p>For a Canvas effect, use the <strong>UI</strong> shader variant on a RawImage or on an Image with a Full Rect sprite. See the <a href="../manual/environment/flipbook-distort.html">Flipbook Distort manual</a> for the available controls.</p>
+<h2 id="4-add-flow-distortion-or-glow">4. Add flow, distortion, or glow</h2>
+<p>Once the animation plays as intended, use Flipbook Distort's <strong>Flow Speed</strong> and <strong>Flow Direction</strong> to scroll the image, or add a <strong>Distort Map</strong> and start with a low strength to give smoke or energy a subtle wobble. These settings modify the artwork's sampling; they do not replace the drawn frames.</p>
+<p>To make an effect glow, adjust the Emission Map, Color, and Strength and use Bloom in the scene. For an impact that should play once, add <strong>Flipbook Once Player</strong> to the object with the Sprite Renderer and trigger a single pass.</p>
+<h2 id="dissolve-and-flow-maps">Dissolve and flow maps</h2>
+<p>hun0 Anim Tools can also build a grayscale dissolve map from shrinking keyframes. Its live dissolve preview updates as settings change or the map is painted. This is a separate texture workflow from exporting a flipbook: the map is not itself a sequence of animation frames. Check the requirements of the shader you intend to use before connecting it.</p>
+<p>The plugin's flow-map painter exports direction data, including a Unity/OpenGL channel orientation. That does not by itself establish compatibility with Flipbook Distort's distortion input. Check the encoding and test the visual result before relying on the map in a material.</p>
+<p>The creator's page describes live preview for the dissolve map; it does not establish automatic in-between generation between two drawings or a flipbook preview that refreshes after each pen stroke.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://hun0fx.itch.io/anim-tools">hun0 Anim Tools — features and download</a></li>
+<li><a href="../manual/environment/flipbook-distort.html">SideScape — Flipbook Distort manual</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
