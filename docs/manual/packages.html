@@ -92,7 +92,7 @@ plays. Most of these packages are not released yet, so this can change.</p>
 <div class="layers">
 <div class="layer-stack">
 <div class="layer layer-hud"><span class="layer-name">3 · HUD and feedback</span><strong>IndicatorScape</strong><span>Shows health, hits and danger that come from layer 2</span></div>
-<div class="layer layer-mechanic"><span class="layer-name">2 · Mechanics</span><strong>RPGScape · Character Controller · Monster AI</strong><span>The rules of play. Only this layer changes health, items and progress</span></div>
+<div class="layer layer-mechanic"><span class="layer-name">2 · Mechanics</span><strong>RPGScape · Character Controller · AI</strong><span>The rules of play. Handles health, items and progress</span></div>
 <div class="layer layer-world"><span class="layer-name">1 · Scene</span><div class="layer-parts"><div><strong>2.5D Placement</strong><span>Start here: cameras, sort layers and easy placing</span></div><div><strong>SideScape</strong><span>Dresses the scene: water, wind, fog and light</span></div></div></div>
 </div>
 <div class="layer layer-core"><strong>Core</strong><span>menus, pause, unlocks, tags</span></div>
@@ -106,99 +106,155 @@ also comes inside SideScape.</p>
 impact in the scene, and <strong>HUD and feedback</strong> flashes the target and moves the health bar.</p>
 <p>Some IndicatorScape parts, such as enemy health bars and highlights, are drawn in the world next to what they
 describe. They are still in this layer, because their job is to tell the player something.</p>
-<p><strong>ActionFlow</strong> is not a layer. It is the director: it calls on any of them in order, for an intro or a cutscene.</p>
+<p><strong>ActionFlow</strong> coordinates sequences such as intros and cutscenes. <strong>Co-op</strong> provides multiplayer infrastructure across gameplay systems. Game Templates combine these reusable packages into genre-specific gameplay loops.</p>
 <h2 id="pick-by-what-you-want-to-make">Pick by what you want to make</h2>
 <table>
 <thead>
 <tr>
+<th>Category</th>
 <th>You want</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A new side view scene, set up and arranged</td>
-<td><a href="placement-guide.html">2.5D Placement</a></td>
+<td>Foundation</td>
+<td>Menus, pause and unlocks</td>
+<td><a href="core.html">Core</a></td>
 </tr>
 <tr>
-<td>A side view scene that feels alive</td>
-<td><a href="getting-started.html">SideScape</a></td>
+<td>Gameplay Systems</td>
+<td>Combat, items, story and saving</td>
+<td><a href="rpgscape/getting-started.html">RPGScape</a></td>
 </tr>
 <tr>
-<td>Players to read health and danger at a glance</td>
-<td><a href="indicatorscape.html">IndicatorScape</a></td>
+<td>Gameplay Systems</td>
+<td>Side-view characters that walk, jump, dash and climb</td>
+<td><a href="character-controller.html">Character Controller</a></td>
 </tr>
 <tr>
-<td>An adventure with combat, items, story and saving</td>
-<td><a href="rpgscape/getting-started.html">RPGScape</a> and Character Controller</td>
+<td>Gameplay Systems</td>
+<td>Enemies that make decisions</td>
+<td><a href="ai.html">AI</a> with <a href="character-controller.html">Character Controller</a></td>
 </tr>
 <tr>
-<td>Monsters in that adventure</td>
-<td>add Monster AI</td>
-</tr>
-<tr>
+<td>Gameplay Systems</td>
 <td>Intros and cutscenes</td>
 <td><a href="actionflow.html">ActionFlow</a></td>
 </tr>
 <tr>
-<td>Menus, pause and unlocks</td>
-<td><a href="core.html">Core</a></td>
+<td>Scene &amp; Feedback</td>
+<td>A new side-view scene, set up and arranged</td>
+<td><a href="placement-guide.html">2.5D Placement</a></td>
+</tr>
+<tr>
+<td>Scene &amp; Feedback</td>
+<td>A side-view scene that feels alive</td>
+<td><a href="getting-started.html">SideScape</a></td>
+</tr>
+<tr>
+<td>Scene &amp; Feedback</td>
+<td>Clear health, hits and danger</td>
+<td><a href="indicatorscape.html">IndicatorScape</a></td>
+</tr>
+<tr>
+<td>Multiplayer Framework</td>
+<td>Rooms and shared adventures for up to four players</td>
+<td><a href="coop.html">Co-op</a></td>
+</tr>
+<tr>
+<td>Game Templates</td>
+<td>Farming, fishing, cooking and selling produce</td>
+<td><a href="farm.html">Farm Tycoon</a></td>
+</tr>
+<tr>
+<td>Game Templates</td>
+<td>Branching runs, random rewards, shops and bosses</td>
+<td><a href="roguelike.html">Roguelike</a></td>
+</tr>
+<tr>
+<td>Game Templates</td>
+<td>Tower building, enemy waves and co-op defense</td>
+<td><a href="tower-defense.html">Tower Defense</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="game-templates">Game Templates</h2>
+<p>These packages combine reusable systems into genre-specific gameplay loops with samples and tools for customization. Farm Tycoon covers farming and market progression, Roguelike covers branching runs and rewards, and Tower Defense covers tower building and enemy waves. Co-op is a multiplayer framework that can support multiple genres.</p>
 <h2 id="what-each-package-needs">What each package needs</h2>
-<p>For whoever installs them. What is listed under Needs has to be in the project.</p>
+<p>The table lists direct Ruination School dependencies and relevant Unity or third-party requirements. Dependencies can bring in additional packages.</p>
 <table>
 <thead>
 <tr>
 <th>Package</th>
-<th>Needs</th>
-<th>Works with, when present</th>
+<th>Ruination School dependencies</th>
+<th>Unity / third-party requirements</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2.5D Placement</td>
-<td>URP 2D</td>
-<td>SideScape</td>
-</tr>
-<tr>
-<td>Core</td>
+<td><a href="core.html">Core</a></td>
+<td>—</td>
 <td>uGUI</td>
-<td>ActionFlow, SideScape</td>
 </tr>
 <tr>
-<td>RPGScape</td>
+<td><a href="rpgscape/getting-started.html">RPGScape</a></td>
 <td>Core</td>
-<td>IndicatorScape, ActionFlow</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Character Controller</td>
+<td><a href="character-controller.html">Character Controller</a></td>
 <td>Core, RPGScape</td>
-<td>Monster AI</td>
+<td>Physics 2D, Animation; Input System for player input</td>
 </tr>
 <tr>
-<td>IndicatorScape</td>
-<td>Core, URP</td>
-<td>RPGScape, ActionFlow</td>
+<td><a href="ai.html">AI</a></td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
-<td>SideScape</td>
-<td>URP 2D, Input System, 2D Sprite, uGUI</td>
+<td><a href="actionflow.html">ActionFlow</a></td>
 <td>Core</td>
+<td>Animation, Audio, Director, IMGUI</td>
 </tr>
 <tr>
-<td>ActionFlow</td>
-<td>no other package of ours</td>
-<td>Core, RPGScape, IndicatorScape</td>
+<td><a href="placement-guide.html">2.5D Placement</a></td>
+<td>—</td>
+<td>URP 2D</td>
 </tr>
 <tr>
-<td>Monster AI</td>
-<td>no other package of ours</td>
-<td>Character Controller</td>
+<td><a href="getting-started.html">SideScape</a></td>
+<td>—</td>
+<td>URP 2D, Input System, 2D Sprite, uGUI</td>
+</tr>
+<tr>
+<td><a href="indicatorscape.html">IndicatorScape</a></td>
+<td>Core</td>
+<td>URP, uGUI</td>
+</tr>
+<tr>
+<td><a href="coop.html">Co-op</a></td>
+<td>Core, RPGScape</td>
+<td>Input System, uGUI, ObjectNet</td>
+</tr>
+<tr>
+<td><a href="farm.html">Farm Tycoon</a></td>
+<td>Core, RPGScape, Character Controller, ActionFlow, IndicatorScape</td>
+<td>Input System, uGUI</td>
+</tr>
+<tr>
+<td><a href="roguelike.html">Roguelike</a></td>
+<td>Core, RPGScape, IndicatorScape, SideScape</td>
+<td>Input System, uGUI</td>
+</tr>
+<tr>
+<td><a href="tower-defense.html">Tower Defense</a></td>
+<td>Core, RPGScape, Character Controller, Co-op, IndicatorScape</td>
+<td>Input System, uGUI, ObjectNet</td>
 </tr>
 </tbody>
 </table>
+<p>ObjectNet is a separate Asset Store purchase for Co-op and Tower Defense. The Roguelike sample also uses Character Controller and AI. Optional integrations include Controller's AI and Spine adapters and the Roguelike Tower Defense adapter.</p>
 
 </article>
 

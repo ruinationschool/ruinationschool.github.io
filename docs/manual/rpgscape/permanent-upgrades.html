@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Permanent Upgrades | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Permanent Upgrades | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="permanent-upgrades">Permanent Upgrades</h1>
+
+<p>What the player buys once and keeps: more health, a new character, a skill, an item, a better start of a run. You add,
+remove and change upgrades as data. The page, the prices, the save and the effects follow.</p>
+<h2 id="set-it-up">Set it up</h2>
+<ol>
+<li>Create an upgrade: <strong>Create &gt; RuinationSchool &gt; RPGScape &gt; Permanent Upgrade</strong>. Give it an <strong>Id</strong> that never changes.</li>
+<li>Set <strong>Money</strong> (an item of the <a href="game-database.html">Game Database</a>) and the prices. The item needs a <strong>Stackable</strong> module with a high maximum.</li>
+<li>Press <strong>Add Gift</strong> and choose what it gives.</li>
+<li>Create a <strong>Permanent Upgrade List</strong> and add the upgrades in the order of the page.</li>
+<li>Put <strong>Permanent Upgrades</strong> on the player, next to the Game Actor and the Inventory, and drag the list in.</li>
+<li>Add the <strong>Upgrades</strong> page from the Core window, Game Pages tab, and open it with <code>UI.Open(&quot;upgrades&quot;)</code>.</li>
+</ol>
+<p>Upgrades that open something also need an <strong>Unlock Binder</strong> in the scene (see <a href="progress.html">Unlocks and Progress</a>), so that what is open is saved.</p>
+<h2 id="settings-of-an-upgrade">Settings of an upgrade</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category</td>
+<td>the page makes one tab for each category it finds</td>
+</tr>
+<tr>
+<td>Levels</td>
+<td>how often it can be bought. 1 for something that is opened once, 0 for no limit</td>
+</tr>
+<tr>
+<td>Prices</td>
+<td>one for each level. After the last one, the price stays the same</td>
+</tr>
+<tr>
+<td>Start Price, Price Factor</td>
+<td>used when <strong>Prices</strong> is empty: each level costs that many times the one before</td>
+</tr>
+<tr>
+<td>Gives</td>
+<td>one or more gifts</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>what must be true before it can be bought, the same kinds as an Unlock Definition</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-an-upgrade-can-give">What an upgrade can give</h2>
+<p>Every gift has <strong>From Level</strong>: the level that gives it first. An effect counts once more on each level after it.</p>
+<table>
+<thead>
+<tr>
+<th>Gift</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effect</td>
+<td>any status effect: a stat, an immunity, a damage rule, an &quot;on hit&quot; trigger</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>one or more Unlock Definitions: a character, a stage, a card, a movement</td>
+</tr>
+<tr>
+<td>Learn Skill</td>
+<td>a skill, for everyone or only for some characters or classes</td>
+</tr>
+<tr>
+<td>Give Item</td>
+<td>an item, one time. Buying again after a refund does not give it again</td>
+</tr>
+<tr>
+<td>Run Start</td>
+<td>Roguelike pack: money, rerolls, revives or a card at the start of each run</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open</strong> works with everything that asks for an unlock: characters of a roster, stages, cards of a run, movements of the
+Character Controller. Set the definitions to Mode <strong>Claim</strong> and Scope <strong>Save Slot</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>To lock</th>
+<th>Set the unlock on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a character</td>
+<td>the row of the Character Roster</td>
+</tr>
+<tr>
+<td>a stage</td>
+<td>the Stage asset</td>
+</tr>
+<tr>
+<td>a skill of a class or a character</td>
+<td>a <strong>Locked Skills</strong> module on the Class or Character, and <strong>Skill Unlocks</strong> on the player</td>
+</tr>
+<tr>
+<td>a move of a combo</td>
+<td><strong>Unlock Id</strong> of the move, and the player number on the Combo Attacker</td>
+</tr>
+<tr>
+<td>a card, item or skill offered in a run</td>
+<td>the Run Card module (Roguelike)</td>
+</tr>
+<tr>
+<td>a stage of a run, a secret way</td>
+<td>the Room asset, the Run Exit (Roguelike)</td>
+</tr>
+<tr>
+<td>a tower, a branch of a tower</td>
+<td>the tower, or the first node of the branch, in the Upgrade Book (Tower Defense)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-page">The page</h2>
+<ul>
+<li>Rows show the level and the price, or why it cannot be bought: <code>(missing 15)</code>, <code>Needs: ...</code>, <code>MAX</code>.</li>
+<li>The right side shows the value now and after buying, made from the gifts.</li>
+<li>Hold the button or <strong>E</strong> to buy. <strong>W</strong> / <strong>S</strong> or the arrows choose a row.</li>
+<li><strong>Take Back All</strong> asks first, then pays back everything.</li>
+<li><strong>Only</strong> on the Upgrades Page limits a stand to one list. The component on the player still needs every list.</li>
+</ul>
+<p>An upgrade whose only gift is open already, such as a character won from a boss, says <strong>Already open</strong> and is not sold.</p>
+<p><strong>Upgrade News</strong> on the player shows an object while something can be bought, such as a mark over the stand. It also fills
+the Page Value <code>upgrades.hint</code> with a sentence.</p>
+<h2 id="check-your-data">Check your data</h2>
+<p><strong>Tools &gt; RuinationSchool &gt; RPGScape</strong>, page <strong>Upgrades</strong>, lists every upgrade with its price and what is wrong with it.
+<strong>Check Links</strong> reads every asset, prefab and scene, and finds locks that nothing opens and upgrades that open something
+nothing asks for.</p>
+<h2 id="refunds-and-old-saves">Refunds and old saves</h2>
+<ul>
+<li>A refund pays what was really paid, also after you changed the price.</li>
+<li>It closes only what the upgrade opened itself. If that was the character being played, the first open one is played.</li>
+<li>A refund that does not fit into the bag waits and is paid when there is room.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>You change</th>
+<th>An old save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a new upgrade or level</td>
+<td>shows it at once</td>
+</tr>
+<tr>
+<td>fewer levels</td>
+<td>keeps the new maximum and pays back the rest</td>
+</tr>
+<tr>
+<td>an upgrade is removed</td>
+<td>loses its effect and gets its price back</td>
+</tr>
+<tr>
+<td>a price</td>
+<td>is not charged again</td>
+</tr>
+</tbody>
+</table>
+<p>Removed means &quot;in no list of this player&quot;. In a scene whose player has only some of the lists, turn <strong>Refund Removed</strong> off.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Bonuses are added to the character and are not part of its saved stats, so they never count twice.</li>
+<li>Buying maximum health also fills the new part of the bar. Call <code>TopUp()</code> after choosing another character.</li>
+<li>Call <code>Reload()</code> after <code>GameSave.NewGame</code>, which raises no event. It reloads the Unlock Binder of the player too.</li>
+<li>With the Roguelike pack nothing can be bought or taken back during a run.</li>
+<li>Each player has their own levels. In co-op the host decides; sending purchases over the network is not included.</li>
+</ul>
+<pre><code class="lang-csharp">if (upgrades.TryBuy(vigor)) { }          // false, with nothing taken, when Check says no
+upgrades.Refund(vigor);
+int offers = upgrades.CountBuyable();    // for a red dot
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Character Controller | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Character Controller | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="character-controller">Character Controller</h1>
+
+<p>A 2D side scrolling character: walk, jump, double jump, dash and climb. What drives it can be a player, the AI or a bot,
+and can be changed during play. It needs Core and RPGScape.</p>
+<h2 id="make-a-character">Make a character</h2>
+<ol>
+<li><strong>GameObject &gt; RuinationSchool &gt; Controller &gt; Ground</strong> for a floor.</li>
+<li><strong>GameObject &gt; RuinationSchool &gt; Controller &gt; Player Character</strong>. It takes Move, Jump, Dash, Attack and Interact from
+the <strong>Player</strong> map of the project's Input Actions. A name that is not there stays empty.</li>
+<li>Press Play.</li>
+</ol>
+<p>If the character does not move, look at <strong>Player Command Source</strong>: its Inspector says when Move is empty, and
+<strong>Use Project Input Actions</strong> fills it.</p>
+<h2 id="character-motor-2d">Character Motor 2D</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walk</td>
+<td>Speed, and how quickly it is reached on the ground and in the air</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td>Jump Height in units, Double Jump, Jump Cut (how much of the rise is kept when the button is let go), Coyote Time (seconds after a ledge in which a jump still works)</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td>off by default: Dash Speed, Dash Duration, Dash Cooldown</td>
+</tr>
+<tr>
+<td>Climb</td>
+<td>off by default: Climb Speed. The character climbs inside a <strong>Climb Area</strong></td>
+</tr>
+<tr>
+<td>Ground</td>
+<td>which layers count as floor</td>
+</tr>
+<tr>
+<td>Unlock</td>
+<td>an ability that stays closed until an Unlock Definition is open</td>
+</tr>
+<tr>
+<td>Command Source</td>
+<td>the component that drives the character</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command Lifetime</strong> under Advanced is how long a press waits for its moment, such as a jump pressed just before landing.</p>
+<table>
+<thead>
+<tr>
+<th>Ability id</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>movement.walk</code>, <code>movement.jump</code>, <code>movement.jump.double</code>, <code>movement.dash</code>, <code>movement.climb</code></td>
+<td>the Unlock list, and statuses that block an action</td>
+</tr>
+</tbody>
+</table>
+<h2 id="show-the-character">Show the character</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character Animator View</td>
+<td>writes speed, vertical speed, grounded, climbing, dashing and jump to an Animator, and turns the sprite or the model. Change the parameter names to yours</td>
+</tr>
+<tr>
+<td>Character Spine View</td>
+<td>the same for a Spine skeleton, see <a href="character-spine.html">its page</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-drives-it">Who drives it</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Drives with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Player Command Source</td>
+<td>Input System actions. Give each local player their own</td>
+</tr>
+<tr>
+<td>AI Command Source</td>
+<td>the AI package, see <a href="character-monsters.html">Monsters</a></td>
+</tr>
+<tr>
+<td>Bot Command Source</td>
+<td>auto play: <strong>Controller &gt; Bot (Auto Play)</strong>. Hard spots get a <strong>Bot Route</strong> with steps</td>
+</tr>
+</tbody>
+</table>
+<h2 id="from-code">From code</h2>
+<pre><code class="lang-csharp">motor.SetSource(source);                          // anything that implements ICharacterCommandSource
+motor.ActionRequested += action =&gt; { };           // Attack and Interact: your game decides what happens
+motor.GetAvailability(MotorAbilities.Dash);       // Available, Disabled, Locked, Suspended
+motor.JumpStarted += jump =&gt; { };                 // also GroundedChanged, ClimbChanged, DashChanged
+var now = motor.Snapshot;
+</code></pre>
+<p>In co-op each machine moves its own character. See the Co-op pack for sending the movement.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

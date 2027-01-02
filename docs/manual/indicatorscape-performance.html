@@ -218,6 +218,208 @@
 </tr>
 </tbody>
 </table>
+<h2 id="sprite-highlight-batching-and-rim-glow">Sprite Highlight: batching and Rim Glow</h2>
+<p>The table above was measured before Sprite Highlight was changed on 2026-12-31:</p>
+<ul>
+<li>Objects in front are drawn into the occluder mask only when they reach the outline behind them.</li>
+<li>Highlights that are apart on screen share one set of textures and render passes.</li>
+<li>The outline shader searches only as far as the line is wide.</li>
+</ul>
+<p>The picture did not change. A test render with overlapping, touching, soft, filled and off screen highlights matched the old one pixel for pixel.</p>
+<p><img src="images/highlight-batching.png" alt="Outlines with overlapping, soft, filled and covered sprites"></p>
+<p><em>The test render used for the comparison: identical before and after the change.</em></p>
+<p>The component also has a second <strong>Style</strong>, <strong>Rim Glow</strong>. It lights the sprite itself: its rim light map (<code>_MaskTex</code>) plus an even emission. It adds one draw call per sprite and no mask or extra pass, but draws nothing outside the sprite.</p>
+<p><img src="images/highlight-styles.png" alt="The same three sprites with Outline and with Rim Glow"></p>
+<p><em>Top: Outline. Bottom: Rim Glow.</em></p>
+<p>Measured on 2026-12-31 on the same machine, at 1920x1080 in Play Mode. The old code was put back and measured in the same session.</p>
+<table>
+<thead>
+<tr>
+<th>20 highlighted sprites</th>
+<th>CPU</th>
+<th>GPU</th>
+<th>Draw calls</th>
+<th>SetPass calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline, before the change</td>
+<td>6.6 ms</td>
+<td>9.1 ms</td>
+<td>332</td>
+<td>313</td>
+</tr>
+<tr>
+<td>Outline, after the change</td>
+<td>2.8 to 3.2 ms</td>
+<td>2.6 to 2.7 ms</td>
+<td>142</td>
+<td>123</td>
+</tr>
+<tr>
+<td>Rim Glow</td>
+<td>2.0 to 2.4 ms</td>
+<td>1.5 ms</td>
+<td>98</td>
+<td>94</td>
+</tr>
+<tr>
+<td>Empty scene</td>
+<td>1.8 to 2.5 ms</td>
+<td>0.9 to 4.6 ms</td>
+<td>62</td>
+<td>62</td>
+</tr>
+</tbody>
+</table>
+<p>A range covers two runs. The GPU readings swung a lot in this session, even on the empty scene, so read them as a rough direction only. The draw and SetPass call counts were the same in both runs. The test sprites have no rim light map, so Rim Glow drew its emission only.</p>
+<p>Rim Glow works with SpriteRenderers only, and its copy of a skinned sprite does not bend with the bones.</p>
+<h2 id="hit-flash-crowds-and-covered-sprites">Hit Flash: crowds and covered sprites</h2>
+<p>Hit Flash colours a character for a moment when it is hit. This section answers three questions: when does it cost something, what was done about it, and what should you use.</p>
+<h3 id="short-answer">Short answer</h3>
+<ul>
+<li><strong>A few characters apart:</strong> it costs very little either way. You do not need to do anything.</li>
+<li><strong>Many characters overlapping, with objects around them:</strong> this is where it got expensive. Use a shader that supports <strong>In Shader</strong>, such as SideScape's <strong>Sprite Fog Lit</strong>, and leave <strong>Mode</strong> on <strong>Auto</strong>.</li>
+</ul>
+<h3 id="how-to-read-the-numbers">How to read the numbers</h3>
+<ul>
+<li><strong>ms</strong> is the CPU time of one frame. Lower is better. At 60 frames per second a frame has 16.7 ms for everything in your game.</li>
+<li>The empty test scene already takes 2 to 3.5 ms. What Hit Flash adds is the difference from that.</li>
+<li>Differences under about 1.5 ms are normal swing between runs.</li>
+</ul>
+<h3 id="two-ways-to-draw-the-flash">Two ways to draw the flash</h3>
+<pre><code class="lang-mermaid">flowchart LR
+    A[&quot;Overlay&quot;] --&gt; B[&quot;Draw the scene&quot;] --&gt; C[&quot;Note where the flashing&lt;br/&gt;characters are (a mask)&quot;] --&gt; D[&quot;Paint the colour&lt;br/&gt;over those places&quot;]
+    E[&quot;In Shader&quot;] --&gt; F[&quot;Draw the scene.&lt;br/&gt;A flashing character draws&lt;br/&gt;itself in the flash colour&quot;]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Overlay</th>
+<th>In Shader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works with</td>
+<td>Any sprite shader</td>
+<td>Shaders made for it: SideScape's Sprite Fog Lit</td>
+</tr>
+<tr>
+<td>Extra drawing steps</td>
+<td>Yes</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Objects in front of the character</td>
+<td>Have to be found and drawn again, so their colour stays</td>
+<td>Cover it by themselves, as usual</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>Mode</strong> on <strong>Auto</strong>, each sprite uses In Shader when its shader can, and Overlay when it cannot. How to add this to your own shader is in the package's <em>Custom Materials</em> notes.</p>
+<h3 id="what-was-tested">What was tested</h3>
+<p>The test character has a sword and large empty (transparent) areas around it, like real game art. &quot;Plain objects&quot; are sprites that are not flashing: grass, props, other characters.</p>
+<p><img src="images/hitflash-cases.png" alt="Nine layouts: apart, crowds, plain objects in front, behind and between, five part characters, and off screen"></p>
+<p><em>The layouts used to check that the picture is right. Green sprites are plain objects: the flash must not colour them.</em></p>
+<h3 id="step-1-overlay-was-made-faster">Step 1: Overlay was made faster</h3>
+<p>Before, every covered character got its own mask and drawing steps, so the cost grew quickly with the crowd. Now the plain sprite shaders are painted into one mask, from back to front, and coloured once.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>10 before</th>
+<th>10 after</th>
+<th>50 before</th>
+<th>50 after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/hitflash-case-sprites.png" width="200" alt="A row of overlapping flashing characters"><br>One sprite each, overlapping</td>
+<td>4.5 ms</td>
+<td>2.9 ms</td>
+<td>13.6 ms</td>
+<td>3.3 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-sprites-scenery.png" width="200" alt="Flashing characters with plain green objects behind and in front"><br>One sprite each, plain objects around</td>
+<td>3.5 ms</td>
+<td>3.5 ms</td>
+<td>19.5 ms</td>
+<td>5.6 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-groups.png" width="200" alt="Overlapping flashing characters built from five parts each"><br>5 parts each (Sorting Group)</td>
+<td>8.4 ms</td>
+<td>3.1 ms</td>
+<td>105.9 ms</td>
+<td>5.7 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-groups-scenery.png" width="200" alt="Five part characters with plain green objects around"><br>5 parts each, plain objects around</td>
+<td>7.7 ms</td>
+<td>3.0 ms</td>
+<td>124.5 ms</td>
+<td>12.8 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The pictures show 6 characters; the columns are for 10 and 50 flashing characters. Characters standing apart did not change (3.1 ms before, 3.2 ms after, at 20).</p>
+<p>The picture stayed the same except for one thing:</p>
+<p><img src="images/hitflash-overlap-line.png" alt="Zoomed view of two overlapping flashing characters: a thin line before, none after"></p>
+<p><em>Where one flashing character overlaps another, a thin line used to show. Now the two merge into one shape.</em></p>
+<h3 id="step-2-in-shader">Step 2: In Shader</h3>
+<p>Measured with 50 characters on Sprite Fog Lit, in a later session. Compare the columns of this table with each other, not with the table above.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Not flashing</th>
+<th>Overlay</th>
+<th>In Shader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="images/hitflash-case-sprites.png" width="200" alt="A row of overlapping flashing characters"><br>One sprite each, overlapping</td>
+<td>4.0 ms</td>
+<td>4.1 ms</td>
+<td>2.6 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-sprites-scenery.png" width="200" alt="Flashing characters with plain green objects behind and in front"><br>One sprite each, plain objects around</td>
+<td>3.1 ms</td>
+<td>6.6 ms</td>
+<td>3.2 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-groups.png" width="200" alt="Overlapping flashing characters built from five parts each"><br>5 parts each (Sorting Group)</td>
+<td>2.9 ms</td>
+<td>5.4 ms</td>
+<td>2.8 ms</td>
+</tr>
+<tr>
+<td><img src="images/hitflash-case-groups-scenery.png" width="200" alt="Five part characters with plain green objects around"><br>5 parts each, plain objects around</td>
+<td>3.0 ms</td>
+<td>15.6 ms</td>
+<td>3.9 ms</td>
+</tr>
+</tbody>
+</table>
+<p>In Shader is as fast as not flashing at all, within the swing of this session (the empty scene took 3.5 ms).</p>
+<h3 id="when-does-a-sprite-get-the-faster-overlay">When does a sprite get the faster Overlay?</h3>
+<p>Sprites that cannot use In Shader still use Overlay. The fast version of Overlay from Step 1 is used when the character, and whatever covers it, use one of these shaders:</p>
+<ul>
+<li>Unity's Sprite-Lit-Default, Sprite-Unlit-Default or Sprites/Default</li>
+<li>SideScape's Sprite Fog Lit without Event Dissolve</li>
+</ul>
+<p>Other shaders, such as ones that sway or move vertices, and meshes such as Spine, use the earlier Overlay way. Their speed after this change was not measured.</p>
+<h3 id="how-these-were-tested">How these were tested</h3>
+<p>Unity Editor, Play Mode, 1920x1080, on the test machine above. Each value is the middle one (median) of 80 frames. Old and new code were measured in the same session.</p>
+<p><a href="../files/render-test/SKILL.md" download="SKILL.md">Download the render test skill (SKILL.md)</a>: the steps and test cases, written for a coding assistant such as Claude Code, and readable as a checklist. Put it in <code>.claude/skills/render-test/</code> in your project.</p>
 <h2 id="systems-drawn-on-the-screen">Systems drawn on the screen</h2>
 <p>The draw call counter did not change for most of these overlay UI systems, so the Editor probably did not count, or did not draw, all of their rendering during the measurement. Read the CPU values as the cost of the scripts and layout, and expect drawing to add to it.</p>
 <table>
@@ -328,7 +530,8 @@
 </table>
 <h2 id="what-stands-out">What stands out</h2>
 <ul>
-<li>Sprite Highlight is the heaviest of these. 20 highlighted sprites took 7.1 ms of CPU and 15.8 ms of GPU, with 332 draw calls. Highlight what the player points at, not every object.</li>
+<li>Sprite Highlight was the heaviest of these before it was changed; see <a href="#sprite-highlight-batching-and-rim-glow">the comparison</a>. Its Outline still costs the most per object, so use Rim Glow where many objects are lit at once.</li>
+<li>Hit Flash on overlapping characters was heavier than Sprite Highlight before it was changed; see <a href="#hit-flash-crowds-and-covered-sprites">crowds and covered sprites</a>.</li>
 <li>The other systems stayed within about 1.5 ms of the empty scene at the counts tested.</li>
 <li>A &quot;-&quot; means the GPU reading was not believable (far below the empty scene), so it is left out.</li>
 </ul>

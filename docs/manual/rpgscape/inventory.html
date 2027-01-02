@@ -117,7 +117,54 @@ inventory already has one bag of 20 slots and a Main Hand slot.</p>
 <li>A worn item still counts as owned.</li>
 <li>Stat bonuses last exactly as long as the item is worn.</li>
 <li>An item with its own data, such as an upgrade level, keeps a slot to itself and is used up last.</li>
+<li>From code, <code>TryEquip(container, slot)</code> wears the copy in that slot, so the right one of two different copies is
+chosen.</li>
 </ul>
+<h2 id="upgrading">Upgrading</h2>
+<p>An <strong>Upgrade Track</strong> is one way of upgrading, such as enhancing a weapon or raising its rank. Many items can share a
+track, an item can have several, and every copy remembers its own level.</p>
+<ol>
+<li>Create a track with <strong>Assets &gt; Create &gt; RuinationSchool &gt; RPGScape &gt; Upgrade Track</strong> and add it to your Game
+Database.</li>
+<li>Add one step per level.</li>
+<li>On each item, add the <strong>Upgradeable</strong> module and list its tracks.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Step setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Materials</td>
+<td>what the step costs. Worn items and upgraded copies are never used</td>
+</tr>
+<tr>
+<td>Fail Chance</td>
+<td>from 0 to 1. 0 always succeeds</td>
+</tr>
+<tr>
+<td>On Fail</td>
+<td>keep the level or lose one</td>
+</tr>
+<tr>
+<td>Modifiers, Tags</td>
+<td>what the wearer gets. What lower levels gave stays</td>
+</tr>
+<tr>
+<td>Promote</td>
+<td>success turns the item into the Promote To item of its Upgradeable module</td>
+</tr>
+</tbody>
+</table>
+<p>A failed attempt still spends the materials. From code:</p>
+<pre><code class="lang-csharp">if (inventory.CheckUpgrade(container, slot, track) == UpgradeResult.Ready)
+    inventory.Upgrade(container, slot, track);
+inventory.Upgrade(&quot;Main Hand&quot;, track);          // a worn item
+</code></pre>
+<p>There is no ready made upgrade screen yet.</p>
 <h2 id="with-other-systems">With other systems</h2>
 <ul>
 <li><strong>ActionFlow:</strong> Add Item and Remove Item actions. Add Item can continue, stop or jump when the bag is full.</li>

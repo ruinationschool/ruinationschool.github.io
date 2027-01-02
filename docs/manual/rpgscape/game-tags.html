@@ -103,6 +103,104 @@ also counts as Enemy. Game Tags is part of Core and is shared by every package.<
 object has now and how many times each was added.</p>
 <p>With ActionFlow installed you also get the Add Tag and Remove Tag actions and the Has Tag condition.</p>
 <p>Add new kinds of tag in the editor, not while the game is running.</p>
+<h2 id="what-can-have-tags">What can have tags</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where the tags are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Items, skills, classes, characters, stats, statuses, upgrade tracks, boss phases and patterns</td>
+<td>the Tags of the entry</td>
+</tr>
+<tr>
+<td>Stages, chapters, quests, achievements, dialogues, dialogue characters, combos</td>
+<td>the Tags of the asset</td>
+</tr>
+<tr>
+<td>Damage</td>
+<td>Element and Damage Tags of the formula, and the tags of the skill</td>
+</tr>
+<tr>
+<td>Objects in a scene</td>
+<td>a Tag Holder</td>
+</tr>
+</tbody>
+</table>
+<p>A character starts with the tags of its character entry and of its classes.</p>
+<p>Tags on stages or quests only classify them. A stage tagged Stage.Secret is not hidden by itself: use an unlock for
+that. Whether a stage is a hub is still set by its Kind.</p>
+<p>From code, ask everything the same way. A child tag counts as its parent:</p>
+<pre><code class="lang-csharp">if (item.Has(weapon)) { }
+if (stage.Has(boss)) { }
+if (actor.Has(undead)) { }
+if (result.Has(fire)) { }      // a hit
+</code></pre>
+<h2 id="show-tags-on-the-screen">Show tags on the screen</h2>
+<ol>
+<li>Create a style set with <strong>Assets &gt; Create &gt; RuinationSchool &gt; Tag Style Set</strong>. Add a row for each tag the player
+should see. A child tag without a row uses its parent's row. Other tags are not shown.</li>
+<li>Add <strong>Tag Row</strong> (RuinationSchool &gt; UI) to a UI object and give it the style set.</li>
+<li>On the card of Inventory Cards or Equipment Cards, put that row inside the card. It fills itself.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Style set row</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Label</td>
+<td>the text. Empty uses the last part of the tag's name</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>shown when the pointer rests on the tag. Empty uses the description in the Tags tab</td>
+</tr>
+<tr>
+<td>Icon, Color</td>
+<td>the picture and the colour of picture and text</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>lower comes first</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tag Row setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Icon, Text, or Icon And Text</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>how many are shown; an optional text shows +N for the rest</td>
+</tr>
+<tr>
+<td>Tooltips</td>
+<td>name and description while the pointer rests on a tag</td>
+</tr>
+<tr>
+<td>Icon Size, Font Size</td>
+<td>how big they are</td>
+</tr>
+</tbody>
+</table>
+<p>With Display set to Icon, a tag without an icon is not shown. The scene needs an Event System for tooltips. A label
+in another language needs a TextMeshPro font that has its letters.</p>
+<p>From your own screen, call <code>row.Show(item.Tags)</code>.</p>
 
 </article>
 

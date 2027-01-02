@@ -73,10 +73,90 @@
         <article data-uid="">
 <h1 id="documentation">Documentation</h1>
 
-<p>Start with <a href="manual/packages.html">How the Packages Connect</a> to see which package does what. The sections below follow its
-layers, from the scene up. Every package needs Unity 6 (6000.3).</p>
+<p>Start with <a href="manual/packages.html">How the Packages Connect</a> to see which package does what. The sections below group the packages by their purpose. Every package needs Unity 6 (6000.3).</p>
 <div class="doc-home">
-<h2 id="25d-placement">2.5D Placement</h2>
+<h2 id="foundation">Foundation</h2>
+<h3 id="core-coming-soon">Core (coming soon)</h3>
+<p>Shared by the mechanics and HUD layers. Menus, pause, unlocks and tags.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/core.html">Overview</a></td>
+</tr>
+<tr>
+<td>Menus</td>
+<td><a href="manual/game-pages.html">Game Pages</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="gameplay-systems">Gameplay Systems</h2>
+<h3 id="rpgscape-coming-soon">RPGScape (coming soon)</h3>
+<p>Mechanics layer. Combat, items, story and saving. Character Controller and AI belong to this layer too.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start here</td>
+<td><a href="manual/rpgscape/getting-started.html">Getting Started</a>, <a href="manual/rpgscape/overview.html">Overview</a></td>
+</tr>
+<tr>
+<td>Game data</td>
+<td><a href="manual/rpgscape/game-database.html">Game Database</a>, <a href="manual/rpgscape/game-tags.html">Game Tags</a>, <a href="manual/rpgscape/inventory.html">Inventory</a></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><a href="manual/rpgscape/save.html">Save</a>, <a href="manual/rpgscape/audio.html">Audio</a></td>
+</tr>
+<tr>
+<td>Camera and character</td>
+<td><a href="manual/rpgscape/camera.html">RPG Camera</a>, <a href="manual/character-bot.html">Auto Play Bot</a></td>
+</tr>
+<tr>
+<td>Story and flow</td>
+<td><a href="manual/actionflow.html">ActionFlow</a></td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><a href="drafts/rpgscape.html">API</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character Controller</td>
+<td><a href="manual/character-controller.html">Manual</a>, <a href="manual/character-bot.html">Auto Play Bot</a></td>
+</tr>
+<tr>
+<td>AI</td>
+<td><a href="manual/ai.html">Manual</a></td>
+</tr>
+<tr>
+<td>ActionFlow</td>
+<td><a href="manual/actionflow.html">Manual</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="scene--feedback">Scene &amp; Feedback</h2>
+<h3 id="25d-placement">2.5D Placement</h3>
 <p>Scene layer. Arranges a side view scene: cameras, sort layers and placing by depth.</p>
 <table>
 <thead>
@@ -96,7 +176,7 @@ layers, from the scene up. Every package needs Unity 6 (6000.3).</p>
 </tr>
 </tbody>
 </table>
-<h2 id="sidescape--living-scene-toolkit-coming-soon">SideScape – Living Scene Toolkit (coming soon)</h2>
+<h3 id="sidescape--living-scene-toolkit-coming-soon">SideScape – Living Scene Toolkit (coming soon)</h3>
 <p>Scene layer. Dresses the scene with water, wind, fog, light and effects.</p>
 <table>
 <thead>
@@ -136,43 +216,7 @@ layers, from the scene up. Every package needs Unity 6 (6000.3).</p>
 </tr>
 </tbody>
 </table>
-<h2 id="rpgscape-coming-soon">RPGScape (coming soon)</h2>
-<p>Mechanics layer. Combat, items, story and saving. The Character Controller and Monster AI belong to this layer too.</p>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Pages</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Start here</td>
-<td><a href="manual/rpgscape/getting-started.html">Getting Started</a>, <a href="manual/rpgscape/overview.html">Overview</a></td>
-</tr>
-<tr>
-<td>Game data</td>
-<td><a href="manual/rpgscape/game-database.html">Game Database</a>, <a href="manual/rpgscape/game-tags.html">Game Tags</a>, <a href="manual/rpgscape/inventory.html">Inventory</a></td>
-</tr>
-<tr>
-<td>Services</td>
-<td><a href="manual/rpgscape/save.html">Save</a>, <a href="manual/rpgscape/audio.html">Audio</a></td>
-</tr>
-<tr>
-<td>Camera and character</td>
-<td><a href="manual/rpgscape/camera.html">RPG Camera</a>, <a href="manual/character-bot.html">Auto Play Bot</a></td>
-</tr>
-<tr>
-<td>Story and flow</td>
-<td><a href="manual/actionflow.html">ActionFlow</a></td>
-</tr>
-<tr>
-<td>Reference</td>
-<td><a href="drafts/rpgscape.html">API draft</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="indicatorscape-coming-soon">IndicatorScape (coming soon)</h2>
+<h3 id="indicatorscape-coming-soon">IndicatorScape (coming soon)</h3>
 <p>HUD and feedback layer. Health bars, numbers, targeting and warnings.</p>
 <table>
 <thead>
@@ -188,27 +232,32 @@ layers, from the scene up. Every package needs Unity 6 (6000.3).</p>
 </tr>
 <tr>
 <td>Reference</td>
-<td><a href="drafts/indicatorscape.html">API draft</a>, <a href="manual/indicatorscape-performance.html">Performance tests</a></td>
+<td><a href="drafts/indicatorscape.html">API</a>, <a href="manual/indicatorscape-performance.html">Performance tests</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="core-coming-soon">Core (coming soon)</h2>
-<p>Shared by the mechanics and HUD layers. Menus, pause, unlocks and tags.</p>
+<h2 id="multiplayer-framework-coming-soon">Multiplayer Framework (coming soon)</h2>
+<p><a href="manual/coop.html">Co-op</a> provides multiplayer rooms and shared gameplay.</p>
+<h2 id="game-templates-coming-soon">Game Templates (coming soon)</h2>
 <table>
 <thead>
 <tr>
-<th>Topic</th>
-<th>Pages</th>
+<th>Package</th>
+<th>Documentation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Start here</td>
-<td><a href="manual/core.html">Overview</a></td>
+<td>Farm Tycoon</td>
+<td><a href="manual/farm.html">Manual</a></td>
 </tr>
 <tr>
-<td>Menus</td>
-<td><a href="manual/game-pages.html">Game Pages</a></td>
+<td>Roguelike</td>
+<td><a href="manual/roguelike.html">Manual</a>, <a href="manual/roguelike-api.html">API</a></td>
+</tr>
+<tr>
+<td>Tower Defense</td>
+<td><a href="manual/tower-defense.html">Manual</a></td>
 </tr>
 </tbody>
 </table>

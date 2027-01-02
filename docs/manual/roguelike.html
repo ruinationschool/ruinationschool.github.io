@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Roguelike: manual | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Roguelike: manual | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="roguelike-manual">Roguelike: manual</h1>
+
+<p>Side view games played in runs: stages in a new order each time, random cards, items and shops, and a boss at the end.
+Needs RuinationSchool Core, RPGScape, IndicatorScape and SideScape. For code see <a href="roguelike-api.html">API</a>.</p>
+<h2 id="quick-start">Quick start</h2>
+<ol>
+<li>Open <strong>Tools &gt; RuinationSchool &gt; Roguelike</strong>.</li>
+<li>On <strong>1 Setup</strong> press <strong>Open Sample Scene</strong>. It needs the Character Controller and AI packs.</li>
+<li>Press Play. You stand in the hub: press <strong>E</strong> at the door to start a run and at the stand to spend Souls on upgrades.
+Use your Attack action to fight, <strong>E</strong> at the trader's counter and <strong>P</strong> to pause or give up.</li>
+</ol>
+<p>The sample shows the whole loop: hub, run, summary, back to the hub, buy an upgrade, next run. Its save is slot 90; what
+it made is in the pack's <code>Samples/Roguelike</code> folder and is never overwritten, so delete that folder to build it anew.</p>
+<p><strong>Open Sample Scene: Rogue Defense</strong> appears when Tower Defense is installed: the same run with two stages of tower
+defense in it, see <a href="#defense-stages">Defense stages</a>. Its save is slot 91.</p>
+<p>For your own game, press <strong>New</strong> next to Run, then work through the tabs from left to right. Set the <strong>Health</strong> stat on
+the Enemies tab first: without it nobody can die and no fight ends.</p>
+<h2 id="the-window">The window</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you do there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Setup</td>
+<td>Add the Run Director, Run Players and pages to the scene</td>
+</tr>
+<tr>
+<td>2 Stages</td>
+<td>Arrange stage groups or the branching map, make and save stages</td>
+</tr>
+<tr>
+<td>3 Enemies</td>
+<td>Choose enemies, budget, waves, player values and difficulty levels</td>
+</tr>
+<tr>
+<td>4 Cards</td>
+<td>Choose what is offered, the rewards, the shop and the money</td>
+</tr>
+<tr>
+<td>5 Check</td>
+<td>See problems and simulate 1,000 runs. In Play Mode: finish a stage, give gold, copy the seed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arrange-the-stages">Arrange the stages</h2>
+<p>A <strong>stage group</strong> is one level that you put together.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First (fixed)</td>
+<td>Always first, usually the place where the players start</td>
+</tr>
+<tr>
+<td>Shuffled Stages</td>
+<td>Played in a new order each run, each at most once</td>
+</tr>
+<tr>
+<td>How Many</td>
+<td>How many of them are played. 0 plays all</td>
+</tr>
+<tr>
+<td>Last (fixed)</td>
+<td>Always last, usually the boss</td>
+</tr>
+</tbody>
+</table>
+<p>Example: First = 1, Shuffled = 2, 3, 4, Last = 5 gives orders such as <code>1 &gt; 4 &gt; 2 &gt; 3 &gt; 5</code>. <strong>Example Orders</strong> on the tab
+shows three of them. Several groups are played one after the other.</p>
+<h3 id="secret-ways">Secret ways</h3>
+<p>Give a stage a <strong>Run Exit</strong>, tick <strong>Secret Way</strong> and choose the stage it leads to.</p>
+<ul>
+<li><strong>Further on in the group:</strong> the stages between are skipped, for example from 2 straight to 5.</li>
+<li><strong>On no list:</strong> a hidden stage. Its exit leads back to the normal order.</li>
+<li><strong>Already behind the players:</strong> it stays closed.</li>
+</ul>
+<p>It works before the stage is won, which gives up the reward of that stage.</p>
+<h3 id="locked-stages-and-secret-ways">Locked stages and secret ways</h3>
+<p>A Room asset and a secret Run Exit each have an <strong>Unlock Id</strong>. Empty is open from the start.</p>
+<ul>
+<li>A locked stage is not in the run: it is never shuffled in, and no secret way leads there.</li>
+<li>One player of the team who opened it is enough.</li>
+<li>Set <strong>Locked Look</strong> on the exit to show that something is there. Without it a locked way looks like any closed one.</li>
+<li>A run that is loaded keeps the stages it had.</li>
+<li>The Check tab warns when a whole group, or every room of a kind, is locked for a new player.</li>
+</ul>
+<h3 id="branching-map">Branching map</h3>
+<p>Set <strong>Layout</strong> to Branching Map to let the players choose their way on a random map. List your stages under Rooms; each
+place on the map takes one of the fitting kind.</p>
+<h2 id="make-a-stage">Make a stage</h2>
+<p>A stage is a prefab, not a scene. Everything in it is a child of its root, so it leaves together with it.</p>
+<ol>
+<li><strong>2 Stages &gt; Create a Plain Stage in the Scene</strong>, or build one yourself.</li>
+<li>Select its root, choose the <strong>Kind</strong> and press <strong>Save Selected as Stage</strong>.</li>
+<li>Put the new Room asset into a group.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run Room</td>
+<td>On the root: entry, camera zone, bounds, goal, placed enemies, boss</td>
+</tr>
+<tr>
+<td>Room Spawn Point</td>
+<td>Where bought enemies appear. Without one there are no waves</td>
+</tr>
+<tr>
+<td>Run Exit</td>
+<td>The way on. Needs a 2D trigger collider</td>
+</tr>
+<tr>
+<td>Run Page Opener</td>
+<td>Opens a page with a key, such as a shop counter</td>
+</tr>
+<tr>
+<td>Run Shop Shelf</td>
+<td>Shows and sells one thing of the shop inside the stage</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Goal:</strong> Beat Enemies, Reach Exit for a stage that is walked through, Custom (the stage waits until your code calls
+<code>ClearRoom</code> or <code>FailRun</code>), or Objectives, such as &quot;beat 5 slimes&quot; or &quot;collect 10 herbs&quot;.</p>
+<h3 id="objectives">Objectives</h3>
+<ol>
+<li>Set the <strong>Goal</strong> of the Run Room to Objectives.</li>
+<li>Add a <strong>Stage Goal</strong> (<code>Add Component &gt; RuinationSchool &gt; RPGScape</code>) in the room. Give each objective a Game Tag and a
+number, and turn off <strong>Complete Stage</strong>.</li>
+<li>Monsters: add a <strong>Stage Defeat Reporter</strong> to the enemy prefab, choose its tag and the Health stat of the run.</li>
+<li>Items: add a <strong>Stage Item Reporter</strong> to the player, and list which item counts as which tag.</li>
+</ol>
+<ul>
+<li>All objectives have to be met. Then the waves still left are removed and the exits open.</li>
+<li>Give the room enough of the wanted monsters: when the waves end before the number is reached, the room stays closed.
+A monster that is lost without its health running out is not counted.</li>
+<li>The counts start again with every room, and after a run is loaded.</li>
+<li>For a tag and everything below it, ask for the parent tag, such as <code>Enemy</code> for <code>Enemy.Slime</code>.</li>
+<li>On screen: add the <strong>Stage Goal</strong> page from the HUD group of Game Pages. It lists each objective with its count and a
+bar, follows the room by itself and hides in rooms without a goal. Write the text in <strong>Label</strong> of the objective.</li>
+<li>A screen of your own reads <code>Objectives</code>, <code>Count(index)</code> and <code>Changed</code> of the Stage Goal.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fight, Elite</td>
+<td>Waves or placed enemies, then a reward</td>
+</tr>
+<tr>
+<td>Boss</td>
+<td>The Boss Controller of the room, or an enemy marked Boss</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>A story with answers</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>Goods for sale until the players move on</td>
+</tr>
+<tr>
+<td>Treasure</td>
+<td>A reward at once</td>
+</tr>
+<tr>
+<td>Rest</td>
+<td>Heals</td>
+</tr>
+<tr>
+<td>Quiet</td>
+<td>Nothing, for a starting place</td>
+</tr>
+</tbody>
+</table>
+<p><strong>From the Level Generator</strong> (a separate template): open its window, build a level, then <strong>Roguelike &gt; Save As Roguelike
+Stage</strong>. It saves a copy as a prefab with its Room asset: players appear at Start, the exit is at Goal, and spawn points
+stand in the monster areas, or on wide ground when there are none. The doors of the monster areas are left out, and the
+goal is Reach Exit. The level in the scene stays, so you can build the next seed and save again.</p>
+<h2 id="defense-stages">Defense stages</h2>
+<p>With the Tower Defense pack installed, a stage can be a defense: prepare, a few short waves, and the lamp has to stand.
+Then the players get their cards as after a fight. When the lamp goes out, the run is lost.</p>
+<ol>
+<li>Make a stage of the kind Fight and set the <strong>Goal</strong> of its Run Room to Custom.</li>
+<li>Add a <strong>Defense Room</strong> to its root. Give it the path, from where enemies appear to the lamp, and the tower slots.</li>
+<li>Under <strong>Battle Set</strong> choose the waves (a Tower Defense stage asset), upgrades, enemies, hits and pictures.</li>
+<li>Give it a Game Actor of the stage as <strong>Towers</strong>. All tower hits come from it, and tower cards work on it.</li>
+</ol>
+<ul>
+<li>The hero fights beside the towers. The enemies, the hits of the towers and the hero must use the same Health stat.</li>
+<li>Light and towers belong to the stage. Gold and cards belong to the run.</li>
+<li><strong>Tower Effect</strong> as the reward of a Run Card: effects for the towers only, more light, a tougher lamp.</li>
+<li>A tower or a branch with an <strong>Unlock Id</strong> in the Upgrade Book waits for that unlock, such as one from a permanent
+upgrade. In the sample the stand sells the Sniper and the Quick branch.</li>
+<li>Keys in the sample: <strong>E</strong> at a pad builds, <strong>R</strong> calls the wave.</li>
+<li>For one player. A run that is loaded in the middle of a defense starts that defense again.</li>
+</ul>
+<h2 id="the-hub">The hub</h2>
+<p>A hub is the place where the players are between runs. Without one, a run starts at once and <strong>Play Again</strong> starts the next.</p>
+<ol>
+<li>On <strong>1 Setup</strong> press <strong>Create</strong> at the hub row, or use <strong>GameObject &gt; RuinationSchool &gt; Roguelike &gt; Hub</strong>. It is put into
+the scene and into the <strong>Hub</strong> field of the Run Director, and <strong>Start On Play</strong> is turned off.</li>
+<li>Build it like a stage. It is a <strong>Run Room</strong> in the scene, not a prefab, and is only hidden during a run.</li>
+<li>Use a <strong>Run Page Opener</strong> for each thing a player can do there: <code>startrun</code> for the door, <code>upgrades</code> or <code>skilltree</code> for what is bought.</li>
+</ol>
+<h3 id="choosing-a-character">Choosing a character</h3>
+<p>Optional. Without it the character in the scene is played.</p>
+<ol>
+<li>Set up <strong>Player Character</strong> and a <strong>Character Roster</strong> from RPGScape (<code>CharacterSelect/README.md</code>) on the player.</li>
+<li>Add the <strong>Character Select</strong> page on <strong>1 Setup</strong>.</li>
+</ol>
+<p>The <code>startrun</code> door then opens Character Select first, and Start Run after it. With nothing to choose it opens Start Run
+at once. The character cannot change during a run. A game that opens its start page from its own code calls
+<code>RunPageFlow.OpenStart()</code>.</p>
+<p>After a run the players go back when the Run Summary is closed or its <strong>Return</strong> button is pressed.</p>
+<h2 id="enemies">Enemies</h2>
+<p>Select Character assets and press <strong>Add Run Enemy Module</strong>. Set the prefab (Game Actor on its root) and the cost. A fight
+buys enemies until its budget is spent. Elite rooms also buy one marked Elite Room. Health and attack rise with each floor.</p>
+<h2 id="cards-items-and-shops">Cards, items and shops</h2>
+<p>A <strong>card source</strong> is a list of things that can be offered:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Offers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill Source</td>
+<td>RPGScape skills, learned for the run</td>
+</tr>
+<tr>
+<td>Item Source</td>
+<td>RPGScape items, worn at once when they can be</td>
+</tr>
+<tr>
+<td>Card List Source</td>
+<td>Run Cards: stats, effects, money, healing or any mix</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Skills and items are used as they are. Add the <strong>Run Card</strong> module to set rarity, weight, limit, price and unlock.</li>
+<li><strong>Rewards</strong> say, for each kind of stage, how many places an offer has, which source fills each and which page shows it.</li>
+<li><strong>Shop</strong> uses the same sources with prices. A reroll keeps what is sold.</li>
+<li>A preset (Skills, Items, Stats, Mixed) fills the rewards and the shop as a start. It replaces what is set there.</li>
+<li>When no card fits, a reward offers money and a shop offers healing.</li>
+<li>Add <strong>Random Item Stats</strong> to an item to give each copy its own bonus.</li>
+</ul>
+<h3 id="run-card">Run Card</h3>
+<p>Create one with <strong>Assets &gt; Create &gt; RuinationSchool &gt; Roguelike &gt; Run Card</strong>.</p>
+<ul>
+<li><strong>Rewards:</strong> Learn Skill, Item, Money, Heal, or Effect for something that lasts for the run.</li>
+<li><strong>Trigger Effect</strong> inside an Effect: <em>when</em> (hit, critical, kill, hurt, skill used, room entered or cleared, low
+health), <em>how often</em> (chance, cooldown) and <em>what</em> (status, extra hit, fill a stat, shorter cooldown, money, spawn).
+Room Trigger Effect is the one for rooms. The others belong to RPGScape, so a status or a worn item can use them too.</li>
+<li><strong>Damage Bonus Effect</strong> inside an Effect: more damage only against a target with a status or low health, or only for
+hits with a tag, such as 30% more to burning enemies.</li>
+<li>Critical cards: give the character a stat, set it as <strong>Critical Chance Stat</strong> or <strong>Critical Multiplier Stat</strong> in the
+Combat Formula, then raise it with a Stat Modifier Effect. 0.1 is 10% more chance.</li>
+<li><strong>Needs / Not With / Replaces:</strong> rules about other cards. Needs and Replaces together make a fusion.</li>
+</ul>
+<p>A status that ticks deals no damage by itself in RPGScape. The sample's <code>RunSampleFighter</code> shows how a burn does it.</p>
+<h2 id="pages">Pages</h2>
+<p>Add them on the Setup tab. Each becomes a prefab in your project, free to change.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Window id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card Pick, Item Pick, Upgrade Pick</td>
+<td><code>cardpick</code>, <code>itempick</code>, <code>upgradepick</code></td>
+</tr>
+<tr>
+<td>Run Shop, Run Event</td>
+<td><code>runshop</code>, <code>runevent</code></td>
+</tr>
+<tr>
+<td>Run Map (M), Run Cards (C)</td>
+<td><code>runmap</code>, <code>runcards</code></td>
+</tr>
+<tr>
+<td>Character Select, Start Run, Run Summary</td>
+<td><code>characterselect</code>, <code>startrun</code>, <code>runsummary</code></td>
+</tr>
+<tr>
+<td>Run Pause (P), with Give Up</td>
+<td><code>runpause</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>If Upgrade Pick or Run Summary from Core is already in the project, its prefab is kept. Delete it first to get the
+version a run fills.</li>
+<li>HUD: put a <strong>Page Value</strong> on a text with the key <code>gold</code>, <code>floor</code>, <code>run.rerolls</code> or <code>run.revives</code>.</li>
+<li>To begin from the Start Run page, turn off <strong>Start On Play</strong> on the Run Director. Seed takes a number or a word.</li>
+</ul>
+<h2 id="what-the-player-sees">What the player sees</h2>
+<p>On <strong>1 Setup</strong> press <strong>Create</strong> at &quot;It shows prompts, arrows, numbers and impacts&quot;. It adds only what the scene does not have:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>From</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interaction Prompt View</td>
+<td>IndicatorScape</td>
+<td>The key and a label at doors, counters and shelves</td>
+</tr>
+<tr>
+<td>Offscreen Indicator Manager</td>
+<td>IndicatorScape</td>
+<td>Arrows to the last enemies outside the screen</td>
+</tr>
+<tr>
+<td>Boss Bar View</td>
+<td>IndicatorScape</td>
+<td>Health of an enemy marked Boss. For a Boss Controller use RPGScape's Boss Fight Bar</td>
+</tr>
+<tr>
+<td>Notify View</td>
+<td>IndicatorScape</td>
+<td>A notice for each card taken or bought, and for a revive</td>
+</tr>
+<tr>
+<td>Combat Feedback, Damage Numbers</td>
+<td>RPGScape, IndicatorScape</td>
+<td>Numbers and the flash of who was hit</td>
+</tr>
+<tr>
+<td>Run Impact</td>
+<td>SideScape</td>
+<td>Plants and water move where an enemy is beaten</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Run Indicators</strong> on the Run Director sets from how many enemies on the arrows come.</li>
+<li>On an enemy prefab add <strong>Hit Flash</strong>, <strong>Health Bar</strong> and <strong>Actor Indicators</strong>. An <strong>Offscreen Target</strong> of its own changes its arrow.</li>
+<li>Hit Flash needs its renderer feature, or a sprite shader with <code>_FlashColor</code>. The IndicatorScape window's Check tab tells.</li>
+<li>Plants need a SideScape sway material and a <strong>Sway Sprite Manager</strong> in the scene. Put <strong>Movement Wind Emitter</strong> on the player
+to bend them while walking.</li>
+</ul>
+<h2 id="after-a-run-and-saving">After a run and saving</h2>
+<ul>
+<li>The players go back to what they were before the run. <strong>Permanent Money</strong> is paid into the bag. Give that
+item a <strong>Stackable</strong> module with a high maximum, or the bag is soon full.</li>
+<li>To sell new cards for it: make an Unlock Definition with Mode <strong>Claim</strong> and an item price, choose it in the <strong>Unlock</strong> field
+of the Run Card module, and put it into an Unlock Tree for the Skill Tree page. RPGScape's <strong>Unlock Binder</strong> connects the
+bag. <code>RunSampleGame</code> shows how an unlock is saved.</li>
+<li>To sell more health, attack or a better start: put RPGScape's <strong>Permanent Upgrades</strong> on the player and add the
+<strong>Upgrades</strong> page (<code>PermanentUpgrades/README.md</code> in RPGScape). The gift <strong>Run Start</strong> adds money, rerolls, revives or a
+card at the start of each run. Upgrades stay after a run and can only be bought between runs. A <strong>Run Page Opener</strong> with
+the page <code>upgrades</code> makes a stand in the hub.</li>
+<li><strong>Upgrade News</strong> on the player shows a mark over that stand while something can be bought, and fills the line of the
+Run Summary that says so. Put it on the player, because the hub is switched off during a run.</li>
+<li>Stages can be opened too, see <a href="#locked-stages-and-secret-ways">Locked stages</a>.</li>
+<li>Winning a difficulty level opens the next one. The unlock condition <strong>Unlock Run Record</strong> opens cards after wins, runs
+or floors.</li>
+<li>Add <strong>Run Save</strong> to the Run Director to go on after closing the game. The last stage starts again. It needs an active
+save slot of RPGScape Save.</li>
+</ul>
+<h2 id="when-something-is-wrong">When something is wrong</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;No room for floor ...&quot;</td>
+<td>The Room asset has no prefab, or no stage of that kind is listed</td>
+</tr>
+<tr>
+<td>A fight ends at once</td>
+<td>No Room Spawn Point and no placed enemies</td>
+</tr>
+<tr>
+<td>A fight never ends</td>
+<td>Health is not set on the Run asset</td>
+</tr>
+<tr>
+<td>&quot;there is no window ...&quot;</td>
+<td>Add that page on the Setup tab</td>
+</tr>
+<tr>
+<td>A secret way stays closed</td>
+<td>It leads to a stage that was already passed, or it or its stage waits for an <strong>Unlock Id</strong></td>
+</tr>
+<tr>
+<td>A stage never comes</td>
+<td>It has an <strong>Unlock Id</strong> that no player has opened</td>
+</tr>
+<tr>
+<td>A card is never offered</td>
+<td>Rarity, Min Floor, Needs, unlock, or it is already at its limit</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Check</strong> tab finds most of these without playing.</p>
+<h2 id="not-included">Not included</h2>
+<ul>
+<li>Playing together online. <code>RunChannel</code> shares the map, offers, cards and money of a run between machines (see the API),
+but enemies, health, bags and loading the stage on the other machines are left to your game.</li>
+<li>Putting several stages together into one long level.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

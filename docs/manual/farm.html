@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Farm Tycoon | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Farm Tycoon | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="farm-tycoon">Farm Tycoon</h1>
+
+<p>A side view farm game built on Core, RPGScape, Controller, ActionFlow and IndicatorScape.</p>
+<h2 id="play">Play</h2>
+<p><strong>Tools &gt; RuinationSchool &gt; Farm</strong>, tab Setup, <strong>Open Sample Scene</strong>, then press Play.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A / D, Space</td>
+<td>walk, jump</td>
+</tr>
+<tr>
+<td>E</td>
+<td>use the plot or place in reach</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>change the seed in hand</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>bag (and New Game)</td>
+</tr>
+<tr>
+<td>H</td>
+<td>how to play</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>close a page, stop a mini game</td>
+</tr>
+</tbody>
+</table>
+<p>The screen shows the money, day and energy (top left), the goal and how close you are (top right), the seed in hand
+(bottom left) and <strong>Next:</strong>, a line that says what is worth doing now.</p>
+<h2 id="the-loop">The loop</h2>
+<ol>
+<li><strong>Field:</strong> plant, water, sleep, harvest. A dry crop does not grow. Each season (7 days) has its own crops.</li>
+<li><strong>Pond:</strong> press when it bites, then hold Space or the mouse to pull the green zone right and keep the fish in it.</li>
+<li><strong>Kitchen:</strong> press on the green three times. All three gives two dishes, two gives one, fewer burns it.</li>
+<li><strong>Stall:</strong> put goods on sale and choose Cheap, Fair or Pricey. Customers walk up during the day; those still due come while
+you sleep. More sales bring more customers.</li>
+<li><strong>Shop:</strong> seeds and upgrades: more plots, sprinkler, better rod, energy, bigger stall, road sign, farm hand.</li>
+<li><strong>Goal:</strong> buy the Farm Deed (3,000 G) within 28 days. Buying it wins; you may keep playing. Missing the day ends the game.</li>
+</ol>
+<p>The game saves at the start of each day, when it is new and when the deed is bought. Quitting in the middle of a day goes
+back to that morning. Staying up past 22:00 costs 10% of your money and half the energy.</p>
+<h2 id="change-it">Change it</h2>
+<p><strong>Copy Into My Project</strong> (Setup tab) puts the scene, prefabs, pictures, items and config in <code>Assets/RuinationSchool/FarmTycoon</code>,
+with new item IDs and its own save slot. Change the copy.</p>
+<table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crops, fish, dishes (add, remove, prices, names, icons)</td>
+<td>Farm window, Content tab</td>
+</tr>
+<tr>
+<td>Money, energy, day length, stall, goal, upgrades</td>
+<td>Farm window, Balance tab</td>
+</tr>
+<tr>
+<td>Looks and layout</td>
+<td>prefabs in <code>Prefabs/</code>, pictures in <code>Art/</code> (32 pixels a unit)</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td><code>Input/FarmActions.inputactions</code> (walk, jump, use). Q, Tab, H, Esc and the mini game keys are in the scripts</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Check</strong> tab lists mistakes and can play the numbers with a simple player to show on which day the goal is reached.</p>
+<p>Each farm component and data asset has an Inspector that says what it is for, sums up what its numbers mean, shows its
+pictures and warns about an empty reference. <strong>Farm Config</strong> also checks for mistakes there. <strong>Farm Director</strong> has
+<strong>Find Plots And Places In This Scene</strong>: press it after adding or removing a plot.</p>
+<h2 id="parts">Parts</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Farm Director</td>
+<td>runs the game: days, pages, customers, mini games, rewards, save</td>
+</tr>
+<tr>
+<td>Farm Plot, Farm Station</td>
+<td>places used with E</td>
+</tr>
+<tr>
+<td>Farm Player, Farm Customer</td>
+<td>the controller joined to the farm; a buyer</td>
+</tr>
+<tr>
+<td>Farm HUD, Farm Panel, Farm Row</td>
+<td>screen</td>
+</tr>
+<tr>
+<td>Fishing Mini Game, Cooking Mini Game</td>
+<td><code>IMiniGame</code> prefabs; also work with the <code>Play Mini Game</code> flow action</td>
+</tr>
+</tbody>
+</table>
+<p>Rules without a scene are in <code>Runtime/Rules/FarmModel.cs</code> (tests: <code>Tests/Editor/FarmTests.cs</code>).</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One player. No co-op and no sound.</li>
+<li>Keyboard and mouse only. The text is English: the default font has no Thai letters.</li>
+<li>The pictures are simple shapes drawn by code made with an AI tool, meant to be replaced.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

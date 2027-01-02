@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Attacks, Skills and Combos | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Attacks, Skills and Combos | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="attacks-skills-and-combos">Attacks, Skills and Combos</h1>
+
+<p>There are two ways to attack. Use skills for attacks with a cooldown or a warning, and a combo for chained blows.
+How much a hit does is in the <a href="combat.html">damage formula</a>.</p>
+<h2 id="skills">Skills</h2>
+<p>A skill is an entry in the Game Database. Its modules say what it needs and what it hits.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill Use</td>
+<td>Cooldown, Charges, Group (skills that cool down together), Hold Time, Cost Stat and Cost, Action Id (a status that blocks it stops the skill)</td>
+</tr>
+<tr>
+<td>Attack Cast</td>
+<td>the area, where it is placed, the timing and who can be hit</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Press <strong>Set Up</strong> on the <strong>Skills</strong> page of the RPGScape window. It adds the missing parts to a skill or a character.</li>
+<li>The character needs <strong>Skill User</strong>, <strong>Attack Caster</strong> and <strong>Skill Attack</strong>.</li>
+<li>Everything that can be hit needs <strong>Attack Target</strong> with a team number. Its position is the feet.</li>
+</ol>
+<pre><code class="lang-csharp">skills.Request(skill);                          // Rejected says why not: OnCooldown, CannotPay, Restricted...
+skills.Used += used =&gt; { };
+attack.Direction = Vector3.left;                // where Skill Attack aims without a target
+</code></pre>
+<h3 id="the-area-of-an-attack">The area of an attack</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape</td>
+<td>Circle, Ring, Cone or Rectangle</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Self, Target, or Front of the attacker</td>
+</tr>
+<tr>
+<td>Horizontal Aim, Start Height</td>
+<td>for side scrolling: aim straight left or right, from this height above the feet</td>
+</tr>
+<tr>
+<td>Windup, Lock Time</td>
+<td>how long the warning shows, and when it stops following</td>
+</tr>
+<tr>
+<td>Impacts, Impact Interval</td>
+<td>how many hits, and the time between them</td>
+</tr>
+<tr>
+<td>Can Parry</td>
+<td>the attack may be parried in its windup</td>
+</tr>
+<tr>
+<td>Hits, Target Tags</td>
+<td>other teams, the same team or everyone, and which tags the target needs</td>
+</tr>
+</tbody>
+</table>
+<p>The warning and the hit use the same area. <strong>Attack Warnings</strong> draws it when IndicatorScape is installed.</p>
+<h2 id="combos">Combos</h2>
+<ol>
+<li>Create a <strong>Combo</strong> on the Combos page and add moves. A move with an empty <strong>From</strong> is an opener.</li>
+<li>In <strong>From</strong> write the ids of the moves it follows. <strong>Only On Hit</strong> needs the move before it to have hit.</li>
+<li>Put <strong>Combo Attacker</strong> on the character and choose the combo.</li>
+<li>Optional: give a move an <strong>Unlock Id</strong>. It cannot be used until that unlock is open.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Setting of a move</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button, Direction, Stance</td>
+<td>light or heavy, held direction, on the ground or in the air</td>
+</tr>
+<tr>
+<td>Startup, Active, Recovery</td>
+<td>the time before, during and after the hit</td>
+</tr>
+<tr>
+<td>Cancel From</td>
+<td>when the next move may begin</td>
+</tr>
+<tr>
+<td>Hit Stop</td>
+<td>freezes the whole game for a moment. Keep 0 in co-op</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">combo.Press(ComboButton.Light, aim, airborne);
+combo.MoveStarted += move =&gt; { };               // play its Animation Trigger here
+</code></pre>
+<h2 id="what-the-player-sees">What the player sees</h2>
+<p>These need IndicatorScape.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack Warnings</td>
+<td>the area of every attack that is coming</td>
+</tr>
+<tr>
+<td>Actor Indicators</td>
+<td>health and status icons of a character</td>
+</tr>
+<tr>
+<td>Combat Feedback</td>
+<td>damage numbers, a flash and a short stop on critical hits</td>
+</tr>
+<tr>
+<td>Skill Cooldown Slot</td>
+<td>the cooldown of one skill on a HUD button</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

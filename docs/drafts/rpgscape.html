@@ -87,6 +87,10 @@
         <article data-uid="">
 <h1 id="rpgscape-api">RPGScape API</h1>
 
+<div class="WARNING">
+<h5>Warning</h5>
+<p>This API is in development. Names and signatures may change. Planned sections and design sketches are not callable APIs yet.</p>
+</div>
 <h2 id="game-data-systems">Game Data systems</h2>
 <h3 id="game-database">Game Database</h3>
 <p>Keeps designed entries with permanent IDs and lets actors ask about items, skills, classes, tags and stats.</p>
@@ -106,6 +110,14 @@ public sealed class GameActor : MonoBehaviour
     public GameActorSnapshot Capture();
     public void Restore(GameActorSnapshot snapshot);
     public event Action&lt;StatChange&gt; StatChanged;
+    public IDisposable AddDamageRule(DamageRule rule);   // dispose to take it back
+}
+
+public sealed class DamageRule            // on a character, class, worn item or status
+{
+    public DamageSide side;               // Dealt, Taken
+    public GameTag damageTag, otherTag;   // empty = any
+    public float change;                  // percent: -50 half, -100 immune
 }
 
 // Combine with &amp;, | and !
@@ -126,6 +138,16 @@ public sealed class TagHolder : MonoBehaviour
     public IReadOnlyDictionary&lt;GameTag, int&gt; Counts { get; }
 }
 
+public interface ITagged { IReadOnlyList&lt;GameTag&gt; Tags { get; } }
+// item.Has(tag), stage.Has(tag), result.Has(tag); also HasExact and Matches(query)
+
+public sealed class TagRow : MonoBehaviour        // looks come from a TagStyleSet asset
+{
+    public TagDisplay Display { get; set; }        // Icon, Text, IconAndText
+    public void Show(IReadOnlyList&lt;GameTag&gt; tags);
+    public void Clear();
+}
+
 public static class TagRegistry
 {
     public static void FindAll(GameTag tag, List&lt;TagHolder&gt; results);
@@ -144,6 +166,12 @@ public static class TagRegistry
     public int Count(ItemEntry item);                        // worn items count
     public bool TryUse(ItemEntry item);
     public bool TryEquip(ItemEntry item);
+    public bool TryEquip(int container, int slot);           // that copy, with its own data
+    public UpgradeResult Upgrade(int container, int slot, UpgradeTrack track);
+    public UpgradeResult Upgrade(string equipmentSlot, UpgradeTrack track);
+    public UpgradeResult CheckUpgrade(int container, int slot, UpgradeTrack track);
+    public bool TryChange(int container, int slot, ItemEntry item, ItemState state);
+    public event Action&lt;ItemEntry, UpgradeTrack, UpgradeResult&gt; Upgraded;
     public bool TryUnequip(string slot);
     public ItemEntry Equipped(string slot);
     public InventorySnapshot Capture();
@@ -193,9 +221,46 @@ public interface IUnlockCondition { }
 public interface IUnlockCost { }
 public interface IUnlockStore { }
 </code></pre>
+<h3 id="permanent-upgrades">Permanent Upgrades</h3>
+<p>What the player buys once and keeps: stats, characters, skills and items, all set up as data.</p>
+<pre><code class="lang-csharp">public sealed class PermanentUpgrades : MonoBehaviour      // on the player
+{
+    public static PermanentUpgrades Of(int player);
+    public int Player { get; }
+    public bool IsLocked { get; }                                  // true during a run
+
+    public IEnumerable&lt;PermanentUpgrade&gt; All();
+    public PermanentUpgrade Find(string id);
+    public int Level(PermanentUpgrade upgrade);
+    public bool IsMax(PermanentUpgrade upgrade);
+    public int Price(PermanentUpgrade upgrade);                    // of the next level
+    public int Missing(PermanentUpgrade upgrade);
+    public int CountBuyable();                                     // for a red dot or a summary
+
+    public UpgradeCheck Check(PermanentUpgrade upgrade);           // Ok, Unknown, NotNow, MaxLevel, Locked, NotEnough, AlreadyOpen
+    public bool CanBuy(PermanentUpgrade upgrade);
+    public bool TryBuy(PermanentUpgrade upgrade);
+    public bool Refund(PermanentUpgrade upgrade);
+    public bool RefundAll();
+    public List&lt;KeyValuePair&lt;ItemEntry, int&gt;&gt; RefundValue();
+
+    public IEnumerable&lt;(T gift, int stacks)&gt; Gifts&lt;T&gt;() where T : UpgradeGift;
+    public List&lt;UpgradeLine&gt; Describe(PermanentUpgrade upgrade);   // name, now, next
+    public void TopUp();
+    public void Refresh();
+    public void Reload();
+
+    public event Action&lt;PermanentUpgrade, int&gt; Bought;             // the upgrade and its new level
+    public event Action Refunded;
+    public event Action Changed;                                   // also after a loaded save
+}
+
+public abstract class UpgradeGift { }                       // Effect, Open, Learn Skill, Give Item, or your own
+</code></pre>
 <h3 id="achievements-and-skill-trees">Achievements and Skill Trees</h3>
 <p>Achievements count events for each player. Skill trees show Unlock definitions as nodes; prices and prerequisites stay in Unlock.</p>
-<pre><code class="lang-csharp">public static class Achievements
+<pre><code class="lang-csharp">// AchievementData is ITagged: data.Has(tag)
+public static class Achievements
 {
     public static bool Register(AchievementData data);
     public static void Load(IAchievementStore store);
@@ -206,12 +271,25 @@ public interface IUnlockStore { }
     public static event Action Changed;
 }
 
-public sealed class SkillTreeData : ScriptableObject
+public sealed class UnlockTreeData : ScriptableObject
 {
     public void Register();
-    public SkillTreeNode Find(string id);
-    public SkillNodeState State(SkillTreeNode node);   // Locked, CannotPay, CanBuy, Unlocked
-    public bool TryBuy(SkillTreeNode node);
+    public UnlockTreeNode Find(string id);
+    // Kept in Unlock. Without a player: the one on this machine.
+    public UnlockNodeState State(UnlockTreeNode node, int player);   // Locked, CannotPay, CanBuy, Unlocked
+    public bool TryBuy(UnlockTreeNode node, int player);
+    // Kept by the game: one tower, one run.
+    public UnlockNodeState State(UnlockTreeNode node, Func&lt;string, bool&gt; isOpen,
+        Func&lt;UnlockTreeNode, bool&gt; canPay = null, bool onePath = false);
+    public void GetRequired(UnlockTreeNode node, List&lt;UnlockTreeNode&gt; results);
+    public void Validate(List&lt;string&gt; problems);
+}
+
+public sealed class UnlockTreeView : MonoBehaviour
+{
+    public void Show(UnlockTreeData data);
+    public void Refresh();
+    public event Action&lt;UnlockTreeNode, bool&gt; Clicked;   // whether it was bought
 }
 </code></pre>
 <h3 id="random-and-rewards">Random and Rewards</h3>
@@ -242,14 +320,17 @@ public interface IDailyReward
 <p>Applies a combat formula and reports the confirmed result, with where the hit came from.</p>
 <pre><code class="lang-csharp">public static class Combat
 {
+    public static event Action&lt;CombatHit&gt; Modifying;   // before it lands: multiply hit.Scale
     public static event Action&lt;CombatResult&gt; Applied;
     public static CombatResult Apply(GameActor attacker, GameActor target, SkillRef skill, Vector3? origin = null);
-    public static CombatResult Apply(GameActor attacker, GameActor target, CombatFormula formula, Vector3? origin = null);
+    public static CombatResult Apply(GameActor attacker, GameActor target, CombatFormula formula, Vector3? origin = null,
+        IReadOnlyList&lt;GameTag&gt; tags = null);             // more tags for this hit
     public static void Publish(CombatResult result);   // for networking: raises Applied, changes nothing
 }
 
-public sealed class CombatResult
+public sealed class CombatResult : ITagged
 {
+    public IReadOnlyList&lt;GameTag&gt; Tags { get; }   // element, damage tags, skill tags
     public ulong Id { get; }
     public CombatKind Kind { get; }        // Damage, Healing
     public GameActor Attacker { get; }     // can be null, such as a trap
@@ -275,7 +356,7 @@ public sealed class CombatResult
     public void EndHold(bool release);
     public void ReduceCooldown(SkillRef skill, float seconds);
     public void ResetCooldown(SkillRef skill);
-    public event Action&lt;SkillUse&gt; Used;
+    public event Action&lt;SkillUsed&gt; Used;
     public event Action&lt;SkillUseState&gt; Changed;
     public event Action&lt;SkillUseState&gt; BecameReady;
     public event Action&lt;SkillRef, SkillRejectReason&gt; Rejected;
@@ -294,7 +375,7 @@ public readonly struct SkillUseState
 
 public enum SkillRejectReason
 {
-    None, NotLearned, Locked, OnCooldown, CannotPay, Restricted
+    None, NotLearned, Locked, OnCooldown, CannotPay, Restricted, Busy, Refused
 }
 </code></pre>
 <h3 id="attack-cast">Attack Cast</h3>
@@ -324,12 +405,55 @@ public sealed class AttackCast
     public AttackCancelReason CancelReason { get; }
 }
 
+public sealed class AttackTarget : MonoBehaviour
+{
+    public bool Matches(TagQuery query);   // AttackCastModule.targetTags uses it
+}
+
 public readonly struct AttackArea
 {
     public AreaShape Shape { get; }
     public Vector3 Center { get; }
     public Vector3 Direction { get; }
     public bool Contains(Vector3 point, float targetRadius = 0f);
+}
+</code></pre>
+<h3 id="combo">Combo</h3>
+<p>Chained blows: presses pick the next move by button, direction and timing.</p>
+<pre><code class="lang-csharp">public sealed class ComboAttacker : MonoBehaviour
+{
+    public ComboAsset Combo { get; set; }
+    public ComboMove Current { get; }
+    public int Step { get; }
+    public int Facing { get; set; }
+    public bool Press(ComboButton button, Vector2 aim, bool airborne);
+    public void Cancel();
+    public event Action&lt;ComboMove&gt; MoveStarted;
+    public event Action&lt;ComboMove, CombatResult&gt; Hit;
+    public event Action&lt;ComboEndReason&gt; Ended;
+}
+
+public enum ComboButton { Light, Heavy }
+</code></pre>
+<h3 id="boss-fight">Boss Fight</h3>
+<p>Phases that start at a share of the health, each with its own attack patterns.</p>
+<pre><code class="lang-csharp">public sealed class BossController : MonoBehaviour
+{
+    public bool IsPlaying { get; }
+    public bool IsDefeated { get; }
+    public BossStep Step { get; }                  // Telegraph, WindUp, Execute, Recovery...
+    public BossPhaseData Phase { get; }
+    public BossPatternData Pattern { get; }
+    public void AddTarget(GameActor target);
+    public void RemoveTarget(GameActor target);
+    public void Play();
+    public void Cancel();
+    public void Notice(GameTag signal);            // the player did something the boss may answer
+    public event Action&lt;BossPhaseData&gt; PhaseChanged;
+    public event Action&lt;BossPatternData&gt; PatternStarted;
+    public event Action&lt;BossStrike&gt; Struck;
+    public event Action&lt;GameTag&gt; Signaled;
+    public event Action Defeated;
 }
 </code></pre>
 <h3 id="gameplay-status">Gameplay Status</h3>
@@ -344,6 +468,9 @@ public sealed class ActorStatuses : MonoBehaviour
     public bool TryApply(StatusEntry status, GameActor source, out StatusInstance instance);
     public bool Remove(ulong instanceId);
     public int RemoveAll(StatusEntry status);
+    public bool Has(GameTag tag);
+    public int RemoveAll(GameTag tag);                 // such as every debuff
+    public IDisposable AddImmunity(GameTag tag);
     public void ClearForStageExit();
     public StatusSnapshot Capture();
     public void Restore(StatusSnapshot snapshot);
@@ -355,44 +482,79 @@ public sealed class ActorStatuses : MonoBehaviour
 </code></pre>
 <h2 id="story-and-stages-systems">Story and Stages systems</h2>
 <h3 id="quest">Quest</h3>
-<p>Tracks quest goals, requirements, progress, and rewards.</p>
-<pre><code class="lang-csharp">public sealed class QuestAsset : ScriptableObject
+<p>A journal on the player tracks quests, counts events and gives the rewards.</p>
+<pre><code class="lang-csharp">public sealed class QuestAsset : ScriptableObject, ITagged
 {
-    public string displayName;
-    public string description;
-    public IReadOnlyList&lt;QuestGoal&gt; Goals { get; }
+    public string Id { get; }
+    public string Title { get; }
+    public string Description { get; }
+    public bool Sequential { get; }
+    public IReadOnlyList&lt;Objective&gt; Objectives { get; }
+    public IReadOnlyList&lt;Reward&gt; Rewards { get; }
+    public IReadOnlyList&lt;GameTag&gt; Tags { get; }
 }
 
-public static class Quests
+public sealed class QuestJournal : MonoBehaviour   // on the player
 {
-    public static event Action&lt;QuestProgress&gt; Progressed;
-    public static event Action&lt;QuestProgress&gt; Completed;
-    public static bool Accept(QuestAsset quest);
-    public static void Report(string tag, int amount);
-    public static bool Has(QuestAsset quest);
-    public static QuestState State(QuestAsset quest);
-    public static bool ClaimReward(QuestAsset quest);
+    public QuestState State(QuestAsset quest);
+    public bool TryAccept(QuestAsset quest);
+    public void Report(GameTag eventTag, int amount = 1);
+    public int Progress(QuestAsset quest, string objectiveId);
+    public bool TryComplete(QuestAsset quest);     // gives the rewards; a full bag leaves it Ready
+    public bool TryFail(QuestAsset quest);
+    public event Action&lt;QuestAsset, QuestState&gt; Changed;
 }
+
+public enum QuestState { Unavailable, Available, Active, Ready, Completed, Failed }
+</code></pre>
+<h3 id="relationship">Relationship</h3>
+<p>An optional module: how characters feel about the player, as rewards and as locks.</p>
+<pre><code class="lang-csharp">public sealed class RelationshipBook : MonoBehaviour
+{
+    public float Value(CharacterRef other, string track = null);
+    public string Level(CharacterRef other, string track = null);
+    public bool IsAtLeast(CharacterRef other, string levelId, string track = null);
+    public void Add(CharacterRef other, float amount, string track = null);
+    public bool TryAddOnce(string rewardId, CharacterRef other, float amount, string track = null);
+    public event Action&lt;RelationshipChange&gt; ValueChanged;
+    public event Action&lt;RelationshipChange&gt; LevelChanged;
+}
+
+public sealed class UnlockRelationshipCondition : IUnlockCondition { }   // opens at a level
+public sealed class QuestRelationshipRule : RelationshipRule { }         // quest reward
+public sealed class UnlockRelationshipRule : RelationshipRule { }        // unlock tree reward
 </code></pre>
 <h3 id="dialogue">Dialogue</h3>
 <p>Plays dialogue lines and presents choices that can jump to labeled lines.</p>
-<pre><code class="lang-csharp">public sealed class DialoguePlayer : MonoBehaviour
+<pre><code class="lang-csharp">public sealed class DialogueSession
 {
-    public DialogueAsset Current { get; }
-    public int CurrentLine { get; }
-    public bool IsPlaying { get; }
-    public event Action&lt;DialogueLine&gt; LineShown;
-    public event Action&lt;DialogueChoice&gt; ChoiceRequested;
-    public event Action Ended;
-    public void Play(DialogueAsset dialogue);
-    public void Continue();
-    public void Choose(string label);
-    public void Stop();
+    public DialogueSession(DialogueAsset asset, Object context = null, bool isDebug = false);
+    public DialogueState State { get; }            // Line, Choice, Waiting, Completed...
+    public DialogueAsset.Line Current { get; }
+    public IReadOnlyList&lt;DialogueAsset.Choice&gt; Choices { get; }
+    public string LastChoiceId { get; }
+    public bool IsFinished { get; }
+    public event Action&lt;DialogueSession&gt; Changed;
+    public bool Start();
+    public bool Advance();
+    public bool Choose(string choiceId);
+    public void Cancel();
 }
 
-public sealed class DialogueAsset : ScriptableObject
+public sealed class DialogueBox : MonoBehaviour    // the ready box
 {
-    public IReadOnlyList&lt;DialogueLine&gt; Lines { get; }
+    public void Attach(DialogueSession session);
+    public void Detach(DialogueSession session);
+    public void Next();
+    public bool Auto { get; set; }
+    public bool SkipRead { get; set; }
+}
+
+public sealed class DialogueAsset : ScriptableObject, ITagged
+{
+    public string Id { get; }
+    public IReadOnlyList&lt;Line&gt; Lines { get; }
+    public IReadOnlyList&lt;GameTag&gt; Tags { get; }
 }
 
 public abstract class DialogueCue   // show a character, move the camera, play music
@@ -484,6 +646,12 @@ public sealed class MiniGameResultCondition : FlowCondition
     public static event Action&lt;StageOutcome&gt; Returned;
 }
 
+public sealed class StageAsset : ScriptableObject, ITagged   // also ChapterAsset
+{
+    public IReadOnlyList&lt;GameTag&gt; Tags { get; }   // such as Stage.Boss
+    public StageKind Kind { get; }                // Stage, Hub
+}
+
 public enum RespawnMode { KeepStage, ResetStage }
 
 public sealed class StageRespawn : MonoBehaviour     // on the player
@@ -539,6 +707,25 @@ public static class LevelBuilder            // Editor
 }
 </code></pre>
 <h2 id="character-systems">Character systems</h2>
+<h3 id="character-select">Character Select</h3>
+<p>The characters a player can choose from, some of them locked at first.</p>
+<pre><code class="lang-csharp">public sealed class PlayerCharacter : MonoBehaviour   // on the player
+{
+    public CharacterEntry Current { get; }
+    public bool CanChange { get; set; }
+    public bool TryChoose(CharacterEntry character);   // false when it is locked
+    public static PlayerCharacter Of(int player);
+    public event Action&lt;PlayerCharacter&gt; Changed;
+}
+
+public sealed class CharacterRoster : ScriptableObject
+{
+    public bool IsOpen(Choice choice);
+    public bool IsOpen(Choice choice, int player);
+    public List&lt;Choice&gt; Shown(int player);
+    public bool NeedsPage(int player);                 // false when there is nothing to choose
+}
+</code></pre>
 <h3 id="character-controller">Character Controller</h3>
 <p>A side scrolling character body: walk, jump, double jump, dash and climb, on 2D physics.</p>
 <pre><code class="lang-csharp">public sealed class CharacterMotor2D : MonoBehaviour, ICharacterMotionState, ICharacterMotionEvents

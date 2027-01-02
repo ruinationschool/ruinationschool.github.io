@@ -1071,8 +1071,37 @@
 <h3 id="what-it-is-for-5">What it is for</h3>
 <p>Flash a sprite on damage, healing, or another event without changing its material. Multiple kinds can run together; the highest priority is shown while the others continue underneath.</p>
 <h3 id="set-up-5">Set up</h3>
-<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>. On <strong>1 Setup</strong>, press <strong>Install</strong> beside <strong>Hit Flash renderer feature</strong>. Select the object containing the renderer, then on <strong>2 Create</strong> press <strong>Add</strong> beside <strong>Hit Flash</strong>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Hit Flash</strong>. Call <code>Flash()</code> when the enemy is hit.</p>
+<p>Open <strong>Tools &gt; RuinationSchool &gt; IndicatorScape</strong>. On <strong>1 Setup</strong>, press <strong>Install</strong> beside <strong>Hit Flash renderer feature</strong> (not needed when every sprite draws In Shader, below). Select the object containing the renderer, then on <strong>2 Create</strong> press <strong>Add</strong> beside <strong>Hit Flash</strong>. Alternatively add <strong>RuinationSchool &gt; IndicatorScape &gt; Hit Flash</strong>. Call <code>Flash()</code> when the enemy is hit.</p>
 <h3 id="settings-5">Settings</h3>
+<h3 id="hit-flash-draw-modes">Hit Flash draw modes</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How it draws</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto</td>
+<td>In Shader where the shader supports it, Overlay elsewhere, decided for each renderer.</td>
+<td>Most objects. Default.</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>The renderer feature paints over the finished picture. Works with any sprite shader.</td>
+<td>A flash that must stay on top of everything drawn over the sprite later.</td>
+</tr>
+<tr>
+<td>In Shader</td>
+<td>The sprite's own shader mixes the colour in. No render pass. Renderers without support do not flash.</td>
+<td>A game that must not add passes.</td>
+</tr>
+</tbody>
+</table>
+<p>Shaders that support In Shader declare <code>_FlashColor</code>: SideScape's <strong>Sprite Fog Lit</strong> does; its Sway shaders do not yet. The Inspector of <strong>Hit Flash</strong> lists the renderers that fall back to Overlay. With Sprite Fog Lit, selecting a sprite shows the colour set on it, read only, under its material.</p>
+<p>In Shader is part of the sprite, so whatever is drawn over the sprite covers the flash too.</p>
 <table>
 <thead>
 <tr>
@@ -1083,6 +1112,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Drawing</td>
+<td>Mode</td>
+<td>Auto, Overlay or In Shader.</td>
+<td>Auto</td>
+</tr>
 <tr>
 <td>Flash Kinds</td>
 <td>Kinds</td>
@@ -3534,6 +3569,36 @@
 <p>Use <code>Notify.Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast, string mergeKey = null, int amount = 0)</code>, <code>Notify.Progress(string message, float from, float to, float target, string mergeKey = null)</code>, or <code>Notify.Show(NotifyRequest request)</code>. A request exposes <code>message</code>, <code>icon</code>, <code>kind</code>, <code>mergeKey</code>, <code>amount</code>, <code>styleId</code>, <code>onClick</code>, <code>from</code>, <code>to</code>, and <code>target</code>. Use <code>Notify.Hold()</code> and dispose its token to release queued requests; nested holds release when the last token is disposed. <code>Notify.Shown</code> publishes requests. On the view, read <code>History</code> and <code>IsFeedOpen</code>, and call <code>ShowFeed()</code>, <code>HideFeed()</code>, <code>ToggleFeed()</code>, or <code>ClearHistory()</code>. History records expose <code>Request</code> and <code>Time</code>.</p>
 <h3 id="tips-and-common-problems-21">Tips and common problems</h3>
 <p>Requests with the same nonempty merge key and kind merge in an active or queued card; amounts add and progress updates its destination. Use stable keys rather than translated message text. Cards use unscaled time, and their timers pause while hovered or selected. Disabling the view clears its visible and queued cards. Requests sent while no view is listening are not displayed.</p>
+<h2 id="ui-burst">UI Burst</h2>
+<p>A short burst of sparks on a Canvas, such as on a button or a full bar. Add <strong>RuinationSchool/IndicatorScape/UI Burst</strong> to a
+UI object and call <code>Emit()</code>, or make one with <code>UIBurst.Create(parent, color)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count, Spark Size, Life</td>
+<td>how many sparks, how big, and for how many seconds</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Outward, Inward or Cone, with Cone Angle and Facing</td>
+</tr>
+<tr>
+<td>Start Radius, Travel</td>
+<td>where they start and how far they fly</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>the same number gives the same burst</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing is emitted while <strong>Reduce Motion</strong> is on.</p>
 <h2 id="drawing-order-and-layers">Drawing order and layers</h2>
 <table>
 <thead>

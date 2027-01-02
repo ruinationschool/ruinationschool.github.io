@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Roguelike: API | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Roguelike: API | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="roguelike-api">Roguelike: API</h1>
+
+<p>Version 0.1.0, may still change. How to use the pack without code: <a href="roguelike.html">manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RuinationSchool.Roguelike</code></td>
+<td>Rules, director, cards, rewards</td>
+</tr>
+<tr>
+<td><code>RuinationSchool.Roguelike.Pages</code></td>
+<td>Pages and things used in a room</td>
+</tr>
+<tr>
+<td><code>RuinationSchool.Roguelike.Saving</code></td>
+<td><code>RunSaveAdapter</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who does what:</strong> <code>RunState</code> holds the rules and values, <code>RunDirector</code> carries them out in the scene, pages only show them.
+Ask the director, not the state: <code>RunState.TryTake</code> records a card but gives no reward.</p>
+<ul>
+<li>A result other than <code>RunResult.Ok</code> changed nothing.</li>
+<li>Only the host may ask. Player numbers start at 0, which is the host.</li>
+<li>The same seed gives the same map and offers, as long as the same choices are made and the Run asset is unchanged.</li>
+</ul>
+<h2 id="run-director">Run Director</h2>
+<pre><code class="lang-csharp">public sealed class RunDirector : MonoBehaviour
+{
+    static RunDirector Current { get; }
+    RunAsset Run { get; }
+    RunContent Content { get; }          // ids to assets
+    RunState State { get; }              // null before the first run and in the hub after one
+    RunRoom Room { get; }
+    RunEncounter Encounter { get; }      // null without a fight
+    RunRoom Hub { get; }                 // null when the scene has none
+    bool IsInHub { get; }
+    IReadOnlyList&lt;RunPlayer&gt; Players { get; }
+    int Level { get; }
+    bool IsRunning { get; }
+    bool IsBusy { get; }                 // a room is loading, or on the way to the hub
+    RunSummary? Summary { get; }
+    Func&lt;bool&gt; IsSaveBusy;               // rooms do not change while true
+
+    RunPlayer Player(int number);
+    bool StartRun(int newSeed = 0, int newLevel = 0);          // seed 0 picks one
+    Awaitable&lt;RunResult&gt; EnterAsync(int node);                 // from State.Reachable()
+    Awaitable&lt;RunResult&gt; EnterSecretAsync(string room);        // RoomAsset.Id
+    void ClearRoom();                                          // for a goal of your own
+    void FailRun();                                            // loses from inside a room
+    void GiveUp();
+    float EnemyHealthFactor { get; }                           // more health on this floor
+    void Strengthen(GameActor enemy);                          // for enemies your own room makes, once each
+    Awaitable&lt;RunResult&gt; ReturnAsync();                        // to the hub, after a run
+
+    RunResult Take(int player, int choice, ulong replace = 0);
+    RunResult Buy(int player, int slot, ulong replace = 0);
+    RunResult Skip(int player);
+    RunResult Reroll(int player);
+    RunResult Answer(int number, int option, ulong replace = 0);
+    List&lt;GameEntry&gt; ReplaceOptions(int player, ulong card);
+    List&lt;GameEntry&gt; AnswerReplaceOptions(int player, int option);
+
+    RunSave Capture();
+    Awaitable&lt;bool&gt; ResumeAsync(RunSave save);
+
+    event Action Started;
+    event Action&lt;RunRoom&gt; RoomEntered;
+    event Action&lt;RunRoom&gt; RoomCleared;
+    event Action&lt;string&gt; OfferReady;     // window id for this kind of room
+    event Action&lt;RunEventAsset&gt; EventReady;
+    event Action MapRequested;           // without a listener the first way is taken
+    event Action&lt;RunSummary&gt; Ended;
+    event Action Returned;               // the players are back in the hub
+    event Action Checkpoint;             // a good moment to save
+}
+</code></pre>
+<p><code>RunSummary</code>: <code>Won</code>, <code>Floor</code>, <code>RoomsCleared</code>, <code>Seed</code>, <code>Level</code>, <code>Paid</code>.</p>
+<p><code>RunResult</code>: <code>Ok</code>, <code>WrongPhase</code>, <code>NoSuchPlayer</code>, <code>NotReachable</code>, <code>NoOffer</code>, <code>BadChoice</code>, <code>NotEnoughMoney</code>, <code>SoldOut</code>,
+<code>MaxStacks</code>, <code>NoRerollsLeft</code>, <code>Blocked</code>, <code>NeedsReplace</code>, <code>NotHost</code>.</p>
+<h3 id="something-has-to-be-given-up">Something has to be given up</h3>
+<pre><code class="lang-csharp">var result = director.Take(player, choice);
+if (result == RunResult.NeedsReplace)
+{
+    var options = director.ReplaceOptions(player, director.State.Offer(player).choices[choice].card);
+    // Let the player choose one of them, then ask again:
+    result = director.Take(player, choice, options[picked].Id);
+}
+</code></pre>
+<h2 id="run-state">Run State</h2>
+<p>Read it for a HUD or a page. <code>Changed</code> is raised after the values changed.</p>
+<pre><code class="lang-csharp">public sealed partial class RunState
+{
+    RunPhase Phase { get; }              // Choosing, InRoom, Reward, Won, Lost
+    RunConfig Config { get; }
+    RunMap Map { get; }                  // Nodes, Floors
+    int Seed { get; }
+    int Biome { get; }                   // the current map or stage group, from 0
+    int Node { get; }                    // -1 before the first room of a map
+    string Room { get; }
+    string EventId { get; }
+    RoomKind Kind { get; }
+    int Floor { get; }                   // from 1 over the whole run
+    int Revives { get; }
+    int RoomsCleared { get; }
+    int Players { get; }
+    bool IsOver { get; }
+    bool IsLast { get; }
+    bool IsShopOpen { get; }
+
+    List&lt;int&gt; Reachable();
+    RunOffer Offer(int player);          // null when there is none; read only
+    IReadOnlyList&lt;RunHeldCard&gt; Cards(int player);
+    int Stacks(int player, ulong card);
+    int Money(int player);
+    int Earned(int player);
+    int RerollsLeft(int player);
+    int RerollPrice(int player);
+    void AddStart(int player, int money = 0, int rewardRerolls = 0, int shopRerolls = 0, int revives = 0);
+    bool HasAnswered(int player);
+
+    RunResult CanEnter(int node);
+    RunResult CanEnterSecret(string room);
+    RunResult CanTake(int player, int choice);
+    RunResult CanBuy(int player, int slot);
+    RunResult CanAnswer(int player, int option);
+
+    event Action&lt;RunChange&gt; Changed;     // Kind, Player (-1 = team), Card, Amount
+}
+</code></pre>
+<ul>
+<li><code>RunOffer</code>: <code>shop</code>, <code>rerolls</code>, <code>choices</code>.</li>
+<li><code>RunChoice</code>: <code>kind</code> (<code>Card</code>, <code>Money</code>, <code>Heal</code>), <code>card</code>, <code>rarity</code>, <code>amount</code>, <code>price</code>, <code>sold</code>, <code>luck</code>.</li>
+<li>The matching <code>Try...</code> calls are for tests and simulations without a scene:</li>
+</ul>
+<pre><code class="lang-csharp">var state = new RunState(run.Build().Config, seed: 42);
+state.TryEnter(state.Reachable()[0]);
+state.TryClear();
+</code></pre>
+<h2 id="run-player">Run Player</h2>
+<pre><code class="lang-csharp">public sealed class RunPlayer : MonoBehaviour   // next to a GameActor
+{
+    GameActor Actor { get; }
+    Inventory Bag { get; }                      // null without one
+    RunDirector Director { get; }
+    int Number { get; }
+    ActorStat Health { get; }
+    bool IsAlive { get; }
+    PermanentUpgrades Upgrades { get; }         // bought between runs; null without the component
+    void Earn(int amount);
+    void Heal(float percent);
+    IEnumerable&lt;RunCard&gt; SkillCards();
+    IEnumerable&lt;SkillEntry&gt; RunSkills();        // skills learned in this run
+    event Action RoomEntered, RoomCleared;
+}
+</code></pre>
+<h3 id="permanent-upgrades">Permanent upgrades</h3>
+<p><code>RunStartGift</code> is an upgrade gift of RPGScape's Permanent Upgrades: <code>money</code>, <code>rewardRerolls</code>, <code>shopRerolls</code>, <code>revives</code>,
+<code>card</code>, each once per level. The Run Director gives them when a run starts, not when a saved run goes on. <code>RunPlayer</code>
+is an <code>IUpgradeLock</code>: nothing can be bought or refunded while a run goes on or <code>RunDirector.IsResuming</code> is true.</p>
+<h2 id="extend-it">Extend it</h2>
+<p>New types appear in the type menus of the Inspector by themselves. Keep them <code>[Serializable]</code>.</p>
+<h3 id="a-reward">A reward</h3>
+<p><code>InstantReward</code> is given once. <code>LastingReward</code> works for the run: it is applied again after loading, and its handle must
+undo everything it did.</p>
+<pre><code class="lang-csharp">[Serializable]
+public sealed class KeyReward : InstantReward
+{
+    [Header(&quot;Key&quot;)] [Min(1)] public int amount = 1;
+    public override void Give(RunPlayer player, RewardUse use) =&gt; MyKeys.Add(player.Number, amount);
+    public override string Describe(RunPlayer player, int stacks, uint luck) =&gt; &quot;+&quot; + amount + &quot; key&quot;;
+}
+</code></pre>
+<ul>
+<li><code>Check(player, options)</code> may answer <code>Blocked</code> (not offered) or <code>NeedsReplace</code> (fill <code>options</code>; the pick comes back as
+<code>use.Replace</code>).</li>
+<li><code>player</code> is null in <code>Describe</code> while editing.</li>
+<li>Use <code>luck</code> for random values, so the card shows what it gives.</li>
+</ul>
+<h3 id="a-card-source">A card source</h3>
+<pre><code class="lang-csharp">[Serializable]
+public sealed class PetSource : CardSource
+{
+    [Header(&quot;Pets&quot;)] public List&lt;PetEntry&gt; pets = new List&lt;PetEntry&gt;();   // PetEntry : GameEntry
+    public override void Collect(List&lt;RunCard&gt; into)
+    {
+        foreach (var pet in pets) if (pet) into.Add(new RunCard(pet, new PetReward { pet = pet }));
+    }
+}
+</code></pre>
+<p><code>Find(list, tag)</code> also returns every entry of that type with the tag from the database.</p>
+<h3 id="a-trigger-action">A trigger action</h3>
+<pre><code class="lang-csharp">[Serializable]
+public sealed class PushAction : TriggerAction          // using RuinationSchool.CombatTriggers
+{
+    [Header(&quot;Push&quot;)] public float force = 5f;
+    public override void Run(TriggerContext context) { if (context.Other) MyPhysics.Push(context.Other, force); }
+    public override string Describe() =&gt; &quot;push away&quot;;
+}
+</code></pre>
+<p><code>TriggerContext</code>: <code>Actor</code>, <code>Other</code>, <code>Point</code>, <code>Stacks</code>. <code>Other</code> may be null. For the player of a run use
+<code>context.Actor.GetComponent&lt;RunPlayer&gt;()</code>.</p>
+<p>These types are in RPGScape (<code>RuinationSchool.CombatTriggers</code>): <code>TriggerAction</code>, <code>TriggerEffect</code>, <code>DamageBonusEffect</code>.
+Derive <code>TriggerBase</code> for a new moment, as <code>RoomTriggerEffect</code> does for entering and clearing a room. Cards saved with the
+old place of these types load as before.</p>
+<h3 id="something-in-a-room">Something in a room</h3>
+<ul>
+<li><code>IRunRoomPart.Bind(RunDirector)</code> is called on every component of a room when it appears.</li>
+<li><code>RunInteract</code> (Pages) is the base for things used with a key: override <code>Use()</code>. Its <strong>Prompt</strong> is an <code>InteractionPrompt</code> of IndicatorScape.</li>
+<li><code>RunPage</code> (Pages) is the base for a page: override <code>Show()</code>. Set <code>MustAnswer</code> when the run cannot go on without it.</li>
+</ul>
+<h3 id="a-room-with-rules-of-its-own">A room with rules of its own</h3>
+<p>For &quot;beat N&quot; and &quot;collect N&quot;, set the goal to Objectives and use a Stage Goal (RPGScape, <code>RuinationSchool.Stage</code>):</p>
+<pre><code class="lang-csharp">public static class StageGoals                  // where reporters report, host only
+{
+    static void Report(GameTag eventTag, int amount = 1);
+    static void ReportDefeat(GameTag eventTag); // quests count it too
+    static event Action&lt;GameTag, int&gt; Reported;
+    static event Action&lt;GameTag&gt; Defeated;
+}
+
+public sealed class StageGoal : MonoBehaviour   // one per stage or room
+{
+    IReadOnlyList&lt;Objective&gt; Objectives; bool IsMet; bool CompleteStage; UnityEvent Met;
+    int Count(int index);
+    void Report(GameTag eventTag, int amount = 1);
+    void ResetProgress();
+    int[] Capture(); void Restore(IReadOnlyList&lt;int&gt; saved);   // counts from the host
+    event Action Changed;
+}
+</code></pre>
+<p>For any other rule set the goal of the room to Custom. Then only your code ends it:</p>
+<pre><code class="lang-csharp">public sealed class SurviveRoom : MonoBehaviour, IRunRoomPart
+{
+    [Header(&quot;Goal&quot;)] [SerializeField] private float seconds = 30f;
+    private RunDirector run;
+    public void Bind(RunDirector director) =&gt; run = director;
+    private void Update()
+    {
+        if (run.IsBusy || run.State.Phase != RunPhase.InRoom) return;
+        if ((seconds -= Time.deltaTime) &lt;= 0f) run.ClearRoom();      // or run.FailRun()
+    }
+}
+</code></pre>
+<p><code>DefenseRoom</code> (assembly <code>RuinationSchool.Roguelike.TowerDefense</code>, only with Tower Defense installed) is a larger one:
+<code>Match</code>, <code>Battle</code>, <code>IsDefending</code>, <code>CallWave()</code>. <code>TowerEffectReward</code> is the reward for its towers.
+It gives the match what the player has open: <code>Match.SetMeta(0, Book.Owned())</code>.</p>
+<h2 id="records-and-unlocks">Records and unlocks</h2>
+<pre><code class="lang-csharp">public static class RunRecords           // of the whole team
+{
+    static int Runs, Wins, BestFloor;
+    static int BestLevel;                // -1 before the first win
+    static int OpenLevel;                // highest difficulty that may be chosen
+    static event Action Changed;
+}
+</code></pre>
+<p><code>UnlockRunRecord</code> is an unlock condition over <code>Wins</code>, <code>Runs</code>, <code>BestFloor</code> or <code>DifficultyWon</code>.</p>
+<h2 id="buttons-and-texts">Buttons and texts</h2>
+<p><code>RunPageFlow.OpenStart()</code> opens the character page when there is something to choose, otherwise the start page.</p>
+<p><code>RunPageFlow</code> listens to <code>MenuButton</code> signals: <code>run.start</code> (reads the inputs <code>run.seed</code> and <code>run.level</code>), <code>run.retry</code>,
+<code>run.giveup</code>, <code>run.hub</code> (closes the summary, which leads to the hub when there is one). It fills these <code>PageValue</code> keys:</p>
+<ul>
+<li>while playing: <code>gold</code>, <code>floor</code>, <code>run.rerolls</code>, <code>run.revives</code></li>
+<li>after the run: <code>run.result</code>, <code>run.floor</code>, <code>run.rooms</code>, <code>run.seed</code>, <code>run.level</code>, <code>run.paid</code></li>
+</ul>
+<h2 id="co-op">Co-op</h2>
+<p><code>RunChannel</code> (assembly <code>RuinationSchool.Roguelike.Network</code>) shares one <code>RunState</code> through a <code>NetworkSession</code> of Core.
+Players ask, the host decides and sends the whole run back.</p>
+<pre><code class="lang-csharp">var channel = new RunChannel(session);                    // every machine, once
+director.Started += () =&gt; channel.Bind(director.State, director);   // host, each run
+channel.Bind(new RunState(run.Build(players, level).Config, 1));    // client: same Run asset, level and player count
+
+channel.Take(choice);  channel.Buy(slot);  channel.Skip();  channel.Reroll();  channel.Answer(option);   // every player
+channel.Enter(node);   channel.EnterSecret(room);  channel.SetPresent(player, false);                    // host only
+channel.Changed += Refresh;                               // every machine; read channel.State
+</code></pre>
+<ul>
+<li>Player numbers are those of the session; the host is 0. Player 1 of the session is <code>RunPlayer</code> number 1.</li>
+<li>What the host changes by itself, such as a cleared room, is sent without asking. A late player gets the whole run.</li>
+<li><code>IRunCommands</code> is what the host runs a request through. <code>RunDirector</code> is one and also gives the reward and loads the
+room; without one only the rules change.</li>
+<li>Not shared: enemies, health, bags, and the stage itself. The pages read the local <code>RunDirector</code>, so a client needs its
+own screens on <code>channel.State</code>. Tested with two machines in one process, not over a real network.</li>
+</ul>
+<h2 id="damage-from-cards">Damage from cards</h2>
+<p><code>DamageBonusEffect</code> uses <code>Combat.Modifying</code> of RPGScape. Subscribe to it for rules of your own:</p>
+<pre><code class="lang-csharp">Combat.Modifying += hit =&gt; { if (hit.Critical &amp;&amp; hit.Target.Has(undead)) hit.Scale *= 2f; };
+</code></pre>
+<h2 id="other-types">Other types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RunAsset</code></td>
+<td>All settings. <code>Build(players, level)</code> returns <code>RunContent</code>, <code>AllRooms()</code>, <code>UsePreset(preset)</code></td>
+</tr>
+<tr>
+<td><code>RunContent</code></td>
+<td><code>Config</code>, <code>Card(id)</code>, <code>Room(id)</code>, <code>Enemy(id)</code>, <code>Event(id)</code></td>
+</tr>
+<tr>
+<td><code>RunCard</code></td>
+<td><code>Entry</code>, <code>Title</code>, <code>Rules</code>, <code>Rewards</code>, <code>Check</code>, <code>Describe</code></td>
+</tr>
+<tr>
+<td><code>RunRoom</code>, <code>RunExit</code>, <code>RoomSpawnPoint</code></td>
+<td>The parts of a stage prefab. <code>RunExit.UnlockId</code> locks a secret way</td>
+</tr>
+<tr>
+<td><code>RoomAsset.UnlockId</code>, <code>RunRoomInfo.Locked</code></td>
+<td>A stage that waits for an unlock is left out of the map</td>
+</tr>
+<tr>
+<td><code>RunEncounter</code></td>
+<td><code>Alive</code>, <code>EnemyAt(index)</code>, <code>Wave</code>, <code>Waves</code>, <code>IsLastWave</code>, <code>IsDone</code>, <code>Skip()</code>, events <code>Spawned</code>, <code>Beaten</code></td>
+</tr>
+<tr>
+<td><code>RunIndicators</code>, <code>RunImpact</code> (assembly <code>RuinationSchool.Roguelike.Feel</code>)</td>
+<td>Show a run with IndicatorScape and SideScape. They only listen, so a game can leave them out</td>
+</tr>
+<tr>
+<td><code>RunMap.Create(config, seed, biome)</code></td>
+<td>The map alone, without a run</td>
+</tr>
+<tr>
+<td><code>RunWaves.Build(...)</code>, <code>RunWaves.BudgetOf(...)</code></td>
+<td>The enemies of a room without spawning them</td>
+</tr>
+<tr>
+<td><code>RunRandom.For(seed, stream, node, player, roll)</code></td>
+<td>Repeatable random numbers</td>
+</tr>
+<tr>
+<td><code>RunSaveAdapter</code></td>
+<td>Saves a run through <code>GameSave</code> under the key <code>roguelike.run</code>. <code>RequestSave()</code> saves soon, for a change outside of a run</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

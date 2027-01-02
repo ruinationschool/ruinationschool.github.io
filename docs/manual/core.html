@@ -151,6 +151,49 @@ here can still change.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="small-helpers">Small helpers</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open On Start</td>
+<td>opens the window on this object when the scene starts, such as the main menu</td>
+</tr>
+<tr>
+<td>Window Backdrop</td>
+<td>tints and blurs what is behind a window</td>
+</tr>
+<tr>
+<td>Confirm Window Template</td>
+<td>your own look for the confirm popup</td>
+</tr>
+<tr>
+<td>Hide With Hud</td>
+<td>hides a canvas while a window that hides the HUD is open</td>
+</tr>
+<tr>
+<td>Loading Bar</td>
+<td>shows the progress of a Scene Transition</td>
+</tr>
+<tr>
+<td>Card Slide Controls</td>
+<td>previous and next buttons and a dot for each page of a sliding Card List</td>
+</tr>
+<tr>
+<td>Stage Pause Member</td>
+<td>freezes the bodies, Animators and particles under an object during a stage pause</td>
+</tr>
+<tr>
+<td>Time Member Animator, Time Member Particles</td>
+<td>let an Animator or a particle system follow the Game Clock</td>
+</tr>
+</tbody>
+</table>
 <h2 id="the-core-window">The Core window</h2>
 <p>Everything is in one window, <strong>Tools &gt; RuinationSchool &gt; Core</strong>.</p>
 <table>
@@ -195,6 +238,8 @@ belong to any parent, so a check for its parent group does not find it.</li>
 file or on another player's machine.</li>
 <li>A name typed by code can be misspelled, and nothing would tell you.</li>
 </ul>
+<p>To show tags on the screen as icons, text or both, with a description under the pointer, create a <strong>Tag Style Set</strong>
+and add a <strong>Tag Row</strong> to your UI. A tag without a row in the set, and without a listed parent, is not shown.</p>
 <h2 id="used-with-indicatorscape">Used with IndicatorScape</h2>
 <p>Notifications are sent through Core. IndicatorScape draws them as cards; see the
 <a href="indicatorscape.html">IndicatorScape manual</a>.</p>

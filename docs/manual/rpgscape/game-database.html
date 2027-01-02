@@ -130,8 +130,24 @@ permanent ID, so renaming it does not break saves.</p>
 <td>Sound Module</td>
 <td>sounds for picking up, using and wearing</td>
 </tr>
+<tr>
+<td>Upgradeable</td>
+<td>the upgrade tracks of an item</td>
+</tr>
+<tr>
+<td>Skill Use, Attack Cast</td>
+<td>cooldown and cost of a skill, and what it hits, see <a href="attacks.html">Attacks</a></td>
+</tr>
+<tr>
+<td>Damage Rules Module</td>
+<td>damage multipliers, see <a href="combat.html">Combat</a></td>
+</tr>
 </tbody>
 </table>
+<h2 id="characters-in-the-scene">Characters in the scene</h2>
+<p><strong>Game Actor</strong> makes an object one of your characters: it holds its stats, skills and classes. In code,
+<code>ChangeCharacter</code> makes it another character and <code>Forget</code> takes a learned skill away. To let the player choose, see
+<a href="character-select.html">Character Select</a>.</p>
 <h2 id="balance-in-the-table">Balance in the table</h2>
 <p>The Database tab is one table. <strong>Module Columns</strong> adds the values inside modules, so you can compare every weapon
 side by side. <strong>Every shown row</strong> sets, adds to or multiplies one column for all rows you are looking at, and one

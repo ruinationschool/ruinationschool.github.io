@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Relationships | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Relationships | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="relationships">Relationships</h1>
+
+<p>How other characters feel about the player, as levels such as Stranger, Friend and Close. It is an optional module of RPGScape: the code comes with the pack, and nothing changes in your game until you add it.</p>
+<h2 id="add-it">Add it</h2>
+<ol>
+<li>Open <strong>Tools &gt; RuinationSchool &gt; RPGScape</strong> and press <strong>Add Relationship</strong> on the <strong>Scene Setup</strong> page, with your player selected.</li>
+<li>It makes <strong>Relationship</strong> data in <code>Assets/RuinationSchool/Relationship/</code> (a Friendship track from 0 to 100), and puts a <strong>Relationship Book</strong> and a <strong>Relationship Save Adapter</strong> on the player.</li>
+<li>The <strong>Relationship</strong> window opens. Everything below is set there.</li>
+</ol>
+<p>Pressing it again adds nothing twice. <strong>Remove From Scene</strong> on the Setup tab takes the components out and keeps your data.</p>
+<p>Characters are the ones of your Game Database: make them on the <strong>Characters</strong> page.</p>
+<h2 id="the-window">The window</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>add to or remove from the open scene, open the sample</td>
+</tr>
+<tr>
+<td>Levels</td>
+<td>tracks (friendship, trust...), their range, and the names reached at a value</td>
+</tr>
+<tr>
+<td>Start Values</td>
+<td>characters who do not begin at the start value</td>
+</tr>
+<tr>
+<td>Rewards</td>
+<td>what raises or lowers a relationship</td>
+</tr>
+<tr>
+<td>Locks</td>
+<td>what opens at a level</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>what would not work</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rewards">Rewards</h2>
+<table>
+<thead>
+<tr>
+<th>Reward</th>
+<th>Where you set it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A quest is completed (or reaches another state)</td>
+<td>Rewards tab, <strong>From Quest</strong>. The Quest Journal sits beside the Relationship Book</td>
+</tr>
+<tr>
+<td>An unlock opens: a bought unlock tree node, a finished stage, an achievement</td>
+<td>Rewards tab, <strong>From Unlock</strong></td>
+</tr>
+<tr>
+<td>A day of a Daily Reward Table</td>
+<td>the day's reward, <strong>Relationship Daily Reward</strong></td>
+</tr>
+<tr>
+<td>A dialogue line or choice</td>
+<td>the cue <strong>Change Relationship</strong></td>
+</tr>
+<tr>
+<td>A cutscene or event</td>
+<td>the ActionFlow action <strong>Change Relationship</strong> (needs ActionFlow)</td>
+</tr>
+<tr>
+<td>A gift, a chest, a button</td>
+<td>the <strong>Relationship Giver</strong> component: call Give from a UnityEvent</td>
+</tr>
+</tbody>
+</table>
+<p>A quest or unlock reward is given once, also after loading a save. Values never leave the range of their track.</p>
+<h2 id="lock-with-a-level">Lock with a level</h2>
+<p>On the <strong>Locks</strong> tab choose a character, a track and a level, then add it to:</p>
+<ul>
+<li>an <strong>Unlock Definition</strong>, used by stages, skills, shop entries and anything else that reads unlocks</li>
+<li>a node of an <strong>Unlock Tree</strong>, so only a friend can buy it</li>
+</ul>
+<p>The player sees text such as &quot;be Friend with Mira&quot; and the progress towards it. <strong>An opened unlock stays open</strong>, also when the relationship drops later.</p>
+<p>For a door that closes again, or a quest that can only be accepted by a friend, use the condition <strong>Relationship Condition</strong> where a Game Database condition is asked for (quest Accept Condition, actor checks). Dialogue lines and choices have <strong>Relationship Dialogue Condition</strong>, and ActionFlow has <strong>Relationship Flow Condition</strong>.</p>
+<h2 id="save">Save</h2>
+<p>The Relationship Save Adapter keeps the values and the rewards already given. Give each player's book a save key of its own.</p>
+<h2 id="sample">Sample</h2>
+<p><strong>Open Sample Scene</strong> on the Setup tab, then press Play: walk with A and D, jump with Space, use with E. Talk to Mira, pick the flower on the left, bring it back. The quest makes you friends, the gate opens, and behind it you can learn Mira's song and give the ribbon.</p>
+<p>The sample needs the Input System package.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Values are between the owner of a book and a character. Relationships between two other characters are not tracked. A faction can be made as a character.</li>
+<li>Values do not change over time by themselves.</li>
+<li>RPGScape has no co-op yet. Each book belongs to a player number, ready for it.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -115,6 +115,14 @@
 <td>whether the boss was defeated</td>
 </tr>
 <tr>
+<td>Skill Use Save Adapter</td>
+<td>cooldowns and charges</td>
+</tr>
+<tr>
+<td>Status Save Adapter</td>
+<td>the statuses on a character</td>
+</tr>
+<tr>
 <td>Audio Save Adapter</td>
 <td>the four volumes</td>
 </tr>
@@ -124,11 +132,13 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Save ID</strong> gives an object in the scene its own permanent id.</p>
 <p>The adapters join the save by themselves and get their own key when you add them. Keep the key the same after you
 release your game, or older saves will not find the data.</p>
 <h2 id="save-slot-screen">Save slot screen</h2>
 <p>Press <strong>Create Save Slot Screen</strong> on the Home page. It makes three save buttons and three load buttons as a prefab
-you can restyle. An empty slot cannot be loaded.</p>
+you can restyle. An empty slot cannot be loaded. Each button is a <strong>Save Slot Button</strong>, set to Load, Save or New Game.
+The <strong>Save Slots</strong> <a href="../game-pages.html">Game Page</a> does the same on one page.</p>
 <p>A slot has to be chosen before the game can save: start a new game in it or load it.</p>
 <h2 id="auto-save">Auto save</h2>
 <p>The Auto Save component saves on a timer, on a scene change or when asked, into files of its own. A Save Point

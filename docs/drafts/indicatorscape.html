@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>IndicatorScape API Draft | Ruination School Docs </title>
+      <title>IndicatorScape API | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="IndicatorScape API Draft | Ruination School Docs ">
+      <meta name="title" content="IndicatorScape API | Ruination School Docs ">
       
       
       <link rel="icon" href="../logo.png">
@@ -85,7 +85,7 @@
         </div>
 
         <article data-uid="">
-<h1 id="indicatorscape-api-draft">IndicatorScape API Draft</h1>
+<h1 id="indicatorscape-api">IndicatorScape API</h1>
 
 <div class="WARNING">
 <h5>Warning</h5>
@@ -252,7 +252,7 @@ public sealed class PingTag : MonoBehaviour
 public enum HealthBarShape { Rectangle, Rounded, Slanted, Circle }
 </code></pre>
 <h3 id="boss-bar">Boss Bar</h3>
-<p>Planned: a large screen bar with several health bars, phase markers, a shield and a stagger gauge.</p>
+<p>A large screen bar with several health bars, phase markers, a shield and a stagger gauge.</p>
 <pre><code class="lang-csharp">public sealed class BossBar : MonoBehaviour, ITimedPhase, IUIFeedback
 {
     public StaggerBar Stagger { get; }
@@ -276,19 +276,18 @@ public sealed class StaggerBar : MonoBehaviour, IUIFeedback
 }
 </code></pre>
 <h3 id="damage-number">Damage Number</h3>
-<p>Planned: shows damage values at world positions, drawn together in one mesh.</p>
-<pre><code class="lang-csharp">public sealed class DamageNumberSpawner : MonoBehaviour, IUIFeedback
+<p>Shows short floating texts at world positions, such as damage, with a colour and size for each kind.</p>
+<pre><code class="lang-csharp">public sealed class FloatTextSpawner : MonoBehaviour   // on a Canvas
 {
-    public void Show(float value, Vector3 worldPosition, DamageNumberStyle style = null);
-    public void Fire(string id);   // &quot;Ping&quot;
-    public void Set(string id, bool active);
+    public IReadOnlyList&lt;TextType&gt; Types { get; }
+    public void SetType(string id, Color color, float sizeScale = 1f);
+    public bool Show(string message, Vector3 worldPosition);
+    public bool Show(string message, Vector3 worldPosition, string type);   // &quot;Damage&quot;, &quot;Heal&quot;, &quot;Mana&quot;, &quot;Energy&quot; or your own
+    public void Clear();
 }
-
-// Font, color, size, duration and motion curves
-public sealed class DamageNumberStyle : ScriptableObject { }
 </code></pre>
 <h3 id="hit-flash">Hit Flash</h3>
-<p>Planned: briefly flashes a sprite when it takes a hit.</p>
+<p>Briefly flashes a sprite when it takes a hit.</p>
 <pre><code class="lang-csharp">public sealed class HitFlash : MonoBehaviour, IUIFeedback
 {
     public Color color;
@@ -302,7 +301,7 @@ public sealed class DamageNumberStyle : ScriptableObject { }
 </code></pre>
 <h2 id="aiming-and-targets-systems">Aiming and Targets systems</h2>
 <h3 id="targeting">Targeting</h3>
-<p>Planned: finds, selects and locks targets, and lets other packages read the current one.</p>
+<p>Finds, selects and locks targets, and lets other packages read the current one.</p>
 <pre><code class="lang-csharp">public interface ITargetSource
 {
     Transform Target { get; }   // null = no target
@@ -333,7 +332,7 @@ public sealed class Targeting : MonoBehaviour, ITargetSource
 }
 </code></pre>
 <h3 id="target-marker">Target Marker</h3>
-<p>Planned: marks the selected or locked object and moves to the next target.</p>
+<p>Marks the selected or locked object and moves to the next target.</p>
 <pre><code class="lang-csharp">public sealed class TargetMarker : MonoBehaviour
 {
     public Transform Target { get; }
@@ -346,7 +345,7 @@ public sealed class Targeting : MonoBehaviour, ITargetSource
 }
 </code></pre>
 <h3 id="crosshair">Crosshair</h3>
-<p>Planned: shows the aimed point or direction, with spread and state.</p>
+<p>Shows the aimed point or direction, with spread and state.</p>
 <pre><code class="lang-csharp">public sealed class Crosshair : MonoBehaviour, IUIFeedback
 {
     public Camera TargetCamera { get; set; }
@@ -365,7 +364,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 </code></pre>
 <h2 id="skills-and-paths-systems">Skills and Paths systems</h2>
 <h3 id="skill-indicator">Skill Indicator</h3>
-<p>Planned: shows the area, direction and progress of a skill on the ground or screen plane.</p>
+<p>Shows the area, direction and progress of a skill on the ground or screen plane.</p>
 <pre><code class="lang-csharp">public sealed class SkillIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
 {
     public SkillIndicatorShape shape;
@@ -385,7 +384,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 }
 </code></pre>
 <h3 id="cooldown-and-charge">Cooldown and Charge</h3>
-<p>Planned: shows when a skill is ready, its remaining time, charges and hold progress.</p>
+<p>Shows when a skill is ready, its remaining time, charges and hold progress.</p>
 <pre><code class="lang-csharp">public sealed class CooldownIndicator : MonoBehaviour, IUIFeedback
 {
     public CooldownState State { get; }   // Ready, CoolingDown, Charging
@@ -398,7 +397,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 }
 </code></pre>
 <h3 id="path-indicator">Path Indicator</h3>
-<p>Planned: draws a flowing path through points and can trim the part a follower has passed.</p>
+<p>Draws a flowing path through points and can trim the part a follower has passed.</p>
 <pre><code class="lang-csharp">public sealed class PathIndicator : MonoBehaviour, ITimedPhase, IUIFeedback
 {
     public Transform follower;
@@ -409,7 +408,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 }
 </code></pre>
 <h3 id="trajectory-preview">Trajectory Preview</h3>
-<p>Planned: previews a projectile path and where it will hit.</p>
+<p>Previews a projectile path and where it will hit.</p>
 <pre><code class="lang-csharp">public sealed class TrajectoryPreview : MonoBehaviour, ITimedPhase, IUIFeedback
 {
     public float gravityScale;
@@ -424,7 +423,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 </code></pre>
 <h2 id="status-and-warnings-systems">Status and Warnings systems</h2>
 <h3 id="status-effect">Status Effect</h3>
-<p>Planned: shows active effects such as poison or buffs, with stacks and time left.</p>
+<p>Shows active effects such as poison or buffs, with stacks and time left.</p>
 <pre><code class="lang-csharp">public sealed class StatusEffectBar : MonoBehaviour
 {
     public event Action&lt;string&gt; Expiring;
@@ -435,7 +434,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 }
 </code></pre>
 <h3 id="critical-warning">Critical Warning</h3>
-<p>Planned: warns about states that need a quick reaction, such as low health.</p>
+<p>Warns about states that need a quick reaction, such as low health.</p>
 <pre><code class="lang-csharp">public static class CriticalWarnings
 {
     public static event Action&lt;string&gt; Pulsed;
@@ -446,7 +445,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 }
 </code></pre>
 <h3 id="directional-threat">Directional Threat</h3>
-<p>Planned: shows which direction an attack or danger comes from.</p>
+<p>Shows which direction an attack or danger comes from.</p>
 <pre><code class="lang-csharp">public static class Threats
 {
     public static event Action&lt;ThreatInfo&gt; Shown;
@@ -458,7 +457,7 @@ public enum CrosshairState { Normal, OverTarget, Blocked, Disabled }
 </code></pre>
 <h2 id="screen-and-messages-systems">Screen and Messages systems</h2>
 <h3 id="screen-effect">Screen Effect</h3>
-<p>Planned: plays full-screen effects such as speed lines, with player settings for motion and flashing.</p>
+<p>Plays full-screen effects such as speed lines, with player settings for motion and flashing.</p>
 <pre><code class="lang-csharp">public static class ScreenEffects
 {
     public static float Intensity { get; set; }
@@ -478,28 +477,18 @@ public sealed class ScreenEffectHandle : ITimedPhase
 }
 </code></pre>
 <h3 id="notifications">Notifications</h3>
-<p>Planned: queues short player-facing messages and larger announcements, and merges repeats.</p>
+<p>Queues short messages, larger announcements and progress, and merges repeats.</p>
 <pre><code class="lang-csharp">public static class Notify
 {
-    public static event Action&lt;NotifyInfo&gt; Shown;
-    public static void Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast);
-    public static void Show(string message, Sprite icon, string mergeKey, int amount);
+    public static event Action&lt;NotifyRequest&gt; Shown;
+    public static void Show(string message, Sprite icon = null, NotifyKind kind = NotifyKind.Toast,
+        string mergeKey = null, int amount = 0);
     public static void Show(NotifyRequest request);
-    public static void Hold();      // keep the queue waiting, such as in a cutscene
-    public static void Release();
+    public static void Progress(string message, float from, float to, float target, string mergeKey = null);
+    public static IDisposable Hold();   // the queue waits until this is disposed, such as in a cutscene
 }
 
-public sealed class NotifyRequest
-{
-    public string message;
-    public Sprite icon;
-    public NotifyKind kind;
-    public string mergeKey;
-    public int amount;
-    public string styleId;
-}
-
-public enum NotifyKind { Toast, Big }
+public enum NotifyKind { Toast, Big, Progress }
 </code></pre>
 
 </article>

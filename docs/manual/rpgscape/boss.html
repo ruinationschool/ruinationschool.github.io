@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Boss Fights | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Boss Fights | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="boss-fights">Boss Fights</h1>
+
+<p>A boss is a prefab with phases, and each phase has patterns. A pattern warns, hits and rests.</p>
+<h2 id="make-a-boss">Make a boss</h2>
+<ol>
+<li>Give the boss a character from the Game Database, with a health stat.</li>
+<li>Add <strong>Boss Controller</strong> and choose that stat in <strong>Health</strong>.</li>
+<li>Add the phases, full health first. Their patterns can be edited in the same Inspector, with time bars.</li>
+<li>Look at the messages in the Inspector: they say what is missing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Phase setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter At Health</td>
+<td>1 is full health, 0.5 starts at half</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>how fast its patterns run</td>
+</tr>
+<tr>
+<td>Interrupt Pattern</td>
+<td>stops the running pattern when the phase starts</td>
+</tr>
+<tr>
+<td>Transition Pattern</td>
+<td>played once at the start of the phase</td>
+</tr>
+<tr>
+<td>Selection Mode</td>
+<td>in order, random, by weight, by condition, or as an answer to what the player does</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pattern setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telegraph, Wind Up, Recovery</td>
+<td>warning, the last moment before the hit, and the opening for the player</td>
+</tr>
+<tr>
+<td>Cooldown, Weight, Max Consecutive</td>
+<td>how often it comes</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>distance, boss health, or a tag or stat of the target</td>
+</tr>
+<tr>
+<td>React To</td>
+<td>the signal this pattern answers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-pattern-can-do">What a pattern can do</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strike</td>
+<td>hits a circle at the boss, the target, or the floor under the target</td>
+</tr>
+<tr>
+<td>Projectile</td>
+<td>shots in a fan or a circle, in volleys</td>
+</tr>
+<tr>
+<td>Summon</td>
+<td>makes prefabs, removed when the boss falls unless you keep them</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td>tells the scene something. <strong>Boss Signal Listener</strong> turns it into events, such as a falling platform</td>
+</tr>
+<tr>
+<td>Wait</td>
+<td>a pause</td>
+</tr>
+</tbody>
+</table>
+<p>Actions run one after another. <strong>With Previous</strong> starts one together with the one before.</p>
+<h2 id="start-and-end">Start and end</h2>
+<pre><code class="lang-csharp">boss.AddTarget(player);     // who can be hit
+boss.Play();
+boss.Defeated += () =&gt; { };
+boss.Notice(tag);           // the player did something the boss may answer
+</code></pre>
+<p>In a flow, <strong>Start Boss Fight</strong> waits for the end of the fight. With <strong>Continue On Defeat</strong> the flow goes on after a
+loss too, and <strong>Boss Won</strong> splits the two ways.</p>
+<h2 id="add-to-it">Add to it</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boss Combat</td>
+<td>hits go through a <a href="combat.html">damage formula</a>: defense, shield, statuses. One formula for all, or one for each pattern</td>
+</tr>
+<tr>
+<td>Boss Fight Bar, Boss Warnings</td>
+<td>the boss bar and the warnings, with IndicatorScape</td>
+</tr>
+<tr>
+<td>Boss Quest Reporter</td>
+<td>a beaten boss counts for a <a href="quests.html">quest</a></td>
+</tr>
+<tr>
+<td>Boss Save Adapter</td>
+<td>the boss stays defeated after loading</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

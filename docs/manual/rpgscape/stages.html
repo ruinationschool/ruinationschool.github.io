@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stages | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stages | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stages">Stages</h1>
+
+<p>A Stage is one level of the game. Chapters put stages in order, and a Stage Catalog holds the chapters and the hubs.</p>
+<h2 id="make-a-stage">Make a stage</h2>
+<ol>
+<li>On the <strong>Stages</strong> page of the RPGScape window make the catalog, then a chapter, then a stage.</li>
+<li>Press <strong>New Scene</strong> on the stage. It makes the scene with the parts below.</li>
+<li>Open the <strong>Problems</strong> page to see what is still missing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Component in the scene</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage Context</td>
+<td>names the stage of this scene, so you can press Play in it</td>
+</tr>
+<tr>
+<td>Stage Spawn</td>
+<td>a place to appear at. One is the default, others are found by their id</td>
+</tr>
+<tr>
+<td>Stage Exit</td>
+<td>completes the stage when the player touches it, or when an event calls it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings-of-a-stage">Settings of a stage</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Id</td>
+<td>saves refer to it: do not change it after release</td>
+</tr>
+<tr>
+<td>Kind</td>
+<td>Stage, or Hub for a place the player comes back to</td>
+</tr>
+<tr>
+<td>After Complete</td>
+<td>Auto: back to the hub when the player came from one, otherwise the next stage. Return, Next and Stay always do that one thing</td>
+</tr>
+<tr>
+<td>Unlock Id</td>
+<td>the stage stays closed until this unlock is open. Empty is always open</td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-the-player-dies">When the player dies</h2>
+<p>Put <strong>Stage Respawn</strong> on the player and call <code>Respawn</code> when the character dies. The screen fades out and in.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep Stage</td>
+<td>the player comes back at the spawn, everything else stays as it is</td>
+</tr>
+<tr>
+<td>Reset Stage</td>
+<td>the stage starts again</td>
+</tr>
+</tbody>
+</table>
+<p>A checkpoint sets <strong>Spawn</strong> on the same component.</p>
+<h2 id="time-intro-and-loot">Time, intro and loot</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stage Timer</td>
+<td>counts up, down or both. When a countdown ends the stage fails; turn that off to decide yourself. Pauses do not count</td>
+</tr>
+<tr>
+<td>Stage Intro</td>
+<td>plays a flow with the stage paused, by default only on the first visit. Its <strong>Ready</strong> event starts the chase or the boss</td>
+</tr>
+<tr>
+<td>Stage Loot</td>
+<td>on the player: gives first clear and repeat rewards, and takes back what was picked up when the stage is not completed</td>
+</tr>
+<tr>
+<td>Stage Quest Reporter</td>
+<td>tells the quest journal that a stage was completed</td>
+</tr>
+</tbody>
+</table>
+<p>With RPGScape Save, finished stages are kept in the save slot.</p>
+<h2 id="from-code">From code</h2>
+<pre><code class="lang-csharp">await Stages.EnterAsync(stage);      // the result says why not: Locked, Busy, SceneMissing
+Stages.Complete();                   // or Stages.Fail()
+await Stages.RetryAsync();           // ExitAsync goes back to the hub
+using (Stages.Hold()) { }            // the finished stage waits, such as for a result screen
+Stages.Completed += stage =&gt; { };
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

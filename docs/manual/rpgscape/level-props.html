@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Level Props | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Level Props | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="level-props">Level Props</h1>
+
+<p>Ready made obstacles for side scrolling levels. Place them from the <strong>Level Objects</strong> page of the RPGScape window, or with
+<strong>GameObject &gt; RuinationSchool &gt; RPGScape &gt; Level Props</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>What it does</th>
+<th>Main settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spikes</td>
+<td>hurt on touch</td>
+<td>Repeat After: seconds before the same character is hurt again</td>
+</tr>
+<tr>
+<td>Pop-Up Spikes</td>
+<td>come up on a timetable, after a warning</td>
+<td>Start At shifts one, so a row goes one after another</td>
+</tr>
+<tr>
+<td>Projectile Launcher</td>
+<td>shoots straight, at random times between two limits</td>
+<td>Angle, Spread, Speed, Range. Seed 0 is different every time</td>
+</tr>
+<tr>
+<td>Moving Platform</td>
+<td>carries characters along its points</td>
+<td>Back And Forth or Loop, Speed, Wait. Drag the points in the Scene view</td>
+</tr>
+<tr>
+<td>Wind Area</td>
+<td>carries a character up</td>
+<td>Speed, Acceleration</td>
+</tr>
+<tr>
+<td>Push Crate</td>
+<td>can be pushed and stood on</td>
+<td>how far it may go. Outside that it returns to its start</td>
+</tr>
+<tr>
+<td>Pressure Plate</td>
+<td>opens a door or calls events</td>
+<td>Only Crates, Stays Down</td>
+</tr>
+<tr>
+<td>Level Door</td>
+<td>blocks the way</td>
+<td>Starts Open</td>
+</tr>
+</tbody>
+</table>
+<h2 id="damage">Damage</h2>
+<p>Spikes and launchers have a <strong>Hit</strong> group. Choose a <strong>Combat Formula</strong> there: without one they touch but do nothing.
+<strong>Only One Team</strong> limits who is hurt, by the team on the character's Attack Target. Without that component a character
+counts as team 0.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A moving platform stops for a character it would crush.</li>
+<li>Props stand still during a stage pause.</li>
+<li>A moving part needs a Kinematic Rigidbody 2D, as the ready made ones have.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

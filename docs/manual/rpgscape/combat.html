@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Combat, Status and Damage | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Combat, Status and Damage | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="combat-status-and-damage">Combat, Status and Damage</h1>
+
+<p>A Combat Formula says how much one hit takes or heals. A Status is what stays on a character afterwards, such as
+poison or a stronger attack. Tags say what kind each thing is.</p>
+<h2 id="damage-formula">Damage formula</h2>
+<p>Create one with <strong>Assets &gt; Create &gt; RuinationSchool &gt; RPGScape &gt; Combat Formula</strong>, or on the Damage Formulas page of
+the RPGScape window.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Element</td>
+<td>the main tag of this damage, such as Damage.Fire</td>
+</tr>
+<tr>
+<td>Damage Tags</td>
+<td>more tags on the same hit. The tags of the skill that hits are added too</td>
+</tr>
+<tr>
+<td>Armor Pen</td>
+<td>the share of the target's defense this hit ignores, from 0 to 1</td>
+</tr>
+<tr>
+<td>Armor Pen Stat</td>
+<td>a stat of the attacker that is added to Armor Pen, 0.3 meaning 30%</td>
+</tr>
+<tr>
+<td>True Damage</td>
+<td>ignores defense and the target's rules that lower damage</td>
+</tr>
+<tr>
+<td>Ignore Shield</td>
+<td>the shield does not take this hit</td>
+</tr>
+<tr>
+<td>Critical Chance, Critical Multiplier</td>
+<td>how often a hit is critical, and how much stronger it is then</td>
+</tr>
+<tr>
+<td>Critical Chance Stat, Critical Multiplier Stat</td>
+<td>stats of the attacker added to those two, 0.1 meaning 10% more chance, 0.5 turning x1.5 into x2</td>
+</tr>
+</tbody>
+</table>
+<p>The tags only name a hit. What it does comes from the settings, so a tag such as Damage.TrueDamage is for colours,
+sounds or counting, and True Damage still has to be ticked.</p>
+<h2 id="damage-rules">Damage rules</h2>
+<p>A damage rule raises or lowers damage when the tags fit.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Side</td>
+<td>Dealt: damage the owner does. Taken: damage the owner receives</td>
+</tr>
+<tr>
+<td>Damage Tag</td>
+<td>the hit must have this tag or a child of it. Empty: any damage</td>
+</tr>
+<tr>
+<td>Other Tag</td>
+<td>the other character must have this tag or a child of it. Empty: anybody</td>
+</tr>
+<tr>
+<td>Change</td>
+<td>percent: 0 changes nothing, 50 is half again, -50 is half, -100 is immune</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Where to put a rule</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A character or a class</td>
+<td>add the <strong>Damage Rules Module</strong> to its entry</td>
+</tr>
+<tr>
+<td>An item that is worn</td>
+<td>add the <strong>Damage Rules Module</strong> to an item that also has Equippable</td>
+</tr>
+<tr>
+<td>A status</td>
+<td>add a <strong>Damage Rule Effect</strong>. Each stack applies again</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Side</th>
+<th>Damage Tag</th>
+<th>Other Tag</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fire skills hit harder</td>
+<td>Dealt</td>
+<td>Skill.Fire</td>
+<td></td>
+<td>20</td>
+</tr>
+<tr>
+<td>Strong against the undead</td>
+<td>Dealt</td>
+<td></td>
+<td>Enemy.Undead</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Resists fire</td>
+<td>Taken</td>
+<td>Damage.Fire</td>
+<td></td>
+<td>-50</td>
+</tr>
+</tbody>
+</table>
+<p>All rules that fit are multiplied together. They change damage, not healing.</p>
+<h2 id="statuses">Statuses</h2>
+<p>Give a status its own tags, such as Debuff.Poison, to ask about a whole group.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>While the status is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stat Modifier Effect</td>
+<td>a stat changes</td>
+</tr>
+<tr>
+<td>Block Action Effect</td>
+<td>an action cannot be used</td>
+</tr>
+<tr>
+<td>Add Tag Effect</td>
+<td>the character has a tag</td>
+</tr>
+<tr>
+<td>Immunity Effect</td>
+<td>statuses with a tag cannot be put on. Those already on stay</td>
+</tr>
+<tr>
+<td>Damage Rule Effect</td>
+<td>damage dealt or taken changes</td>
+</tr>
+</tbody>
+</table>
+<p>From code:</p>
+<pre><code class="lang-csharp">statuses.Has(debuff);                       // any status with this tag or a child of it
+statuses.RemoveAll(debuff);                 // take them all off
+var immunity = statuses.AddImmunity(poison); // Dispose to end it
+</code></pre>
+<h2 id="choose-who-an-attack-hits">Choose who an attack hits</h2>
+<p>An area attack has <strong>Target Tags</strong>: the target must have all of <strong>All</strong>, one of <strong>Any</strong>, and none of <strong>None</strong>. Leave
+them empty to hit anyone on the right team. Combo moves do not have this filter.</p>
+<p>The rest of an attack is in <a href="attacks.html">Attacks, Skills and Combos</a>.</p>
+<h2 id="change-a-hit-from-code">Change a hit from code</h2>
+<p><code>Combat.Modifying</code> is raised before a hit or a heal lands, for bonuses that a rule cannot describe. A missed hit does not
+raise it. In co-op it runs on the host.</p>
+<pre><code class="lang-csharp">Combat.Modifying += hit =&gt;
+{
+    if (hit.Attacker == hero &amp;&amp; hit.Critical) hit.Scale *= 1.5f;   // multiply, so several listeners work together
+};
+Combat.Applied += result =&gt; { };                                    // after it landed
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

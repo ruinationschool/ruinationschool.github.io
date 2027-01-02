@@ -356,6 +356,140 @@ them when the boss is defeated.</p>
 <p>A cancelled mini game has no result: leaving is not losing.</p>
 <p>To start the same mini games from a dialogue line, add <strong>RuinationSchool &gt; Dialogue &gt; Mini Game Activity</strong> and match
 each activity ID to a prefab.</p>
+<h3 id="ready-made-mini-games">Ready made mini games</h3>
+<p>Three prefabs are in <code>Action Flow/Adapters/UI/MiniGames/Prefabs</code>. Put one in <strong>Prefab</strong> of <strong>Play Mini Game Action</strong>, or
+copy it into your project to change it. They need uGUI.</p>
+<table>
+<thead>
+<tr>
+<th>Prefab</th>
+<th>How to play</th>
+<th>Main settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TimingBarMiniGame</td>
+<td>Press while the marker is on the zone</td>
+<td>Hits To Win, Misses To Lose, Speed, Zone Size</td>
+</tr>
+<tr>
+<td>MashMiniGame</td>
+<td>Press again and again to fill the bar</td>
+<td>Seconds, Per Press, Drain</td>
+</tr>
+<tr>
+<td>SequenceMiniGame</td>
+<td>Watch the arrows, then repeat them</td>
+<td>First Length, Rounds, Mistakes To Lose</td>
+</tr>
+</tbody>
+</table>
+<p>All end with <code>win</code> or <code>lose</code>. Mouse, touch and keyboard work; a pad uses its confirm button, or the directional pad for
+the arrows. The words on them are English and the font has no Thai letters.</p>
+<h3 id="rules">Rules</h3>
+<p>Each mini game entry has <strong>Rules</strong>. With everything off, the mini game simply plays.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre Start, Title, How To Play</td>
+<td>Shows how to play and waits for <strong>Start</strong></td>
+</tr>
+<tr>
+<td>Countdown</td>
+<td>Counts down before playing</td>
+</tr>
+<tr>
+<td>Time Limit, Time Up Result</td>
+<td>Seconds for one try, and the result when they run out (<code>lose</code> by default)</td>
+</tr>
+<tr>
+<td>Allow Quit</td>
+<td>A button leaves early. The result is <code>quit</code></td>
+</tr>
+<tr>
+<td>Allow Retry, Max Tries, Retry On</td>
+<td>Offers another try after a result in the list (<code>lose</code> by default)</td>
+</tr>
+<tr>
+<td>Block Controls</td>
+<td>On by default. The player cannot use the character or shortcut keys while it is played</td>
+</tr>
+<tr>
+<td>Block Clicks</td>
+<td>On by default. Clicks and touches cannot reach anything behind the mini game</td>
+</tr>
+<tr>
+<td>Hide UI</td>
+<td>On by default. Hides the HUD and stage UI until the mini game ends</td>
+</tr>
+<tr>
+<td>Frame Prefab</td>
+<td>Your own copy of the screen</td>
+</tr>
+</tbody>
+</table>
+<p>The screen needs uGUI. To change its look or texts, press <strong>Make My Own Copy</strong> under <strong>Screen</strong>, which saves a copy in your
+project and sets it as <strong>Frame Prefab</strong>. A reward comes only after the last try, because
+the flow waits until then.</p>
+<h3 id="adding-your-own-features">Adding your own features</h3>
+<ul>
+<li><strong>Another game:</strong> make a prefab with your own script. Nothing in the package changes.</li>
+<li><strong>More than win or lose:</strong> return your own words, such as <code>gold</code> or <code>silver</code>, and check them with <strong>Mini Game Result
+Condition</strong>.</li>
+<li><strong>Another screen:</strong> edit your copy of the frame, or put your own component that implements <code>IMiniGameFrame</code> on it.</li>
+<li><strong>Your own input scripts:</strong> check <code>PlayerInputBlock.Blocked</code> before acting, so <strong>Block Controls</strong> stops them too. The
+Character Controller's Player Command Source already does. This needs the Core package.</li>
+<li><strong>Something before or after:</strong> add actions around <strong>Play Mini Game Action</strong>. If the flow is cancelled, the actions after
+it do not run.</li>
+</ul>
+<h3 id="reactions-sounds-story-and-cut-ins">Reactions: sounds, story and cut ins</h3>
+<p><strong>Rules &gt; Reactions</strong> makes a mini game answer to how it is going. Each entry says <strong>when</strong> and <strong>what</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>not used</td>
+</tr>
+<tr>
+<td>Progress Reaches, Progress Drops Below</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td>Miss</td>
+<td>which miss, 0 = each one</td>
+</tr>
+<tr>
+<td>Time Left</td>
+<td>seconds (needs a Time Limit)</td>
+</tr>
+<tr>
+<td>Win, Lose</td>
+<td>not used</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sounds</strong> plays one of the clips at random while the game goes on. <strong>Flow</strong> is a Flow asset with dialogue, a cut in or
+any other action: the mini game waits until it ends, and the dialogue can be clicked while the HUD stays hidden.</p>
+<p>So that flows do not become a nuisance, each entry happens once unless <strong>Repeat</strong> is on, at most <strong>Max Scenes</strong> (2) of
+them interrupt one try, at least <strong>Scene Gap</strong> (8) seconds apart. Start, Win and Lose do not count. One that comes too
+soon is dropped, not played later. <strong>Resume Delay</strong> gives the player half a second before presses count again.</p>
+<p>Use sounds for ordinary hits and misses, and keep cut ins for the start, the moment that decides it, and the end. With
+SideScape installed, the <strong>Play Cut In Action</strong> plays a scene's <strong>Cut In</strong>.</p>
+<p>Your own mini game implements <code>IMiniGameProgress</code> (<code>Progress</code>, <code>Misses</code>) for the progress and miss moments, and
+<code>IMiniGamePause</code> so that it stops during a flow.</p>
 <h2 id="animations">Animations</h2>
 <p><strong>Play Animation Action</strong> works with Unity's Animator: enter the state name. The object is named by a key that you
 connect under <strong>Bindings</strong>. For another animation system, such as Spine, add your own component that implements

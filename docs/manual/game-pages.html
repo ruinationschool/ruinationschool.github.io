@@ -224,7 +224,11 @@ Put the system they read from in the scene.</p>
 </tr>
 <tr>
 <td>Skill Tree</td>
-<td>The Skill Tree asset set on the page</td>
+<td>The Skill Tree asset set on the page. Asks before it takes the price</td>
+</tr>
+<tr>
+<td>Upgrades</td>
+<td>The Permanent Upgrades of the player, see <a href="rpgscape/permanent-upgrades.html">Permanent Upgrades</a></td>
 </tr>
 <tr>
 <td>Level Select, Campaign Path</td>
@@ -247,14 +251,77 @@ Put the system they read from in the scene.</p>
 <td>Game Database characters that have a class</td>
 </tr>
 <tr>
+<td>Character Select</td>
+<td>The Character Roster on the page, or that of the player in the scene</td>
+</tr>
+<tr>
 <td>Farm Calendar, Farm Seeds</td>
 <td>World Clock, the bag</td>
 </tr>
+<tr>
+<td>Time Card</td>
+<td>World Clock</td>
+</tr>
+<tr>
+<td>Stage Timer</td>
+<td>Stage Timer</td>
+</tr>
 </tbody>
 </table>
+<h2 id="time-card">Time Card</h2>
+<p>A HUD card with the time, the day and a sky where the sun and moon move. It reads the World Clock in the scene.</p>
+<p>Pick <strong>Full</strong>, <strong>Compact</strong>, <strong>Minimal</strong> or <strong>Day Night</strong> in the Inspector of <strong>Clock Card</strong>, then switch single parts on or
+off. The card shrinks to what is left. Day Night shows no numbers. With the words, orbit and hills off, only the sun or
+moon stays.</p>
+<p>The words are English and can be changed. For Thai, give the texts a TextMeshPro font that has Thai letters.</p>
+<h2 id="stage-timer">Stage Timer</h2>
+<p>Put <strong>Stage Timer</strong> in a stage scene. Tick <strong>Count Up</strong>, <strong>Count Down</strong> or both. With Count Down on, the stage fails
+when <strong>Limit</strong> runs out before it was completed or left. Stage pauses and game pauses do not count.</p>
+<p>The <strong>Stage Timer</strong> HUD page shows it. On <strong>Stage Timer View</strong>, <strong>Show Bar</strong> picks a bar with text or text only. <strong>Auto</strong>
+leaves out hours and minutes while they are zero; without it choose Hours, Minutes, Seconds and Fraction.</p>
+<h2 id="progress-bar">Progress Bar</h2>
+<p>Create one with <strong>GameObject &gt; RuinationSchool &gt; UI &gt; Progress Bar</strong>. Page bars and sliders use it.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interactive</td>
+<td>The player can drag it</td>
+</tr>
+<tr>
+<td>Show Change</td>
+<td>A second layer shows what was lost or gained</td>
+</tr>
+<tr>
+<td>Show Steps, Snap To Steps</td>
+<td>Marks between steps, and a value that rests on whole steps. Each works alone</td>
+</tr>
+<tr>
+<td>Show Left Icon, Show Right Icon, Show Buttons</td>
+<td>Pictures on the sides and minus and plus buttons</td>
+</tr>
+</tbody>
+</table>
+<h2 id="texts-that-react-and-count">Texts that react and count</h2>
+<p><strong>Text Ping</strong> makes a text jump and flash when something pings it, such as <code>IndicatorScapePing.At(textObject)</code>.
+<strong>GameObject &gt; RuinationSchool &gt; UI &gt; Add Text Ping To Texts</strong> adds it to the selected objects and their children.
+<strong>Number Text</strong> counts the numbers in a text to their new values. New pages have both where they apply.</p>
+<h2 id="scroll-bar">Scroll bar</h2>
+<p>A Card List shows a thin bar while it is scrolled. Turn it off with <strong>Scroll Bar</strong>. Sliding lists have none.</p>
 <h2 id="page-transitions">Page transitions</h2>
 <p>Set <strong>Transition of all</strong> under <strong>Your Pages</strong>, choose per page in the list, or use <strong>Animation Style</strong> on the page's
 Window component.</p>
+<p><strong>Stagger Out</strong> (on the page's Window Base) slides the things inside the panel out one after the other when the page closes
+or another page replaces it; the next page waits for them. New pages have it on, and closing takes half a second:
+<strong>Stagger Time</strong> 0.35 s for all the things, then 0.15 s for the window. Every direct child of the panel is one thing, so a
+row leaves as one piece. The cards in view of a card list, in every layout, leave one by one, <strong>Stagger Card Delay</strong> 0.1 s
+apart; those that no longer fit in <strong>Stagger Time</strong> leave together, so raise it to see more of them on their own. For a page made earlier, tick <strong>Stagger Out</strong> on its prefab and set the
+transition's <strong>Out Duration</strong> to 0.15.</p>
 <table>
 <thead>
 <tr>
@@ -387,7 +454,7 @@ never blocks a click.</p>
 </tr>
 <tr>
 <td>Character</td>
-<td>Create Character, Class Select, Hero Select, Customize Character</td>
+<td>Create Character, Class Select, Hero Select, Customize Character, Character Select</td>
 </tr>
 <tr>
 <td>Chapters and Campaign</td>
@@ -395,11 +462,11 @@ never blocks a click.</p>
 </tr>
 <tr>
 <td>HUD and Items</td>
-<td>HUD, Hotbar, Inventory, Equipment, Storage, Shop, Reward, Craft</td>
+<td>HUD, Time Card, Stage Timer, Hotbar, Inventory, Equipment, Storage, Shop, Reward, Craft</td>
 </tr>
 <tr>
 <td>Progress</td>
-<td>Quest Log, Achievement, Daily Reward, Skill Tree, Level Select, Stats, Collection, Save Slots</td>
+<td>Quest Log, Achievement, Daily Reward, Skill Tree, Upgrades, Level Select, Stats, Collection, Save Slots</td>
 </tr>
 <tr>
 <td>Story, Help and Options</td>
@@ -420,6 +487,8 @@ never blocks a click.</p>
 differ only in looks) and <strong>Customize Character</strong> (name, hair style, hair colour, outfit). The preview is made of plain
 shapes: give each choice your own sprite on <strong>Character Look</strong>. Read what the player chose with
 <code>CharacterChoice.Get(&quot;class&quot;)</code>, <code>&quot;character&quot;</code>, <code>&quot;name&quot;</code>, <code>&quot;hair&quot;</code>, <code>&quot;hair-color&quot;</code> and <code>&quot;outfit&quot;</code>.</p>
+<p><strong>Character Select</strong> is for a game with several playable characters, some locked at first. It needs RPGScape, see
+<a href="rpgscape/character-select.html">Character Select</a>.</p>
 <h3 id="chapters-or-campaign">Chapters or campaign</h3>
 <table>
 <thead>
