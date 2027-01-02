@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>AI | Ruination School Docs </title>
+      <title>AI Framework | Ruination School Docs </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="AI | Ruination School Docs ">
+      <meta name="title" content="AI Framework | Ruination School Docs ">
       
       
       <link rel="icon" href="../logo.png">
@@ -85,17 +85,215 @@
         </div>
 
         <article data-uid="">
-<h1 id="ai">AI</h1>
+<h1 id="ai-framework">AI Framework</h1>
 
-<p>The AI package supplies decision rules and neighbor search for side-view game units. It can be installed independently. The optional <a href="character-controller.html">Character Controller</a> AI adapter turns decisions into character commands.</p>
-<h2 id="main-parts">Main parts</h2>
-<ul>
-<li>Brain and BrainAsset define and evaluate unit decisions.</li>
-<li>BrainData and AIIntent describe unit information and intended actions.</li>
-<li>SpatialGrid supports nearby-unit queries.</li>
-<li>The Controller AI adapter connects decisions to character commands.</li>
-</ul>
-<p>The package is in development. See <a href="packages.html">How the Packages Connect</a> for dependencies.</p>
+<p>The AI package provides reusable decision rules, unit perception by distance and team, and a spatial grid for side-view games. Use it independently with your own movement system, or connect it to <a href="character-controller.html">Character Controller</a> through its optional AI adapter.</p>
+<p><a href="ai-api.html">API Reference</a> · <a href="character-monsters.html">Monster setup</a></p>
+<h2 id="installation-and-architecture">Installation and architecture</h2>
+<p>Install <strong>com.ruinationschool.ai</strong> (version 0.1.0). The core AI assembly is RuinationSchool.AI and has no dependency on other Ruination School packages. Install Character Controller, RPGScape and Core if you want the provided GameObject-based adapter. The adapter assembly RuinationSchool.Controller.AI is enabled when the AI package version requirement is met.</p>
+<table>
+<thead>
+<tr>
+<th>Core AI component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BrainAsset</td>
+<td>Reusable settings asset shared by units</td>
+</tr>
+<tr>
+<td>BrainSettings</td>
+<td>Sight, target retention, attack range, retreat threshold and arrival tolerance</td>
+</tr>
+<tr>
+<td>AgentFacts</td>
+<td>Snapshot of position, team, health and optional movement goal</td>
+</tr>
+<tr>
+<td>AgentMemory</td>
+<td>Persistent target index and current state</td>
+</tr>
+<tr>
+<td>SpatialGrid</td>
+<td>Finds the nearest living enemy</td>
+</tr>
+<tr>
+<td>Brain</td>
+<td>Evaluates facts and produces an intent</td>
+</tr>
+<tr>
+<td>AIIntent</td>
+<td>Movement, aim, attack and jump requests with agent ID and tick</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Controller adapter component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIAgent</td>
+<td>Registers the unit, exposes health, team, patrol and current target</td>
+</tr>
+<tr>
+<td>AIDirector</td>
+<td>Collects unit snapshots and dispatches decisions at a configurable rate</td>
+</tr>
+<tr>
+<td>AICommandSource</td>
+<td>Converts intents into character commands</td>
+</tr>
+<tr>
+<td>CharacterMotor2D</td>
+<td>Moves the character using 2D physics, forwards attack requests</td>
+</tr>
+</tbody>
+</table>
+<p>The director collects all enabled agents, rebuilds the spatial grid, calls Brain.Decide for each agent with a brain, then pushes the intent through its command source. The game handles combat outcomes and supplies updated health values.</p>
+<h2 id="quick-start">Quick start</h2>
+<ol>
+<li>Install the AI and Character Controller packages and their dependencies.</li>
+<li>Set up a side-view floor with 2D colliders. Use <strong>GameObject &gt; RuinationSchool &gt; Controller &gt; Monster (AI)</strong>.</li>
+<li>Select the monster. It has a Character Motor 2D, AI Agent, AI Command Source and Brain asset. The menu also adds an AI Director if none exists.</li>
+<li>In Character Motor 2D, assign the AI Command Source to <strong>Start Source</strong>. This connection is required to deliver movement and action commands. For a runtime-created character, use the motor's SetSource method.</li>
+<li>Set the monster's team to 1 and patrol distance to 2. On the player, add AI Agent, set team to 0 and leave Brain empty. A brainless agent is still visible to other units.</li>
+<li>Place the player outside the monster's sight range, press Play, and approach. The monster should patrol, chase and enter Attack when in range. Attach your combat handling and health synchronization for actual damage.</li>
+</ol>
+<p>See <a href="character-monsters.html">Monster setup</a> for the integration checklist.</p>
+<h2 id="brain-asset-settings">Brain asset settings</h2>
+<p>Create a reusable asset through <strong>Assets &gt; Create &gt; RuinationSchool &gt; AI &gt; Brain</strong>. Assign it to AI Agent. Multiple monsters can share the asset while maintaining separate memory and targets.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sight Range</td>
+<td style="text-align: right;">6</td>
+<td>Distance at which a new enemy can be acquired</td>
+</tr>
+<tr>
+<td>Lose Range</td>
+<td style="text-align: right;">8</td>
+<td>Distance at which the remembered target is lost; effective retention range is the larger of Sight and Lose Range</td>
+</tr>
+<tr>
+<td>Attack Range</td>
+<td style="text-align: right;">1</td>
+<td>Distance at which the brain requests an attack</td>
+</tr>
+<tr>
+<td>Flee Below Health</td>
+<td style="text-align: right;">0</td>
+<td>Normalized health threshold; 0 disables fleeing</td>
+</tr>
+<tr>
+<td>Arrive Distance</td>
+<td style="text-align: right;">0.2</td>
+<td>Goal distance within which the brain stops moving</td>
+</tr>
+</tbody>
+</table>
+<p>Distances are in scene units on the XY plane. Health uses a normalized value from 0 to 1. Give units different team numbers to make them opponents. Equal teams, the unit itself and dead units are ignored during target selection.</p>
+<h3 id="example-configurations">Example configurations</h3>
+<table>
+<thead>
+<tr>
+<th>Enemy</th>
+<th style="text-align: right;">Sight</th>
+<th style="text-align: right;">Lose</th>
+<th style="text-align: right;">Attack</th>
+<th style="text-align: right;">Flee below health</th>
+<th style="text-align: right;">Patrol distance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guard</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Coward</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Aggressive melee</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>These are suggested starting values. Match attack range to your actual hit area and movement speed.</p>
+<h2 id="behavior-and-decision-priority">Behavior and decision priority</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Condition</th>
+<th>Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle</td>
+<td>Dead, or no target and no distant goal</td>
+<td>Zero movement</td>
+</tr>
+<tr>
+<td>Flee</td>
+<td>Living target exists and own health is below the threshold</td>
+<td>Move away, aim toward target</td>
+</tr>
+<tr>
+<td>Attack</td>
+<td>Target exists and distance is within attack range</td>
+<td>Aim toward target, request attack</td>
+</tr>
+<tr>
+<td>Chase</td>
+<td>Target exists outside attack range</td>
+<td>Move and aim toward target</td>
+</tr>
+<tr>
+<td>MoveToGoal</td>
+<td>No target and a goal remains outside arrival tolerance</td>
+<td>Move and aim toward goal</td>
+</tr>
+</tbody>
+</table>
+<p>The brain keeps a living enemy within retention range before searching for a new enemy. With no retained target, it chooses the nearest living unit on another team within sight. Equal-distance candidates use the lower current array index. The GameObject adapter alternates patrol goals on either side of the position where the agent was enabled, at the agent's current height. PatrolDistance 0 disables that goal.</p>
+<h2 id="director-and-command-safety">Director and command safety</h2>
+<p>Use one AI Director per scene. Rate defaults to 10 decisions per second and is adjustable from 4 to 60. It uses StageClock and skips automatic decisions while the stage is paused. Enable Is Debug to log each directed unit's state and refused commands.</p>
+<p>AI Command Source accepts only the configured Agent ID and newer ticks. Its default timeout is 0.5 seconds; if intents stop arriving it clears held movement. It generates one attack or jump press when the corresponding intent changes from false to true. Continuous Attack does not automatically generate repeated presses.</p>
+<p>The supplied director runs on the main thread and is intended for tens of units. The spatial grid reduces neighbor comparisons using hashed cells and reuses arrays, with a linear search fallback for large queries. No benchmark of a particular scene or unit count is implied. Brain.IsTurn is available for custom sliced decision loops; the provided director evaluates all agents per pass.</p>
+<h2 id="combat-health-and-co-op">Combat, health and co-op</h2>
+<p>Connect your health system to AI Agent.Health (current HP divided by maximum HP). Setting health to 0 makes that unit ineligible for targeting and causes its own brain to idle. Read AI Agent.State and Target for animation or debugging.</p>
+<p>Use Character Motor 2D's ActionRequested event to start an attack in your combat system. An attack request does not itself determine the hit, damage, animation, cooldown or repetition. For contact damage, the RPGScape Hazard Area is another option. See <a href="rpgscape/combat.html">Combat</a>.</p>
+<p>For multiplayer, execute AIDirector on the authoritative host and synchronize results through your networking layer. The adapter does not automatically establish network authority.</p>
+<h2 id="current-scope">Current scope</h2>
+<p>The implemented brain uses distance-based perception, nearest-enemy selection, patrol, chase, attack and retreat. It does not perform line-of-sight raycasts, navigation around walls, platform route finding, automatic jumping, coordinated group tactics or ECS/Jobs scheduling. The separate facts, memory and intent data make it possible to supply your own simulation or decision logic and continue using the same command source.</p>
+<p>The codebase includes EditMode tests for target retention, chasing, attacking, retreat, spatial-grid selection, slicing and adapter dispatch. This manual documents the current source; the setup and performance on your scene should be verified in Play Mode.</p>
 
 </article>
 

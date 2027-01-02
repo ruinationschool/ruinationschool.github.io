@@ -92,6 +92,38 @@ an <strong>AI Agent</strong>, and one <strong>AI Director</strong> for the scene
 <p>Add an <strong>AI Agent</strong> with another team (such as 0) and no brain to the player, so monsters can see and chase them.
 Write <code>Health</code> on the agents from your health system. For contact damage, add a child with a trigger and a <strong>Hazard Area</strong>.
 The director is meant for tens of units. In co-op only the host runs it.</p>
+<h2 id="connect-the-motor">Connect the motor</h2>
+<p>Assign AI Command Source to <strong>Start Source</strong> on Character Motor 2D. The monster creation menu adds the source component but does not assign this field automatically. Alternatively, connect it from your runtime setup with motor.SetSource(source).</p>
+<h2 id="connect-combat">Connect combat</h2>
+<p>Subscribe to CharacterMotor2D.ActionRequested and handle CharacterAction.Attack with your game's attack system. Keep AI Agent.Health synchronized with your actor's normalized health. A continuous AI attack intent triggers only the initial press; your combat code controls repetition and cooldowns.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monster stands still</td>
+<td>Motor Start Source, assigned Brain, enabled Director, walk ability and floor colliders</td>
+</tr>
+<tr>
+<td>Monster ignores the player</td>
+<td>Player AI Agent, different team, health above zero, distance within sight</td>
+</tr>
+<tr>
+<td>Monster chases but does not damage</td>
+<td>Combat callback, hit area and attack range</td>
+</tr>
+<tr>
+<td>Monster walks into a wall</td>
+<td>The supplied brain uses direct movement goals; platform navigation needs additional logic</td>
+</tr>
+</tbody>
+</table>
+<p>For all settings, states and behavior see the <a href="ai.html">AI Framework manual</a>. For scripting see the <a href="ai-api.html">AI API Reference</a>.</p>
 
 </article>
 

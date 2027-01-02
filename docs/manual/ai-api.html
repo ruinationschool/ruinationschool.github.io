@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>AI API Reference | Ruination School Docs </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="AI API Reference | Ruination School Docs ">
+      
+      
+      <link rel="icon" href="../logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.png" alt="RUINATION SCHOOL">
+            RUINATION SCHOOL
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-api-reference">AI API Reference</h1>
+
+<p>Public interfaces in the AI and Character Controller adapter assemblies. See the <a href="ai.html">AI Framework manual</a> for setup, behavior and integration requirements.</p>
+<h2 id="brain">Brain</h2>
+<p>Namespace: RuinationSchool.AI</p>
+<table>
+<thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static int PickTarget(int self, AgentFacts[] facts, SpatialGrid grid, in BrainSettings settings, int current)</td>
+<td>Retains a valid enemy or selects the nearest living enemy. Returns -1 if no target is available.</td>
+</tr>
+<tr>
+<td>static AIIntent Decide(int self, AgentFacts[] facts, SpatialGrid grid, in BrainSettings settings, ref AgentMemory memory)</td>
+<td>Produces one decision and updates the supplied memory.</td>
+</tr>
+<tr>
+<td>static bool IsTurn(int unit, uint tick, int slices)</td>
+<td>True every tick when slices is at most 1; otherwise selects units by index modulo slices.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a stable facts ordering during a decision pass. Keep memory per unit and remap target indices if the roster changes. Decide sets AgentId to the facts index; a transport or adapter supplies the intended recipient ID and tick.</p>
+<h2 id="brainasset-and-brainsettings">BrainAsset and BrainSettings</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BrainAsset.settings</td>
+<td>BrainSettings</td>
+<td>BrainSettings.Default</td>
+</tr>
+<tr>
+<td>sightRange</td>
+<td>float</td>
+<td>6</td>
+</tr>
+<tr>
+<td>loseRange</td>
+<td>float</td>
+<td>8</td>
+</tr>
+<tr>
+<td>attackRange</td>
+<td>float</td>
+<td>1</td>
+</tr>
+<tr>
+<td>fleeBelowHealth</td>
+<td>float</td>
+<td>0</td>
+</tr>
+<tr>
+<td>arriveDistance</td>
+<td>float</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>BrainSettings.Default</td>
+<td>static BrainSettings</td>
+<td>Default settings value</td>
+</tr>
+</tbody>
+</table>
+<p>BrainAsset derives from ScriptableObject. BrainSettings is a serializable struct. Inspector attributes constrain edits; when constructing values in code, supply nonnegative distances and a normalized retreat threshold.</p>
+<h2 id="agentfacts">AgentFacts</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td>Vector2</td>
+<td>Current XY position</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>int</td>
+<td>Faction identity</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>float</td>
+<td>Normalized health, 0 means dead</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Vector2</td>
+<td>Optional movement destination</td>
+</tr>
+<tr>
+<td>HasGoal</td>
+<td>bool</td>
+<td>Whether the goal should be considered</td>
+</tr>
+</tbody>
+</table>
+<h2 id="agentmemory">AgentMemory</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td>AIState</td>
+<td>Last evaluated state</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>int</td>
+<td>Current index in the facts array, or -1</td>
+</tr>
+<tr>
+<td>Empty</td>
+<td>static AgentMemory</td>
+<td>New memory with Target = -1</td>
+</tr>
+</tbody>
+</table>
+<p>Initialize each new unit with AgentMemory.Empty. The states are Idle, MoveToGoal, Chase, Attack and Flee.</p>
+<h2 id="aiintent">AIIntent</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AgentId</td>
+<td>int</td>
+<td>Intended recipient</td>
+</tr>
+<tr>
+<td>Tick</td>
+<td>uint</td>
+<td>Sequence number</td>
+</tr>
+<tr>
+<td>State</td>
+<td>AIState</td>
+<td>Selected state</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>Vector2</td>
+<td>Desired movement</td>
+</tr>
+<tr>
+<td>Aim</td>
+<td>Vector2</td>
+<td>Desired aim direction</td>
+</tr>
+<tr>
+<td>Attack</td>
+<td>bool</td>
+<td>Attack request</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td>bool</td>
+<td>Jump request; the supplied Brain leaves this false</td>
+</tr>
+</tbody>
+</table>
+<h2 id="spatialgrid">SpatialGrid</h2>
+<table>
+<thead>
+<tr>
+<th>Signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int Count { get; }</td>
+<td>Number of units in the last build</td>
+</tr>
+<tr>
+<td>void Build(AgentFacts[] facts, int count, float size)</td>
+<td>Builds the grid for the first count entries, with cell size clamped to at least 0.01</td>
+</tr>
+<tr>
+<td>int NearestEnemy(int self, AgentFacts[] facts, float range)</td>
+<td>Index of the nearest living unit on a different team in range, or -1</td>
+</tr>
+</tbody>
+</table>
+<p>Call Build before looking up neighbors or deciding. Use the same fact array and ordering for both operations, with count within its length and self within count. Use a cell size near the expected sight range.</p>
+<h2 id="standalone-example">Standalone example</h2>
+<p>This code can run inside your own game system with the AI package installed. It evaluates a unit at x = 0 against an opponent at x = 4, and returns Chase with the default settings.</p>
+<pre><code class="lang-csharp">using RuinationSchool.AI;
+using UnityEngine;
+
+public static class GuardDecision
+{
+    public static AIIntent Evaluate(ref AgentMemory memory)
+    {
+        var facts = new[]
+        {
+            new AgentFacts { Position = Vector2.zero, Team = 1, Health = 1f },
+            new AgentFacts { Position = new Vector2(4f, 0f), Team = 0, Health = 1f }
+        };
+        var settings = BrainSettings.Default;
+        var grid = new SpatialGrid();
+        grid.Build(facts, facts.Length, settings.sightRange);
+        return Brain.Decide(0, facts, grid, settings, ref memory);
+    }
+}
+</code></pre>
+<p>In an actual simulation, initialize the caller's memory with AgentMemory.Empty and reuse the grid and facts buffer across passes. Consume movement and attack intents with your movement and combat systems.</p>
+<h2 id="aiagent">AIAgent</h2>
+<p>Namespace: RuinationSchool.Controller (AI adapter)</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Access</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int team</td>
+<td>field</td>
+<td>Unit team, default 1</td>
+</tr>
+<tr>
+<td>BrainAsset brain</td>
+<td>field</td>
+<td>Assigned decision settings; null makes the agent observable only</td>
+</tr>
+<tr>
+<td>float patrolDistance</td>
+<td>field</td>
+<td>Patrol extent on either side of its starting position, default 2</td>
+</tr>
+<tr>
+<td>float Health</td>
+<td>get/set</td>
+<td>Normalized health, setter clamps to 0–1</td>
+</tr>
+<tr>
+<td>AIState State</td>
+<td>get</td>
+<td>Last brain state</td>
+</tr>
+<tr>
+<td>AIAgent Target</td>
+<td>get</td>
+<td>Target object from the last decision, or null</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aidirector">AIDirector</h2>
+<p>Namespace: RuinationSchool.Controller (AI adapter)</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Access</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>void Step()</td>
+<td>public</td>
+<td>Immediately collects facts, builds the grid and dispatches one decision pass</td>
+</tr>
+<tr>
+<td>Rate</td>
+<td>Inspector</td>
+<td>4–60 decisions per second, default 10</td>
+</tr>
+<tr>
+<td>Is Debug</td>
+<td>Inspector</td>
+<td>Logs state and refused pushes</td>
+</tr>
+</tbody>
+</table>
+<p>Step is a manual invocation; automatic Update uses StageClock. If manually scheduling decisions, account for your own pause and authority rules.</p>
+<h2 id="aicommandsource">AICommandSource</h2>
+<p>Namespace: RuinationSchool.Controller (AI adapter)</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int AgentId { get; set; }</td>
+<td>Sets the accepted recipient ID and resets tick reception</td>
+</tr>
+<tr>
+<td>void Connect(ICharacterCommandSink next)</td>
+<td>Attaches a sink and resets reception and held-action tracking</td>
+</tr>
+<tr>
+<td>void Disconnect()</td>
+<td>Disconnects the current sink</td>
+</tr>
+<tr>
+<td>bool Push(in AIIntent intent)</td>
+<td>Returns false when no sink is connected, ID mismatches, or tick is not newer</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Inspector setting, default 0.5 seconds; clears held state after silence</td>
+</tr>
+</tbody>
+</table>
+<p>Use the motor's SetSource to connect the adapter. Custom decision systems may produce an AIIntent and Push it on the main thread; give each recipient the expected ID and an increasing tick. A single true attack or jump flag produces one action request until the flag becomes false.</p>
+<h2 id="related-controller-api">Related Controller API</h2>
+<p>CharacterMotor2D.SetSource(ICharacterCommandSource next) switches the command source and clears waiting commands. CharacterMotor2D.ActionRequested is an event of Action<characteraction> for Attack and Interact. See the <a href="character-controller.html">Character Controller manual</a> and <a href="character-monsters.html">Monster setup</a>.</characteraction></p>
+<p>The AI adapter and the core AI package are separate assemblies. Reference RuinationSchool.AI for decision rules, and RuinationSchool.Controller.AI when using the adapter components in assembly definitions.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          &copy; Ruination School &middot; <a href="https://ruinationschool.github.io/contact.html">Contact &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
